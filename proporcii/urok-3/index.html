@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. Решение задач с помощью пропорций — методичка для учителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: одна колонка ~780px. Сверху «подготовка за 10 минут» и лента времени, ниже блоки урока карточками с бейджем времени. Печатается на A4. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--accent:#2c56d8;--chip:#e8edf8;
+--k-check:#6b7a99;--k-explain:#2c56d8;--k-practice:#d9771c;--k-pause:#1f9a6e;--k-final:#8a4fd1;--good:#1f9a6e;--bad:#c9373b;--blue:#2563eb;--yellow:#eab308;
+--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.kicker{margin:0;color:var(--muted);font-size:14px}
+.lead{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--display);font-weight:500;font-size:21px;margin:10px 0 0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prep{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.prep h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep ol,.prep ul{margin:0;padding-left:20px}
+.prep li{margin:3px 0}
+.phrases li{font-weight:600}
+.goal{margin:0 0 12px;font-size:18px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--kc);border-radius:14px;padding:16px 20px;display:grid;gap:10px;break-inside:avoid}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--kc);font-size:15px;white-space:nowrap}
+.dur{background:var(--kc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .dur{color:#0e1320}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dur{color:#0e1320}}
+.bhead h3{margin:0;font-size:19px;flex:1 1 280px}
+.goalline{margin:0;color:var(--muted)}
+.say{margin:0;padding:10px 14px;background:var(--chip);border-radius:10px;display:grid;gap:4px}
+.say p{margin:0}
+.say p::before{content:"— ";color:var(--muted)}
+.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:4px 0 0}
+.tasks{margin:0;padding-left:22px;display:grid;gap:6px}
+.ans{color:var(--good);font-weight:600;white-space:nowrap}
+.watch{margin:0;padding:8px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.watch b{color:var(--bad)}
+.tab{font-size:15px;color:var(--muted)}
+figure{margin:4px 0 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.k-check{--kc:var(--k-check)}.k-explain{--kc:var(--k-explain)}.k-practice{--kc:var(--k-practice)}.k-pause{--kc:var(--k-pause)}.k-final{--kc:var(--k-final)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:14px;background:var(--chip);border-radius:10px;padding:12px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prep{grid-template-columns:1fr}.block{padding:14px}}
+@media print{body{background:#fff;font-size:12.5pt}.wrap{max-width:none;padding:0}.back,details{display:none}.card,.block{border-color:#bbb}}
+
+.bank h3{font-size:17px;margin:20px 0 6px}.bank ol{margin:0;padding-left:24px;display:grid;gap:5px}.bank li{max-width:72ch}th{text-transform:none;letter-spacing:0;font-size:13px}
+.wrap>*,.block>*{min-width:0}figure{min-width:0}table.grid{width:auto;font-size:20px;font-weight:700}table.grid th,table.grid td{border:2px solid var(--line);text-align:center;padding:10px 22px}table.grid thead th{background:var(--chip);color:var(--ink);font-size:18px}table.grid tbody th{background:var(--chip);color:var(--ink);font-size:18px}@media (max-width:640px){.ans{white-space:normal}}</style>
+<style>
+.msnav{position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #cfd6e3;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msnav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:"Golos Text",system-ui,sans-serif}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ms-btn.ghost{background:#fff;color:#1d4ed8 !important;border:2px solid #1d4ed8}
+.ms-crumb{font-size:16px;color:#4b5563;line-height:1.4}
+.ms-crumb a{color:#1d4ed8;font-weight:600}
+.ms-crumb b{color:#111827}
+.msfoot{max-width:920px;margin:24px auto 40px;padding:18px 16px;border-top:2px solid #cfd6e3;display:grid;gap:12px;font-family:"Golos Text",system-ui,sans-serif}
+.msfoot .ms-btn.ghost{white-space:normal;text-align:center;padding:8px 18px}.msfoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.msfoot .ms-lbl{font-size:15px;color:#4b5563;margin:0}
+.ms-btn:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+@media print{.msnav,.msfoot{display:none}}
+</style>
+</head>
+<body>
+<nav class="msnav" aria-label="Навигация"><div class="in"><a class="ms-btn" href="../../">← На главную</a><div class="ms-crumb">Вы здесь: <a href="../../">Главная</a> › <a href="../../#grade-6">6 класс</a> › Пропорции › <b>Урок 3. Решение задач с помощью пропорций</b></div></div></nav>
+<div class="wrap">
+<div>
+  <p class="kicker">6 класс · после уроков «Отношения и пропорции» и «Прямая и обратная пропорциональность» · 90 минут</p>
+  <h1>Урок 3. Решение задач с помощью пропорций</h1>
+  <p class="lead">Методичка для учителя: подготовка за 10 минут, лента времени, что говорить, задачи с ответами и где ждать ошибку. Внизу <a href="#bank">банк задач</a> без ответов: 70 заданий по разделам.</p>
+</div>
+
+<section class="card">
+  <p class="goal"><b>Цель урока:</b> ученик по тексту задачи делает краткую запись таблицей, заранее оценивает, больше или меньше будет ответ, определяет тип зависимости, составляет и решает пропорцию и проверяет ответ по смыслу. Задачи: покупки, движение, работа, рецепты, проценты и деление в данном отношении.</p>
+  <div class="prep">
+    <div>
+      <h3>Подготовка за 10 минут</h3>
+      <ol>
+        <li>Пробежать ленту времени (2 мин).</li>
+        <li>Распечатать 6–8 пустых таблиц-заготовок: два столбца, две строки, место для стрелок.</li>
+        <li>Выбрать из <a href="#bank">банка задач</a> 6–8 заданий на дом, одно из раздела «Ловушки».</li>
+        <li>Повторить про себя правило таблицы: «строка — одна ситуация, столбец — одна величина в одних единицах».</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три фразы урока</h3>
+      <ul class="phrases">
+        <li>«Сначала таблица, потом пропорция».</li>
+        <li>«Скажи до расчёта: больше или меньше?»</li>
+        <li>«Стрелки в одну сторону — отношения как есть, в разные — одно переворачиваем».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Главная мысль урока для учителя</h3>
+  <p style="margin:0 0 8px">Пропорция — это запись, а не рассуждение. Задачу решает таблица: если она составлена верно, пропорция пишется сама. Поэтому на уроке время уходит не на вычисления, а на краткую запись и на один вопрос до расчёта: «Ответ будет больше или меньше известного числа?» Этот прогноз ловит главную ошибку темы, когда обратную зависимость решают как прямую: ученик сам видит, что ответ противоречит его же прогнозу.</p>
+  <p style="margin:0">Четыре ошибки дают почти все промахи: числа одной ситуации попали в разные строки; в одном столбце разные единицы (минуты и часы); пропорция составлена «как для прямой» при обратной зависимости; ответ не осмыслен (7,5 автобуса). Есть и пятая ловушка — пропорцию применяют там, где пропорциональности нет. Против неё в банке есть отдельный раздел.</p>
+</section>
+
+<h2>Лента времени</h2>
+<section class="card">
+  <div class="scroll"><svg viewBox="0 0 760 118" role="img" aria-label="Лента урока на 90 минут"><g id="tl"></g></svg></div>
+  <div class="legend"><span><i style="background:var(--k-check)"></i>проверка</span><span><i style="background:var(--k-explain)"></i>объяснение</span><span><i style="background:var(--k-practice)"></i>практика</span><span><i style="background:var(--k-pause)"></i>пауза</span><span><i style="background:var(--k-final)"></i>итог</span></div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <thead><tr><th>Время</th><th>Блок</th></tr></thead>
+    <tbody id="tlt"></tbody>
+  </table></div>
+</section>
+
+<!-- 1 -->
+<section class="block k-check">
+  <div class="bhead"><span class="time">0:00–0:07</span><span class="dur">7 мин</span><h3>1. Разминка: решить пропорцию и назвать тип</h3></div>
+  <p class="goalline">Проверить два навыка прошлых уроков, на которые опирается этот: основное свойство пропорции и различение прямой и обратной зависимости.</p>
+  <div class="say"><p>Две пропорции решите письменно, на два вопроса ответьте устно: прямая или обратная?</p></div>
+  <ol class="tasks">
+    <li>x : 12 = 5 : 3 <span class="ans">x = 20</span></li>
+    <li>8 : x = 2 : 7 <span class="ans">x = 28</span></li>
+    <li>Количество одинаковых тетрадей и их стоимость. <span class="ans">прямая</span></li>
+    <li>Скорость и время на одном и том же пути. <span class="ans">обратная</span></li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th>Ошибка</th><th>Что за ней стоит</th><th>Что делать</th></tr></thead>
+    <tbody>
+      <tr><td>x = 12 · 3 : 5 = 7,2 в задаче 1</td><td>Перемножили не крайние и средние, а «что рядом»</td><td>Проговорить: крайние x и 3, средние 12 и 5. x · 3 = 12 · 5</td></tr>
+      <tr><td>Тип назван без объяснения</td><td>Угадал по сюжету</td><td>Спросить: «Что здесь постоянно? Цена? Путь?»</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:07–0:20</span><span class="dur">13 мин</span><h3>2. Краткая запись таблицей и прогноз ответа</h3></div>
+  <p class="goalline">Научить переводить текст задачи в таблицу 2 × 2 и до расчёта говорить, больше или меньше будет ответ.</p>
+  <div class="say">
+    <p>За 4 кг яблок заплатили 360 ₽. Сколько стоят 6 кг таких яблок?</p>
+    <p>Какие здесь величины? Масса и стоимость. Это заголовки столбцов, сразу с единицами.</p>
+    <p>Сколько здесь ситуаций? Две: «купили 4 кг» и «покупаем 6 кг». Это строки. Неизвестное обозначим x.</p>
+    <p>До расчёта: 6 кг стоят больше или меньше 360 ₽? Почему? Запиши прогноз рядом с x.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 210" role="img" aria-label="Краткая запись: масса 4 кг и 6 кг, стоимость 360 рублей и x, обе стрелки вниз"><g id="sch1"></g></svg>
+  <figcaption>Рис. 1. Краткая запись. Строка — одна ситуация, столбец — одна величина. Обе стрелки вниз: величины растут вместе.</figcaption></figure>
+  <figure><svg viewBox="0 0 760 150" role="img" aria-label="Двойная числовая прямая: 0, 1, 4, 6 килограммов и 0, 90, 360, 540 рублей"><g id="dnl"></g></svg>
+  <figcaption>Рис. 2. Двойная числовая прямая: та же задача без пропорции. 1 кг стоит 360 : 4 = 90 ₽, 6 кг стоят 540 ₽.</figcaption></figure>
+  <div class="say">
+    <p>Пропорцию можно составить двумя способами: по столбцам 4 : 6 = 360 : x или по строкам 4 : 360 = 6 : x. Оба верны. Неверно только смешивать.</p>
+    <p>x = 6 · 360 : 4 = 540. Прогноз «больше 360» сбылся.</p>
+  </div>
+  <p class="watch"><b>Ждите:</b> 4 : 360 = x : 6. Числа одной ситуации оказались в разных местах. Покажите на таблице: в отношении слева 4 и 360 из первой строки, а справа x и 6 — это «столбец наоборот». Правило: каждое отношение берём целиком либо из одного столбца, либо из одной строки.</p>
+</section>
+
+<!-- 3 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:20–0:35</span><span class="dur">15 мин</span><h3>3. Пять шагов и три способа решения</h3></div>
+  <p class="goalline">Закрепить порядок действий и показать, что пропорция — один из трёх равноправных способов. Другие два служат проверкой.</p>
+  <figure><svg viewBox="0 0 760 120" role="img" aria-label="Пять шагов: таблица, стрелки, тип, пропорция, проверка"><g id="steps"></g></svg>
+  <figcaption>Рис. 3. Пять шагов. Шаг 3 может закончиться выводом «ни то ни другое», тогда пропорция не нужна.</figcaption></figure>
+  <div class="say">
+    <p>Поезд со скоростью 80 км/ч прошёл перегон за 3 ч. За сколько часов он пройдёт этот перегон со скоростью 60 км/ч?</p>
+    <p>Прогноз: скорость меньше — значит времени нужно больше или меньше 3 ч?</p>
+    <p>Стрелки: скорость уменьшается, время увеличивается. Стрелки в разные стороны — зависимость обратная, одно отношение переворачиваем.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 210" role="img" aria-label="Краткая запись: скорость 80 и 60 км в час, время 3 часа и x, стрелки в разные стороны"><g id="sch2"></g></svg>
+  <figcaption>Рис. 4. Стрелки в разные стороны: зависимость обратная.</figcaption></figure>
+  <figure><div class="scroll"><table>
+    <thead><tr><th>Способ</th><th>Рассуждение</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td>Через постоянную величину</td><td>Путь не меняется: 80 · 3 = 240 км. 240 : 60 = 4</td><td rowspan="3" style="vertical-align:middle;font-weight:700;color:var(--good)">4 ч</td></tr>
+      <tr><td>«Во сколько раз»</td><td>Скорость меньше в 80 : 60 = 4/3 раза, значит время больше в 4/3 раза: 3 · 4/3 = 4</td></tr>
+      <tr><td>Пропорция</td><td>80 : 60 = x : 3 (одно отношение перевёрнуто), x = 80 · 3 : 60 = 4</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 5. Три способа для одной задачи. Решаем одним, проверяем другим.</figcaption></figure>
+  <ol class="tasks">
+    <li>5 тетрадей стоят 85 ₽. Сколько стоят 8 таких тетрадей? <span class="ans">136 ₽</span></li>
+    <li>Автомобиль за 3 ч проехал 210 км. Сколько он проедет за 5 ч с той же скоростью? <span class="ans">350 км</span></li>
+    <li>4 насоса откачивают воду из котлована за 9 ч. За сколько часов откачают воду 6 таких насосов? <span class="ans">6 ч</span></li>
+    <li>Из 12 кг слив получают 5 кг повидла. Сколько повидла получится из 30 кг слив? <span class="ans">12,5 кг</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> 4 : 6 = 9 : x, x = 13,5. Не исправляйте сами, спросите: «Какой был прогноз? Насосов больше — время больше?» Ученик должен сам увидеть противоречие.</p>
+</section>
+
+<!-- 4 -->
+<section class="block k-pause">
+  <div class="bhead"><span class="time">0:35–0:40</span><span class="dur">5 мин</span><h3>4. Пауза</h3></div>
+  <p class="goalline">Встать, вода. Устная игра «Больше или меньше»: учитель читает условие, ученик только говорит прогноз и показывает рукой вверх или вниз, ничего не считая. Пример: «Три землекопа роют яму 6 часов. Шесть землекопов — дольше или быстрее?» Потом ученик придумывает такую задачу учителю.</p>
+</section>
+
+<!-- 5 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:40–0:55</span><span class="dur">15 мин</span><h3>5. Единицы измерения и задачи из жизни</h3></div>
+  <p class="goalline">Закрепить правило «в одном столбце — одни единицы» на задачах с рецептами, расходом и движением.</p>
+  <div class="say">
+    <p>За 15 мин принтер печатает 45 страниц. Сколько страниц он напечатает за 2 ч?</p>
+    <p>Посмотри на столбец «время»: 15 мин и 2 ч. Можно ли сравнивать 15 и 2? Сначала переведём в одни единицы: 2 ч = 120 мин.</p>
+  </div>
+  <figure><div class="scroll"><table>
+    <thead><tr><th></th><th>Время</th><th>Страницы</th><th>Пропорция</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--bad);font-weight:700">Неверно</td><td>15 мин<br>2 ч</td><td>45<br>x</td><td>15 : 2 = 45 : x</td><td style="color:var(--bad)">6 страниц — за 2 часа меньше, чем за 15 минут?</td></tr>
+      <tr><td style="color:var(--good);font-weight:700">Верно</td><td>15 мин<br>120 мин</td><td>45<br>x</td><td>15 : 120 = 45 : x</td><td style="color:var(--good)">360 страниц</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 6. Разные единицы в одном столбце дают нелепый ответ. Прогноз «больше 45» сразу это показывает.</figcaption></figure>
+  <ol class="tasks">
+    <li>Задача про принтер. <span class="ans">360 страниц</span></li>
+    <li>На 3 порции блинов нужно 240 г муки. Сколько муки нужно на 5 порций? <span class="ans">400 г</span></li>
+    <li>Автомобиль расходует 7 л бензина на 100 км. Сколько бензина нужно на 250 км? <span class="ans">17,5 л</span></li>
+    <li>Из 1,5 кг ягод получается 600 г варенья. Сколько варенья получится из 4 кг ягод? <span class="ans">1600 г = 1,6 кг</span></li>
+    <li>Велосипедист проезжает 3 км за 12 мин. Сколько километров он проедет за 1,5 ч с той же скоростью? <span class="ans">22,5 км</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 5:</b> 3 · 1,5 : 12 = 0,375 км. Те же разные единицы. В задаче 4 единицы в разных столбцах разные (кг и г), и это нормально: правило касается одного столбца.</p>
+</section>
+
+<!-- 6 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:55–1:07</span><span class="dur">12 мин</span><h3>6. Обратная зависимость и ответ «по смыслу»</h3></div>
+  <p class="goalline">Решать задачи на обратную пропорциональность и осмысливать дробный ответ: когда округлять вверх, когда вниз.</p>
+  <div class="say">
+    <p>Для 300 учеников заказали 6 автобусов по 50 мест. Сколько нужно автобусов по 40 мест?</p>
+    <p>Получилось 7,5. Что скажешь диспетчеру: «закажите семь с половиной автобусов»? Если заказать 7, кто-то останется. Значит, 8.</p>
+    <p>А если из ткани получается 22,5 рубашки? Половину рубашки не сошьёшь, значит 22. Здесь округляем вниз.</p>
+  </div>
+  <figure><div class="scroll"><table>
+    <thead><tr><th>Получилось</th><th>Вопрос</th><th>Округляем</th><th>Почему</th></tr></thead>
+    <tbody>
+      <tr><td>7,5 автобуса</td><td>Сколько нужно, чтобы хватило?</td><td><b>вверх: 8</b></td><td>иначе мест не хватит</td></tr>
+      <tr><td>22,5 рубашки</td><td>Сколько получится?</td><td><b>вниз: 22</b></td><td>иначе не хватит ткани</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 7. Направление округления зависит от вопроса задачи, а не от цифры после запятой.</figcaption></figure>
+  <ol class="tasks">
+    <li>Задача про автобусы. <span class="ans">8 автобусов</span></li>
+    <li>Ткани хватает на 24 рубашки, если на каждую расходовать 1,5 м. Сколько рубашек получится, если расходовать по 1,6 м? <span class="ans">22 рубашки</span></li>
+    <li>Бригада из 6 рабочих выполнит заказ за 15 дней. Сколько рабочих нужно, чтобы выполнить его за 10 дней? <span class="ans">9</span></li>
+    <li>Поезд проходит расстояние между городами за 6 ч со скоростью 75 км/ч. С какой скоростью он должен идти, чтобы пройти это расстояние за 5 ч? <span class="ans">90 км/ч</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> «7,5 — округляем до 8, потому что пять и больше». Правило округления сработало случайно. Проверьте на задаче 2: по тому же правилу выйдет 23 рубашки, а ткани на 23 не хватит.</p>
+</section>
+
+<!-- 7 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:07–1:17</span><span class="dur">10 мин</span><h3>7. Та же таблица: проценты и деление в данном отношении</h3></div>
+  <p class="goalline">Показать, что краткая запись подходит к задачам на проценты (связь с прошлой темой) и на части.</p>
+  <div class="say">
+    <p>Цена 800 ₽ — это 100 %. Таблица: столбцы «рубли» и «проценты». 800 — 100, x — 35. Прямая зависимость.</p>
+    <p>Сплав меди и цинка в отношении 3 : 5 имеет массу 240 г. Сколько в нём меди? Сколько всего частей? 3 + 5 = 8. Значит, 8 частей — 240 г, 3 части — x.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 150" role="img" aria-label="Полоска из 8 равных частей: 3 части медь, 5 частей цинк, всего 240 граммов"><g id="bar"></g></svg>
+  <figcaption>Рис. 8. Модель полоски: всё — это 3 + 5 = 8 частей, одна часть 240 : 8 = 30 г.</figcaption></figure>
+  <ol class="tasks">
+    <li>Сколько рублей составляют 35 % от 800 ₽? <span class="ans">280 ₽</span></li>
+    <li>Сколько процентов составляют 120 ₽ от 800 ₽? <span class="ans">15 %</span></li>
+    <li>Сплав меди и цинка в отношении 3 : 5, масса 240 г. Сколько граммов каждого металла? <span class="ans">медь 90 г, цинк 150 г</span></li>
+    <li>Отрезок длиной 56 см разделили в отношении 3 : 4. Найдите длины частей. <span class="ans">24 см и 32 см</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> 5 частей — 240 г, 3 части — x; x = 144. Ученик принял одну часть сплава за весь сплав. Нарисуйте полоску: «Где здесь 240 граммов? Над всей полоской или над цинком?»</p>
+</section>
+
+<!-- 8 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:17–1:27</span><span class="dur">10 мин</span><h3>8. Самостоятельная работа: три уровня</h3></div>
+  <p class="goalline">Обязательное условие: в каждой задаче таблица и прогноз. Учитель смотрит, на каком шаге ученик запнулся.</p>
+  <ol class="tasks">
+    <li><b>А.</b> 3 кг конфет стоят 750 ₽. Сколько стоят 5 кг таких конфет? <span class="ans">1250 ₽</span></li>
+    <li><b>Б.</b> Мотоциклист ехал 2 ч со скоростью 54 км/ч. За сколько часов он проедет этот путь со скоростью 72 км/ч? <span class="ans">1,5 ч</span></li>
+    <li><b>В.</b> Насос за 20 мин перекачивает 1,2 т воды. Сколько тонн воды он перекачает за 1 ч 30 мин? <span class="ans">90 мин; 5,4 т</span></li>
+  </ol>
+  <p class="watch"><b>В задаче В</b> две ловушки сразу: единицы (1 ч 30 мин = 90 мин, а не 1,3 ч) и десятичная дробь в ответе. Если ученик записал 1,3 ч, спросите: «Сколько минут в 0,3 часа?»</p>
+</section>
+
+<!-- 9 -->
+<section class="block k-final">
+  <div class="bhead"><span class="time">1:27–1:30</span><span class="dur">3 мин</span><h3>9. Итог и проверка на выходе</h3></div>
+  <ol class="tasks">
+    <li>Только прогноз, без расчёта: 6 книг весят 3 кг. 10 таких книг весят больше или меньше 3 кг? 6 рабочих сделали работу за 3 дня. 10 рабочих сделают её быстрее или дольше? <span class="ans">больше; быстрее</span></li>
+    <li>Из 8 кг свежих яблок получается 3 кг сушёных. Сколько нужно свежих яблок, чтобы получить 6 кг сушёных? <span class="ans">16 кг</span></li>
+  </ol>
+  <p class="goalline">Если во второй задаче ученик сам начал с таблицы и прогноза, урок достиг цели.</p>
+</section>
+
+<h2 id="bank">Банк задач (без ответов)</h2>
+<section class="card bank">
+  <p class="goalline" style="margin:0">Для урока, дома и проверочной. Внутри разделов задачи идут от простых к сложным. Числа подобраны так, чтобы ответы выходили удобными, кроме раздела З, где ответ нужно осмыслить.</p>
+
+  <h3>А. Сделайте краткую запись и составьте пропорцию (решать не нужно)</h3>
+  <ol>
+    <li>7 м ткани стоят 1400 ₽. Сколько стоят 3 м такой ткани?</li>
+    <li>Велосипедист за 2 ч проехал 26 км. За сколько часов он проедет 39 км с той же скоростью?</li>
+    <li>9 рабочих выполнят работу за 4 дня. Сколько дней понадобится 6 рабочим?</li>
+    <li>На 5 одинаковых платьев уходит 12 м ткани. Сколько ткани нужно на 8 таких платьев?</li>
+    <li>Поезд прошёл путь за 5 ч со скоростью 60 км/ч. С какой скоростью он должен идти, чтобы пройти этот путь за 4 ч?</li>
+    <li>За 3 одинаковых альбома заплатили 270 ₽. Сколько таких альбомов можно купить на 450 ₽?</li>
+  </ol>
+
+  <h3>Б. Прямая пропорциональность</h3>
+  <ol>
+    <li>6 кг апельсинов стоят 720 ₽. Сколько стоят 4 кг?</li>
+    <li>За 4 ч турист прошёл 18 км. Сколько он пройдёт за 6 ч с той же скоростью?</li>
+    <li>Из 5 кг муки выпекают 7 кг хлеба. Сколько хлеба получится из 15 кг муки?</li>
+    <li>Для 8 порций салата нужно 600 г огурцов. Сколько огурцов нужно на 6 порций?</li>
+    <li>Станок за 12 мин изготавливает 40 деталей. Сколько деталей он изготовит за 30 мин?</li>
+    <li>15 л бензина хватает на 200 км. Сколько бензина нужно на 340 км?</li>
+    <li>В 200 г раствора содержится 14 г соли. Сколько соли в 350 г такого раствора?</li>
+    <li>Масса 5 м проволоки 1,2 кг. Какова масса 12 м такой проволоки?</li>
+    <li>Из 40 кг свежих грибов получается 3,2 кг сушёных. Сколько сушёных грибов получится из 25 кг свежих?</li>
+    <li>За 3,5 ч поезд прошёл 245 км. За сколько часов он пройдёт 420 км с той же скоростью?</li>
+    <li>12 одинаковых карандашей стоят 216 ₽. Сколько таких карандашей можно купить на 360 ₽?</li>
+    <li>Для покраски 15 м² стены нужно 2,4 кг краски. Сколько краски нужно для 40 м²?</li>
+  </ol>
+
+  <h3>В. Обратная пропорциональность</h3>
+  <ol>
+    <li>8 рабочих выполняют заказ за 9 дней. За сколько дней выполнят этот заказ 12 рабочих?</li>
+    <li>Пешеход прошёл путь за 3 ч со скоростью 5 км/ч. За сколько часов проедет этот путь велосипедист со скоростью 15 км/ч?</li>
+    <li>10 кранов наполняют бассейн за 6 ч. Сколько нужно таких кранов, чтобы наполнить бассейн за 4 ч?</li>
+    <li>Корма хватит 30 кроликам на 16 дней. На сколько дней хватит этого корма 40 кроликам?</li>
+    <li>Конфеты разложили в 18 коробок по 0,4 кг. Сколько коробок понадобится, если раскладывать по 0,6 кг?</li>
+    <li>Самолёт летел 2,5 ч со скоростью 720 км/ч. С какой скоростью нужно лететь, чтобы пройти этот путь за 2 ч?</li>
+    <li>Шаг Пети 60 см, шаг папы 90 см. Петя прошёл дорогу за 1500 шагов. Сколько шагов сделает на этой дороге папа?</li>
+    <li>На 4 полках стоят книги, по 36 на каждой. Книги переставили поровну на 6 полок. Сколько книг на каждой полке?</li>
+  </ol>
+
+  <h3>Г. Смешанные задачи: сначала определите тип</h3>
+  <ol>
+    <li>3 кг яблок стоят 270 ₽. Сколько стоят 7 кг?</li>
+    <li>5 маляров покрасят забор за 6 ч. За сколько часов покрасят этот забор 3 маляра?</li>
+    <li>Из 7 кг сливок получают 2 кг масла. Сколько сливок нужно, чтобы получить 5 кг масла?</li>
+    <li>Автомобиль ехал 2,5 ч со скоростью 48 км/ч. Сколько времени займёт тот же путь со скоростью 60 км/ч?</li>
+    <li>4 трубы наполняют цистерну за 15 мин. Сколько нужно таких труб, чтобы наполнить её за 12 мин?</li>
+    <li>Поезд проехал 360 км за 4 ч. Сколько он проедет за 7 ч с той же скоростью?</li>
+    <li>Из 25 г семян вырастили 400 растений. Сколько граммов семян нужно, чтобы вырастить 1000 растений?</li>
+    <li>15 рабочих могут вырыть канаву за 8 дней. За сколько дней выроют её 20 рабочих?</li>
+    <li>Ученик прочитал книгу за 12 дней, читая по 25 страниц в день. За сколько дней он прочитал бы её, читая по 30 страниц?</li>
+    <li>На 1 кг теста нужно 0,6 кг муки. Сколько теста получится из 2,4 кг муки?</li>
+  </ol>
+
+  <h3>Д. Внимание к единицам измерения</h3>
+  <ol>
+    <li>За 20 мин насос перекачивает 300 л воды. Сколько литров он перекачает за 2 ч?</li>
+    <li>250 г сыра стоят 180 ₽. Сколько стоят 1,5 кг этого сыра?</li>
+    <li>Улитка проползает 8 см за 2 мин. Сколько метров она проползёт за 1 ч?</li>
+    <li>Кусок проволоки длиной 3 м весит 450 г. Сколько весит кусок длиной 80 см?</li>
+    <li>Кран наполняет ведро на 10 л за 40 с. За сколько минут он наполнит бак на 150 л?</li>
+    <li>Турист проходит 1 км за 12 мин. Сколько километров он пройдёт за 2,5 ч?</li>
+  </ol>
+
+  <h3>Е. Проценты через пропорцию</h3>
+  <ol>
+    <li>Найдите 15 % от 240.</li>
+    <li>18 составляет 30 % числа. Найдите это число.</li>
+    <li>Сколько процентов составляет 45 от 180?</li>
+    <li>В классе 25 учеников, 60 % из них — девочки. Сколько в классе мальчиков?</li>
+    <li>Куртка стоила 4000 ₽. Её цена снизилась на 15 %. Сколько стоит куртка теперь?</li>
+    <li>В магазин привезли 600 кг овощей, продали 420 кг. Сколько процентов овощей продали?</li>
+  </ol>
+
+  <h3>Ж. Деление в данном отношении</h3>
+  <ol>
+    <li>Разделите число 72 в отношении 4 : 5.</li>
+    <li>Для компота берут яблоки и груши в отношении 5 : 3. Сколько килограммов яблок в 2,4 кг смеси?</li>
+    <li>Сплав олова и свинца содержит их в отношении 2 : 3. Сколько граммов олова в 450 г сплава?</li>
+    <li>Периметр прямоугольника 56 см, а его стороны относятся как 3 : 4. Найдите стороны.</li>
+    <li>Для бетона берут цемент, песок и щебень в отношении 1 : 2 : 4. Сколько щебня в 350 кг бетона?</li>
+    <li>Двое собрали 45 кг ягод, их доли относятся как 4 : 5. Сколько ягод собрал каждый?</li>
+  </ol>
+
+  <h3>З. Ответ нужно осмыслить</h3>
+  <ol>
+    <li>Для 180 детей заказали 4 автобуса по 45 мест. Сколько нужно автобусов по 35 мест?</li>
+    <li>Ткани хватает на 20 платьев, если на каждое расходовать 2,7 м. Сколько платьев получится, если расходовать по 3,2 м?</li>
+    <li>В 4 одинаковые коробки помещается 60 карандашей. Сколько таких коробок нужно для 100 карандашей?</li>
+    <li>Одной банки краски хватает на 12 м². Сколько банок нужно купить, чтобы покрасить 50 м²?</li>
+    <li>За 3 рейса лодка перевозит 36 человек. Сколько рейсов нужно, чтобы перевезти 50 человек?</li>
+  </ol>
+
+  <h3>И. Ловушки: можно ли решать пропорцией?</h3>
+  <ol>
+    <li>Бегун пробегает 100 м за 12 с. За сколько секунд он пробежит 1000 м?</li>
+    <li>Одно яйцо варится вкрутую 8 мин. Сколько минут будут вариться 3 яйца в одной кастрюле?</li>
+    <li>Трое музыкантов исполняют пьесу за 6 мин. За сколько минут исполнят её шестеро музыкантов?</li>
+    <li>Мальчику 10 лет, его рост 140 см. Какой рост будет у него в 20 лет?</li>
+    <li>Квадрат со стороной 3 см имеет площадь 9 см². Какова площадь квадрата со стороной 6 см?</li>
+    <li>Полотенце на верёвке сохнет 2 ч. Сколько часов будут сохнуть 4 полотенца на той же верёвке?</li>
+  </ol>
+
+  <h3>К. Повышенный уровень</h3>
+  <ol>
+    <li>12 рабочих могут выполнить работу за 10 дней. Через 4 дня 3 рабочих ушли. За сколько дней оставшиеся рабочие закончат работу?</li>
+    <li>Если раскладывать крупу по 1,5 кг, получится 24 пакета. Сколько пакетов получится, если раскладывать по 1,2 кг? А если по 1,6 кг, сколько крупы останется?</li>
+    <li>Велосипедист проехал расстояние между посёлками за 2 ч. Если бы он ехал на 3 км/ч быстрее, то проехал бы это расстояние за 1,5 ч. Найдите расстояние.</li>
+    <li>Мальчиков и девочек в классе в отношении 4 : 5, девочек на 3 больше. Сколько всего учеников в классе?</li>
+    <li>3 курицы за 3 дня несут 3 яйца. Сколько яиц снесут 6 кур за 6 дней?</li>
+  </ol>
+</section>
+
+<details>
+  <summary>Промпт, по которому собрана эта методичка (для следующих тем)</summary>
+<pre>Ты опытный методист по математике. Составь методичку урока для учителя-профессионала,
+который подготовится по ней за 10 минут.
+
+Вводные: тема «[Решение задач с помощью пропорций]», [6] класс.
+Ученики уже знают [пропорцию, её основное свойство, прямую и обратную
+пропорциональность, проценты]. Длительность [90] минут.
+
+Нужно:
+1. «Подготовка за 10 минут»: цель, 3 главные фразы урока, что приготовить.
+2. Главная мысль урока для учителя (неочевидная) и главные ошибки темы.
+3. Лента времени: блоки с минутами, сумма ровно [90].
+4. Порядок: разминка → краткая запись таблицей и прогноз → пять шагов и три способа →
+   единицы измерения → обратная зависимость и округление по смыслу →
+   проценты и деление в отношении → самостоятельная трёх уровней → итог.
+5. По каждому блоку: время и цель; 2–4 реплики; задачи с ответами;
+   какую ошибку ждать и как ученик поймает её сам.
+6. Рисунки, как в учебнике: таблица со стрелками, двойная числовая прямая,
+   схема шагов, таблица трёх способов, полоска частей, таблица округления.
+7. Банк задач БЕЗ ответов по разделам, включая ловушки без пропорциональности.
+8. Терминология как в учебнике, арифметика проверена, коротко и по делу.</pre>
+</details>
+
+<p class="note">Опора урока — <a href="../urok-1/">урок 1 «Отношения и пропорции»</a> и <a href="../urok-2/">урок 2 «Прямая и обратная пропорциональность»</a>. Для ученика на планшете подойдут <a href="../">модели темы</a>, экраны 2 «Цена за 1» и 5 «Ловушки».</p>
+</div>
+
+<script>
+(function(){
+  const B=[['Разминка',0,7,'check'],['Запись',7,20,'explain'],['5 шагов',20,35,'explain'],['Пауза',35,40,'pause'],
+    ['Единицы',40,55,'practice'],['Обратная',55,67,'practice'],['% и части',67,77,'practice'],['Самост.',77,87,'practice'],['Итог',87,90,'final']];
+  const NAMES=['Разминка: решить пропорцию и назвать тип','Краткая запись таблицей и прогноз ответа','Пять шагов и три способа решения','Пауза','Единицы измерения и задачи из жизни','Обратная зависимость и ответ «по смыслу»','Та же таблица: проценты и деление в данном отношении','Самостоятельная работа','Итог и проверка на выходе'];
+  const X=m=>10+m*(740/90), hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  let g='';
+  for(let t=0;t<=90;t+=10) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="18" y2="76" style="stroke:var(--line)"/><text x="${X(t)}" y="98" text-anchor="middle" style="font:12.5px var(--body);fill:var(--muted)">${t}</text>`;
+  B.forEach((b,i)=>{ const w=X(b[2])-X(b[1]); g+=`<rect x="${X(b[1])+1}" y="24" width="${w-2}" height="46" rx="5" style="fill:var(--k-${b[3]})"><title>${hm(b[1])}–${hm(b[2])}: ${NAMES[i]}</title></rect>`+
+     `<text x="${X(b[1])+w/2}" y="${w>40?44:52}" text-anchor="middle" style="font:700 15px var(--body);fill:#fff">${i+1}</text>`+
+     (w>60?`<text x="${X(b[1])+w/2}" y="62" text-anchor="middle" style="font:500 11.5px var(--body);fill:#fff">${b[2]-b[1]} мин</text>`:''); });
+  document.getElementById('tl').innerHTML=g;
+  document.getElementById('tlt').innerHTML=B.map((b,i)=>`<tr><td style="white-space:nowrap">${hm(b[1])}–${hm(b[2])} · <b>${b[2]-b[1]} мин</b></td><td>${i+1}. ${NAMES[i]}</td></tr>`).join('');
+
+  const BL='var(--k-explain)', OR='var(--k-practice)', GR='var(--k-pause)', RD='var(--bad)', PU='var(--k-final)';
+  const T=(x,y,t,st,col,anch)=>`<text x="${x}" y="${y}" text-anchor="${anch||'middle'}" style="font:${st} var(--body);fill:${col||'var(--ink)'}">${t}</text>`;
+  const arrow=(x,y1,y2,c)=>{ const d=y2>y1?1:-1; return `<path d="M${x} ${y1} L${x} ${y2}" style="stroke:${c};stroke-width:4;fill:none"/><path d="M${x-9} ${y2-d*12} L${x} ${y2} L${x+9} ${y2-d*12}" style="stroke:${c};stroke-width:4;fill:none;stroke-linejoin:round"/>`; };
+  // таблица-схема
+  function schema(id,rows,heads,dirs,note,noteCol){
+    let s=''; const x0=40, y0=20, cw=[150,170,170], rh=52;
+    const xs=[x0,x0+cw[0],x0+cw[0]+cw[1],x0+cw[0]+cw[1]+cw[2]];
+    s+=`<rect x="${x0}" y="${y0}" width="${xs[3]-x0}" height="${rh*3}" rx="10" style="fill:var(--surface);stroke:var(--line);stroke-width:2"/>`;
+    s+=`<rect x="${x0}" y="${y0}" width="${xs[3]-x0}" height="${rh}" rx="10" style="fill:var(--chip)"/>`;
+    [1,2].forEach(i=>s+=`<line x1="${x0}" x2="${xs[3]}" y1="${y0+rh*i}" y2="${y0+rh*i}" style="stroke:var(--line);stroke-width:2"/>`);
+    [1,2].forEach(i=>s+=`<line x1="${xs[i]}" x2="${xs[i]}" y1="${y0}" y2="${y0+rh*3}" style="stroke:var(--line);stroke-width:2"/>`);
+    s+=T((xs[0]+xs[1])/2,y0+33,'','600 16px','var(--muted)');
+    heads.forEach((h,i)=>s+=T((xs[i+1]+xs[i+2])/2,y0+33,h,'700 17px'));
+    rows.forEach((r,j)=>{ s+=T((xs[0]+xs[1])/2,y0+rh*(j+1)+33,r[0],'600 16px','var(--muted)');
+      r.slice(1).forEach((v,i)=>s+=T((xs[i+1]+xs[i+2])/2,y0+rh*(j+1)+34,v,'700 22px',v==='x'?PU:'var(--ink)')); });
+    dirs.forEach((d,i)=>{ const ax=xs[i+1]+cw[i+1]-24, top=y0+rh+10, bot=y0+rh*3-10; s+=d>0?arrow(ax,top,bot,d>0?BL:OR):arrow(ax,bot,top,OR); });
+    s+=T(xs[3]+24,y0+70,note[0],'700 17px',noteCol,'start')+T(xs[3]+24,y0+98,note[1],'600 15px','var(--muted)','start')+T(xs[3]+24,y0+122,note[2]||'','600 15px','var(--muted)','start');
+    document.getElementById(id).innerHTML=s;
+  }
+  schema('sch1',[['купили','4','360'],['покупаем','6','x']],['Масса, кг','Стоимость, ₽'],[1,1],['прямая','стрелки в одну сторону','прогноз: x > 360'],BL);
+  schema('sch2',[['было','80','3'],['стало','60','x']],['Скорость, км/ч','Время, ч'],[-1,1],['обратная','стрелки в разные стороны','прогноз: x > 3'],OR);
+  // двойная числовая прямая
+  let d=''; const L=60, Rr=720, sc=(Rr-L)/7;
+  d+=`<line x1="${L}" x2="${Rr}" y1="45" y2="45" style="stroke:var(--ink);stroke-width:2"/><line x1="${L}" x2="${Rr}" y1="105" y2="105" style="stroke:var(--ink);stroke-width:2"/>`;
+  d+=T(L-10,50,'кг','600 14px','var(--muted)','end')+T(L-10,110,'₽','600 14px','var(--muted)','end');
+  [[0,0],[1,90],[4,360],[6,540]].forEach(([k,r])=>{ const px=L+k*sc, hl=k===6, c=hl?PU:(k===1?GR:'var(--ink)');
+    d+=`<line x1="${px}" x2="${px}" y1="37" y2="53" style="stroke:${c};stroke-width:3"/><line x1="${px}" x2="${px}" y1="97" y2="113" style="stroke:${c};stroke-width:3"/>`;
+    d+=`<line x1="${px}" x2="${px}" y1="56" y2="94" style="stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4"/>`;
+    d+=T(px,30,k,'700 17px',c)+T(px,135,r,'700 17px',c); });
+  d+=T(Rr,80,'1 кг → 90 ₽','600 14px',GR,'end');
+  document.getElementById('dnl').innerHTML=d;
+  // пять шагов
+  let st=''; const S=[['1','Таблица','величины и единицы'],['2','Стрелки','куда меняется'],['3','Тип','прямая или обратная'],['4','Пропорция','составить и решить'],['5','Проверка','прогноз, 2-й способ']];
+  S.forEach((v,i)=>{ const x=8+i*150; st+=`<rect x="${x}" y="14" width="138" height="92" rx="12" style="fill:var(--surface);stroke:${i===2?OR:BL};stroke-width:2"/>`+T(x+69,42,v[0],'700 18px',i===2?OR:BL)+T(x+69,68,v[1],'700 16px')+T(x+69,90,v[2],'500 12.5px','var(--muted)');
+    if(i<4) st+=`<path d="M${x+140} 60 l8 0" style="stroke:var(--muted);stroke-width:2"/>`; });
+  document.getElementById('steps').innerHTML=st;
+  // полоска 3:5
+  let b=''; const bx=60, bw=640, pw=bw/8;
+  for(let i=0;i<8;i++){ const c=i<3?OR:BL; b+=`<rect x="${bx+i*pw}" y="40" width="${pw}" height="50" style="fill:${c};fill-opacity:.2;stroke:${c};stroke-width:2"/>`+T(bx+i*pw+pw/2,71,'30 г','600 14px'); }
+  b+=`<path d="M${bx} 28 H${bx+bw}" style="stroke:var(--ink);stroke-width:1.5"/><path d="M${bx} 22 v12 M${bx+bw} 22 v12" style="stroke:var(--ink);stroke-width:1.5"/>`+T(bx+bw/2,20,'весь сплав: 8 частей = 240 г','700 16px');
+  b+=`<path d="M${bx} 102 H${bx+3*pw}" style="stroke:${OR};stroke-width:2"/>`+T(bx+1.5*pw,124,'медь: 3 части = 90 г','700 15px',OR);
+  b+=`<path d="M${bx+3*pw} 102 H${bx+bw}" style="stroke:${BL};stroke-width:2"/>`+T(bx+5.5*pw,124,'цинк: 5 частей = 150 г','700 15px',BL);
+  document.getElementById('bar').innerHTML=b;
+})();
+</script>
+
+<nav class="msfoot" aria-label="Переход к другим материалам"><p class="ms-lbl">Другие материалы темы «Пропорции»:</p><div class="row"><a class="ms-btn ghost" href="../urok-2/">← Урок 2. Прямая и обратная пропорциональность</a><a class="ms-btn ghost" href="../">Модели для ученика →</a></div><div><a class="ms-btn" href="../../">← На главную</a></div></nav>
+</body>
+</html>
