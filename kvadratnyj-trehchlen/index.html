@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c56d8">
+<title>Квадратный трёхчлен — Математика в картинках</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+/* Layout: приложение на один экран. Сверху вкладки 1–3, в центре рисунок + панель управления, снизу «Назад / Дальше». Страница не прокручивается. */
+:root{
+  --bg:#eef1f7; --surface:#ffffff; --ink:#1b2333; --muted:#5c6577; --line:#d6dce8;
+  --accent:#2c56d8; --on-accent:#ffffff; --t1:#2c56d8; --t2:#d9771c; --t3:#1f9a6e; --bad:#c9373b; --good:#1f9a6e;
+  --chip:#e6ebf7;
+  --display:"Unbounded", "Golos Text", system-ui, sans-serif;
+  --body:"Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --surface:#1a202b; --ink:#e7ebf3; --muted:#9aa3b5; --line:#2e3646;
+    --accent:#7b9cff; --on-accent:#0e1320; --t1:#7b9cff; --t2:#f2a352; --t3:#4fcf9d; --bad:#ff6b6e; --good:#4fcf9d;
+    --chip:#232c3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#1a202b; --ink:#e7ebf3; --muted:#9aa3b5; --line:#2e3646;
+  --accent:#7b9cff; --on-accent:#0e1320; --t1:#7b9cff; --t2:#f2a352; --t3:#4fcf9d; --bad:#ff6b6e; --good:#4fcf9d;
+  --chip:#232c3c; color-scheme: dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;overscroll-behavior:none}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* ---- верх ---- */
+.top{display:flex;align-items:center;gap:16px;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.home{display:inline-flex;align-items:center;white-space:nowrap;padding:0 14px;height:48px;font-size:16px !important;background:var(--accent) !important;color:var(--on-accent) !important;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:22px;font-weight:700;flex:none}
+.home:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.brand{font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted)}
+.steps{display:flex;gap:6px;flex:1;justify-content:flex-end;flex-wrap:nowrap;overflow-x:auto}
+.steps button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.steps button .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--ink);font-size:15px}
+.steps button[aria-selected="true"]{background:var(--chip);color:var(--ink);border-color:var(--accent)}
+.steps button[aria-selected="true"] .num{background:var(--accent);color:var(--on-accent)}
+.steps button.done .num{background:var(--good);color:#fff}
+
+/* ---- экраны ---- */
+.screens{min-height:0;position:relative}
+.screen{display:none;height:100%;padding:14px 18px;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);grid-template-rows:minmax(0,1fr)}
+.screen.active{display:grid}
+.stage-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;display:flex;flex-direction:column;min-height:0;touch-action:pan-y}
+.stage-card h2{font-family:var(--display);font-weight:500;font-size:clamp(18px,2.2vw,23px);margin:0 0 4px;text-wrap:balance}
+.stage-card .sub{margin:0 0 8px;color:var(--muted);font-size:15px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.stage svg{width:100%;height:100%;max-height:100%;display:block}
+.panel{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box h3{margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.todo{list-style:none;margin:2px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;counter-reset:t;font-size:15px}
+.todo li{counter-increment:t;display:flex;align-items:center;gap:7px}
+.todo li::before{content:counter(t);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700;flex:none}
+.ask{margin:8px 0 2px;background:var(--chip);border-radius:10px;padding:9px 12px;font-size:15.5px}
+.ask b{color:var(--accent)}
+
+/* ---- элементы управления ---- */
+.ctl{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.chips button,.toggle{min-height:44px;padding:6px 14px;font-size:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
+.chips button[aria-pressed="true"],.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.slider{display:grid;grid-template-columns:5.6em 44px minmax(80px,1fr) 44px 2.6ch;align-items:center;gap:8px}
+.slider label{color:var(--muted);font-size:15px;white-space:nowrap}
+.slider output{font-weight:700;font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
+.step-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:22px;font-weight:600;line-height:1;display:grid;place-items:center}
+.step-btn:active{background:var(--chip)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--accent);border:3px solid var(--surface);margin-top:-11px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--surface)}
+input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.formula{display:grid;gap:8px;font-size:17px;font-variant-numeric:tabular-nums}
+.formula .row{display:grid;gap:1px}
+.formula .tag{font-size:12.5px;color:var(--muted)}
+.ok{color:var(--good);font-weight:700}
+.no{color:var(--bad);font-weight:700}
+.c1{color:var(--t1);font-weight:700}.c2{color:var(--t2);font-weight:700}.c3{color:var(--t3);font-weight:700}
+
+/* ---- низ ---- */
+.bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 18px;background:var(--surface);border-top:1px solid var(--line)}
+.nav{min-height:54px;padding:0 22px;border-radius:14px;font-size:18px;font-weight:600;border:1.5px solid var(--line);background:var(--surface)}
+.nav:disabled{opacity:.35;cursor:default}
+#prev{justify-self:start}
+#next{justify-self:end;background:var(--accent);border-color:var(--accent);color:var(--on-accent);min-width:200px}
+.where{text-align:center;color:var(--muted);font-size:15px}
+.where b{color:var(--ink)}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent);width:24px;border-radius:5px}
+
+svg text{font-family:var(--body)}
+
+/* ---- планшет вертикально и узкие экраны ---- */
+@media (orientation: portrait), (max-width: 860px){
+  .screen{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto}
+  .panel{max-height:52dvh}
+  .steps button .lbl{display:none}
+  .steps button{padding:6px}
+  .brand{font-size:16px}
+}
+@media (max-width: 520px){
+  .brand small{display:none}
+  .screen{padding:10px;gap:10px}
+  .bottom{padding:8px 10px}
+  #next{min-width:0}
+  .nav{padding:0 14px;font-size:16px}
+  .where .hint{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .screen.active .stage-card,.screen.active .panel{animation:enter .25s ease}
+  @keyframes enter{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+.bars-hint{font-size:14px;color:var(--muted)}
+.hist{display:flex;flex-wrap:wrap;gap:6px}
+.hist span{padding:3px 10px;border-radius:999px;font-size:14.5px;font-weight:600;background:var(--chip)}
+.hist span.y{color:var(--good)}.hist span.n{color:var(--bad)}
+.steps{min-width:0}.top{overflow:hidden}@media (max-width:520px){.brand{display:none}}</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="home" href="../">← На главную</a>
+    <div class="brand">Квадратный трёхчлен<small>8 класс · математика в картинках</small></div>
+    <nav class="steps" role="tablist" aria-label="Задания">
+      <button role="tab" data-go="0"><span class="num">1</span><span class="lbl">Плитки</span></button>
+      <button role="tab" data-go="1"><span class="num">2</span><span class="lbl">Корень → скобка</span></button>
+      <button role="tab" data-go="2"><span class="num">3</span><span class="lbl">Проверка</span></button>
+    </nav>
+  </header>
+
+  <main class="screens">
+    <!-- 1 Плитки -->
+    <section class="screen" role="tabpanel" aria-label="Сложи прямоугольник из плиток">
+      <div class="stage-card">
+        <h2>Сложи из плиток прямоугольник</h2>
+        <p class="sub" id="t-text"></p>
+        <ol class="todo"><li>Ползунком раздели полоски: сколько справа, сколько снизу.</li><li>Угол должен заполниться единицами без дыр и без лишних.</li><li>Прочитай стороны прямоугольника.</li></ol>
+        <div class="stage" id="t-stage"></div>
+        <p class="ask"><b>Вопрос:</b> какие два числа дают в сумме число полосок, а в произведении число единиц? Где ты это уже видел?</p>
+      </div>
+      <aside class="panel">
+        <div class="box ctl">
+          <div class="chips" id="t-presets" role="group" aria-label="Трёхчлен"></div>
+          <div class="slider"><label for="t-m">Справа</label><input type="range" id="t-m" min="0" max="5" value="1"><output id="t-m-out" for="t-m">1</output></div>
+        </div>
+        <div class="box formula" id="t-formula"></div>
+      </aside>
+    </section>
+
+    <!-- 2 Корень → скобка -->
+    <section class="screen" role="tabpanel" aria-label="Корни и скобки">
+      <div class="stage-card">
+        <h2>Каждому корню — своя скобка</h2>
+        <p class="sub">Двигай корни. Трёхчлен равен нулю ровно там, где обнуляется одна из скобок.</p>
+        <ol class="todo"><li>Поставь корень на −3. Какая скобка?</li><li>Совмести два корня.</li><li>Поменяй a и посмотри, что изменилось.</li></ol>
+        <div class="stage" id="r-stage"></div>
+        <p class="ask"><b>Вопрос:</b> почему корню −3 соответствует скобка (x + 3), а не (x − 3)?</p>
+      </div>
+      <aside class="panel">
+        <div class="box ctl">
+          <div class="slider"><label for="r-1">Корень x₁</label><input type="range" id="r-1" min="-6" max="6" value="2"><output id="r-1-out" for="r-1">2</output></div>
+          <div class="slider"><label for="r-2">Корень x₂</label><input type="range" id="r-2" min="-6" max="6" value="-3"><output id="r-2-out" for="r-2">−3</output></div>
+          <div class="chips" id="r-a" role="group" aria-label="Старший коэффициент"></div>
+        </div>
+        <div class="box formula" id="r-formula"></div>
+      </aside>
+    </section>
+
+    <!-- 3 Проверка -->
+    <section class="screen" role="tabpanel" aria-label="Проверка разложения подстановкой">
+      <div class="stage-card">
+        <h2>Проверь разложение подстановкой</h2>
+        <p class="sub" id="c-text"></p>
+        <ol class="todo"><li>Выбери разложение.</li><li>Подставь x = 0, потом x = 10.</li><li>Реши: верно или нет?</li></ol>
+        <div class="stage" id="c-stage"></div>
+        <p class="ask"><b>Вопрос:</b> почему проверки при x = 0 иногда мало?</p>
+      </div>
+      <aside class="panel">
+        <div class="box ctl">
+          <div class="chips" id="c-presets" role="group" aria-label="Трёхчлен"></div>
+          <div class="chips" id="c-cands" role="group" aria-label="Разложение"></div>
+          <div class="slider"><label for="c-x">x =</label><input type="range" id="c-x" min="-5" max="10" value="0"><output id="c-x-out" for="c-x">0</output></div>
+          <div class="chips"><button class="toggle" id="c-0">x = 0</button><button class="toggle" id="c-10">x = 10</button></div>
+        </div>
+        <div class="box formula" id="c-formula"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <button class="nav" id="prev">← Назад</button>
+    <div class="where"><b id="where-n">Задание 1 из 3</b><div class="dots" id="dots"></div></div>
+    <button class="nav" id="next">Дальше →</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const M = '−';
+  const FS = 'font-family:var(--body);';
+  const redraw = {};
+  const num = n => (n<0?M:'')+String(Math.abs(Math.round(n*1000)/1000)).replace('.',',');
+
+  function linkSlider(id, cb){
+    const el = $(id), out = $(id+'-out'), wrap = el.parentNode;
+    const minus = document.createElement('button'); minus.className='step-btn'; minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label','Меньше');
+    const plus = document.createElement('button'); plus.className='step-btn'; plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Больше');
+    wrap.insertBefore(minus, el); wrap.insertBefore(plus, out);
+    const show = () => out.textContent = num(+el.value);
+    const set = v => { v = Math.max(+el.min, Math.min(+el.max, v)); el.value = v; show(); cb(); };
+    minus.addEventListener('click', ()=> set(+el.value - 1));
+    plus.addEventListener('click', ()=> set(+el.value + 1));
+    el.addEventListener('input', () => { show(); cb(); });
+    el._set = set; show();
+  }
+  function chips(container, items, cb, start){
+    container.innerHTML='';
+    items.forEach((it,i)=>{
+      const b = document.createElement('button'); b.type='button'; b.textContent = it; b.setAttribute('aria-pressed', i===start ? 'true':'false');
+      b.addEventListener('click', ()=>{ [...container.children].forEach((c,j)=>c.setAttribute('aria-pressed', j===i?'true':'false')); cb(i); });
+      container.appendChild(b);
+    });
+  }
+  const svgWrap = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${label}">${body}</svg>`;
+  const T = (x,y,txt,st,anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor||'middle'}" style="${FS}${st}">${txt}</text>`;
+  // скобка для корня r: (x − r), (x + r), x
+  const br = r => r===0 ? 'x' : `(x ${r>0?M:'+'} ${num(Math.abs(r))})`;
+  // многочлен ax²+bx+c красиво
+  function poly(a,b,c){
+    let s = (a===1?'':a===-1?M:num(a))+'x²';
+    if(b) s += ` ${b>0?'+':M} ${Math.abs(b)===1?'':num(Math.abs(b))}x`;
+    if(c) s += ` ${c>0?'+':M} ${num(Math.abs(c))}`;
+    return s;
+  }
+
+  /* ---------- 1. Плитки ---------- */
+  const TP=[[5,6],[4,3],[6,8],[7,12],[6,9],[7,10],[8,12]];
+  let tp=0;
+  chips($('t-presets'), TP.map(([b,c])=>poly(1,b,c)), i=>{ tp=i; const el=$('t-m'); el.max=TP[i][0]; if(+el.value>TP[i][0]) el.value=1; $('t-m-out').textContent=el.value; drawTiles(); }, 0);
+  function drawTiles(){
+    const [b,c]=TP[tp], m=+$('t-m').value, n=b-m, corner=m*n, ok=corner===c;
+    $('t-text').textContent=`Есть плитки: один квадрат x², ${b} полосок x и ${c} единиц. Сложи из всех плиток один прямоугольник.`;
+    const X=118, u=29, ox=70, oy=46;
+    const R=(x,y,w,h,col,dash)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="fill:${col};fill-opacity:${dash?0:.22};stroke:${col};stroke-width:2;${dash?'stroke-dasharray:5 4':''}"/>`;
+    let g='';
+    g+=R(ox,oy,X,X,'var(--t1)')+T(ox+X/2,oy+X/2+9,'x²','fill:var(--ink);font-size:24px;font-weight:700');
+    for(let i=0;i<m;i++) g+=R(ox+X+i*u,oy,u,X,'var(--t2)')+T(ox+X+i*u+u/2,oy+X/2+6,'x','fill:var(--ink);font-size:15px;font-weight:700');
+    for(let j=0;j<n;j++) g+=R(ox,oy+X+j*u,X,u,'var(--t2)')+T(ox+X/2,oy+X+j*u+u/2+6,'x','fill:var(--ink);font-size:15px;font-weight:700');
+    let placed=0;
+    for(let j=0;j<n;j++) for(let i=0;i<m;i++){
+      const x=ox+X+i*u, y=oy+X+j*u;
+      if(placed<c){ g+=R(x,y,u,u,'var(--t3)')+T(x+u/2,y+u/2+5,'1','fill:var(--ink);font-size:13px;font-weight:700'); placed++; }
+      else g+=R(x,y,u,u,'var(--bad)',true);
+    }
+    const extra=c-placed;
+    const W=X+m*u, H=X+n*u;
+    g+=`<path d="M${ox} ${oy-12} H${ox+W}" style="stroke:var(--muted);stroke-width:1.5"/>`+T(ox+W/2,oy-19,m?`x + ${m}`:'x','fill:var(--ink);font-size:18px;font-weight:700');
+    g+=`<path d="M${ox-12} ${oy} V${oy+H}" style="stroke:var(--muted);stroke-width:1.5"/>`+T(ox-18,oy+H/2+6,n?`x + ${n}`:'x','fill:var(--ink);font-size:18px;font-weight:700','end');
+    // лоток лишних единиц
+    const tx=470, ty=70;
+    if(extra>0){
+      g+=T(tx,ty-14,`Не поместились: ${extra}`,'fill:var(--bad);font-size:16px;font-weight:700','start');
+      for(let k=0;k<extra;k++) g+=R(tx+(k%6)*(u+6),ty+Math.floor(k/6)*(u+6),u,u,'var(--t3)')+T(tx+(k%6)*(u+6)+u/2,ty+Math.floor(k/6)*(u+6)+u/2+5,'1','fill:var(--ink);font-size:13px;font-weight:700');
+    }
+    if(corner>c) g+=T(tx,ty-14,`Дырок: ${corner-c}`,'fill:var(--bad);font-size:16px;font-weight:700','start')+T(tx,ty+12,'единиц не хватает','fill:var(--muted);font-size:14px','start');
+    if(ok) g+=T(tx,ty-14,'Прямоугольник сложился ✓','fill:var(--good);font-size:17px;font-weight:700','start');
+    $('t-stage').innerHTML=svgWrap(760,Math.max(330,oy+H+20),'Прямоугольник из плиток',g);
+    $('t-formula').innerHTML=
+      `<div class="row"><span class="tag">Полоски</span><span>справа ${m}, снизу ${n}: ${m} + ${n} = <b>${b}</b></span></div>`+
+      `<div class="row"><span class="tag">Угол</span><span>${n} · ${m} = <b class="${ok?'ok':'no'}">${corner}</b> клеток, а единиц ${c}</span></div>`+
+      (ok?`<div class="row"><span class="tag">Стороны прямоугольника</span><span class="ok">${poly(1,b,c)} = (x + ${n})(x + ${m})</span></div>`
+         :`<div class="row"><span class="tag">Пока не получилось</span><span>${corner<c?'угол слишком маленький':'угол слишком большой'}: нужно ${c} клеток</span></div>`);
+  }
+  linkSlider('t-m', drawTiles);
+  redraw[0]=drawTiles;
+
+  /* ---------- 2. Корень → скобка ---------- */
+  const AV=[1,2,-1]; let ai=0;
+  chips($('r-a'), ['a = 1','a = 2','a = −1'], i=>{ ai=i; drawRoots(); }, 0);
+  function drawRoots(){
+    const x1=+$('r-1').value, x2=+$('r-2').value, a=AV[ai];
+    const f=x=>a*(x-x1)*(x-x2), b=-a*(x1+x2), c=a*x1*x2;
+    const L=40, Rr=720, X=v=>L+(v+7)*(Rr-L)/14;
+    const v0=(x1+x2)/2, ext=Math.abs(f(v0));
+    const Y0=175, ys=Math.min(14, 120/Math.max(ext,6));
+    const Y=v=>Y0-v*ys;
+    let g=`<defs><clipPath id="clp"><rect x="${L}" y="44" width="${Rr-L}" height="258"/></clipPath></defs>`;
+    for(let k=-7;k<=7;k++) g+=`<line x1="${X(k)}" x2="${X(k)}" y1="${Y0-5}" y2="${Y0+5}" style="stroke:var(--ink)"/>`+T(X(k),Y0+22,num(k),'fill:var(--muted);font-size:12.5px');
+    g+=`<line x1="${L}" x2="${Rr}" y1="${Y0}" y2="${Y0}" style="stroke:var(--ink);stroke-width:1.6"/>`;
+    let d=''; for(let i=0;i<=280;i++){ const xv=-7+i*14/280; d+=(i?'L':'M')+X(xv).toFixed(1)+' '+Y(f(xv)).toFixed(1); }
+    g+=`<path d="${d}" clip-path="url(#clp)" style="fill:none;stroke:var(--accent);stroke-width:3"/>`;
+    const same=x1===x2;
+    const dot=(r,col,lab,dy)=>`<circle cx="${X(r)}" cy="${Y0}" r="9" style="fill:${col};stroke:var(--surface);stroke-width:2.5"/>`+T(X(r),322+dy,lab,`fill:${col};font-size:17px;font-weight:700`);
+    g+=dot(x1,'var(--t2)',`${br(x1)} = 0`,0);
+    if(!same) g+=dot(x2,'var(--t3)',`${br(x2)} = 0`,Math.abs(x1-x2)<3?-20:0);
+    const aT=a===1?'':a===-1?M:String(a);
+    const fac = same ? `${aT}<tspan style="fill:var(--t2)">${br(x1)}</tspan>²` : `${aT}<tspan style="fill:var(--t2)">${br(x1)}</tspan><tspan style="fill:var(--t3)">${br(x2)}</tspan>`;
+    g+=T(380,28,`y = ${fac}`,'fill:var(--ink);font-size:24px;font-weight:700');
+    $('r-stage').innerHTML=svgWrap(760,334,'График трёхчлена и его корни',g);
+    const D=b*b-4*a*c;
+    $('r-formula').innerHTML=
+      `<div class="row"><span class="tag">Скобки</span><span><b>${aT}${same?`${br(x1)}²`:br(x1)+br(x2)}</b></span></div>`+
+      `<div class="row"><span class="tag">Раскрыли скобки</span><span>${poly(a,b,c)}</span></div>`+
+      `<div class="row"><span class="tag">Проверка по Виету</span><span>x₁ + x₂ = ${num(x1+x2)} = ${M}b/a; x₁ · x₂ = ${num(x1*x2)} = c/a</span></div>`+
+      `<div class="row"><span class="tag">Дискриминант</span><span>D = ${num(D)} ${D>0?'> 0: два корня':'= 0: один корень, скобка в квадрате'}</span></div>`;
+  }
+  linkSlider('r-1', drawRoots); linkSlider('r-2', drawRoots);
+  redraw[1]=drawRoots;
+
+  /* ---------- 3. Проверка ---------- */
+  const CP=[
+    {t:'x² + 2x − 15', f:x=>x*x+2*x-15, c:[['(x − 5)(x + 3)',x=>(x-5)*(x+3)],['(x + 5)(x − 3)',x=>(x+5)*(x-3)]], ok:1},
+    {t:'2x² − 7x + 3', f:x=>2*x*x-7*x+3, c:[['(x − 3)(2x − 1)',x=>(x-3)*(2*x-1)],['(x − 3)(x − 1/2)',x=>(x-3)*(x-0.5)]], ok:0},
+    {t:'x² − 6x + 9', f:x=>x*x-6*x+9, c:[['(x − 3)(x + 3)',x=>(x-3)*(x+3)],['(x − 3)²',x=>(x-3)*(x-3)]], ok:1},
+    {t:'x² + x − 6', f:x=>x*x+x-6, c:[['(x − 2)(x + 3)',x=>(x-2)*(x+3)],['(x + 2)(x − 3)',x=>(x+2)*(x-3)]], ok:0}
+  ];
+  let cp=0, cc=0, tried=new Map();
+  function setPreset(i){ cp=i; cc=0; tried=new Map();
+    chips($('c-cands'), CP[i].c.map(v=>v[0]), j=>{ cc=j; tried=new Map(); drawCheck(); }, 0); drawCheck(); }
+  chips($('c-presets'), CP.map(p=>p.t), setPreset, 0);
+  function drawCheck(){
+    const p=CP[cp], [lab,g2]=p.c[cc], x=+$('c-x').value, v1=p.f(x), v2=g2(x), eq=Math.abs(v1-v2)<1e-9;
+    tried.set(x,eq);
+    $('c-text').textContent=`Ученик разложил трёхчлен ${p.t} = ${lab}. Проверь, верно ли.`;
+    const mx=Math.max(10,Math.abs(v1),Math.abs(v2)), base=170, sc=130/mx, bw=150;
+    const bar=(cx,v,col,name,expr)=>{ const h=Math.abs(v)*sc, y=v>=0?base-h:base;
+      return `<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(h,2)}" rx="6" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:2"/>`+
+        T(cx,v>=0?y-10:y+h+24,num(v),`fill:var(--ink);font-size:24px;font-weight:700`)+T(cx,322,name,'fill:var(--muted);font-size:15px;font-weight:600')+T(cx,345,expr,`fill:${col};font-size:17px;font-weight:700`); };
+    let g=`<line x1="120" x2="640" y1="${base}" y2="${base}" style="stroke:var(--ink);stroke-width:1.6"/>`+T(110,base+5,'0','fill:var(--muted);font-size:13px','end');
+    g+=bar(250,v1,'var(--t1)','трёхчлен',p.t)+bar(510,v2,eq?'var(--good)':'var(--bad)','разложение',lab);
+    g+=T(380,base-50,eq?'=':'≠',`fill:${eq?'var(--good)':'var(--bad)'};font-size:44px;font-weight:700`);
+    g+=T(380,base+60,`при x = ${num(x)}`,'fill:var(--ink);font-size:20px;font-weight:700');
+    $('c-stage').innerHTML=svgWrap(760,360,'Значения трёхчлена и разложения',g);
+    const anyNo=[...tried.values()].some(v=>!v);
+    const hist=[...tried.entries()].sort((a,b)=>a[0]-b[0]).map(([k,v])=>`<span class="${v?'y':'n'}">x = ${num(k)} ${v?'✓':'✗'}</span>`).join('');
+    $('c-formula').innerHTML=
+      `<div class="row"><span class="tag">Проверенные точки</span><div class="hist">${hist}</div></div>`+
+      `<div class="row"><span class="tag">Вывод</span><span>${anyNo?'<b class="no">Разложение неверное</b>: хотя бы в одной точке значения разные.':
+        (tried.size>=2&&tried.has(0)&&tried.has(10)?'<b class="ok">Совпало при x = 0 и x = 10.</b> Скорее всего, разложение верное.':'Пока совпадает. Одной точки мало: проверь ещё при x = 10.')}</span></div>`;
+  }
+  linkSlider('c-x', drawCheck);
+  $('c-0').addEventListener('click',()=>$('c-x')._set(0));
+  $('c-10').addEventListener('click',()=>$('c-x')._set(10));
+  redraw[2]=drawCheck;
+  setPreset(0);
+
+  /* ---------- навигация ---------- */
+  const screens=[...document.querySelectorAll('.screen')], tabs=[...document.querySelectorAll('.steps button')], N=screens.length, dots=$('dots');
+  for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+  const seen=new Set(); let cur=0;
+  function go(i,push){
+    cur=(i+N)%N; seen.add(cur);
+    screens.forEach((s,j)=>s.classList.toggle('active', j===cur));
+    tabs.forEach((t,j)=>{ t.setAttribute('aria-selected', j===cur?'true':'false'); t.classList.toggle('done', seen.has(j)&&j!==cur); });
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on', j===cur));
+    $('where-n').textContent=`Задание ${cur+1} из ${N}`;
+    $('prev').disabled=cur===0;
+    $('next').textContent= cur===N-1 ? 'К началу ↺' : 'Дальше →';
+    redraw[cur]();
+    tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+    if(push!==false){ try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){} }
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+  $('prev').addEventListener('click',()=>go(cur-1));
+  $('next').addEventListener('click',()=>go(cur+1));
+  document.addEventListener('keydown',e=>{ if(e.target&&e.target.type==='range') return; if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft'&&cur>0) go(cur-1); });
+  document.querySelectorAll('.stage-card').forEach(card=>{
+    let sx=0,sy=0,t=0;
+    card.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;t=Date.now();},{passive:true});
+    card.addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy; if(Math.abs(dx)>70&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-t<700){ if(dx<0) go(cur+1); else if(cur>0) go(cur-1);} },{passive:true});
+  });
+  window.addEventListener('hashchange',()=>{ const n=parseInt(location.hash.slice(1),10); if(n>=1&&n<=N&&n-1!==cur) go(n-1,false); });
+  const start=parseInt(location.hash.slice(1),10);
+  go(start>=1&&start<=N?start-1:0,false);
+})();
+</script>
+</body>
+</html>
