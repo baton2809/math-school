@@ -342,14 +342,15 @@ svg text{font-family:var(--body)}
     const p=CP[cp], [lab,g2]=p.c[cc], x=+$('c-x').value, v1=p.f(x), v2=g2(x), eq=Math.abs(v1-v2)<1e-9;
     tried.set(x,eq);
     $('c-text').textContent=`Ученик разложил трёхчлен ${p.t} = ${lab}. Проверь, верно ли.`;
-    const mx=Math.max(10,Math.abs(v1),Math.abs(v2)), base=170, sc=130/mx, bw=150;
+    const top=Math.max(0,v1,v2), bot=Math.min(0,v1,v2), span=Math.max(top-bot,10), sc=185/span, base=100+top*sc, bw=150;
+    const col2=eq?'var(--good)':'var(--bad)';
     const bar=(cx,v,col,name,expr)=>{ const h=Math.abs(v)*sc, y=v>=0?base-h:base;
       return `<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(h,2)}" rx="6" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:2"/>`+
-        T(cx,v>=0?y-10:y+h+24,num(v),`fill:var(--ink);font-size:24px;font-weight:700`)+T(cx,322,name,'fill:var(--muted);font-size:15px;font-weight:600')+T(cx,345,expr,`fill:${col};font-size:17px;font-weight:700`); };
+        T(cx,76,num(v),`fill:${col};font-size:30px;font-weight:700`)+T(cx,320,name,'fill:var(--muted);font-size:15px;font-weight:600')+T(cx,344,expr,`fill:${col};font-size:17px;font-weight:700`); };
     let g=`<line x1="120" x2="640" y1="${base}" y2="${base}" style="stroke:var(--ink);stroke-width:1.6"/>`+T(110,base+5,'0','fill:var(--muted);font-size:13px','end');
-    g+=bar(250,v1,'var(--t1)','трёхчлен',p.t)+bar(510,v2,eq?'var(--good)':'var(--bad)','разложение',lab);
-    g+=T(380,base-50,eq?'=':'≠',`fill:${eq?'var(--good)':'var(--bad)'};font-size:44px;font-weight:700`);
-    g+=T(380,base+60,`при x = ${num(x)}`,'fill:var(--ink);font-size:20px;font-weight:700');
+    g+=bar(250,v1,'var(--t1)','трёхчлен',p.t)+bar(510,v2,col2,'разложение',lab);
+    g+=T(380,30,`при x = ${num(x)}`,'fill:var(--ink);font-size:19px;font-weight:700');
+    g+=T(380,80,eq?'=':'≠',`fill:${col2};font-size:40px;font-weight:700`);
     $('c-stage').innerHTML=svgWrap(760,360,'Значения трёхчлена и разложения',g);
     const anyNo=[...tried.values()].some(v=>!v);
     const hist=[...tried.entries()].sort((a,b)=>a[0]-b[0]).map(([k,v])=>`<span class="${v?'y':'n'}">x = ${num(k)} ${v?'✓':'✗'}</span>`).join('');
