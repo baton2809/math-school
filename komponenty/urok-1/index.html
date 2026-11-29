@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компоненты действий: как найти неизвестное — методичка для учителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: одна колонка ~780px. Сверху «подготовка за 10 минут» и лента времени, ниже блоки урока карточками с бейджем времени. Печатается на A4. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--accent:#2c56d8;--chip:#e8edf8;
+--k-check:#6b7a99;--k-explain:#2c56d8;--k-practice:#d9771c;--k-pause:#1f9a6e;--k-final:#8a4fd1;--good:#1f9a6e;--bad:#c9373b;--blue:#2563eb;--yellow:#eab308;
+--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.kicker{margin:0;color:var(--muted);font-size:14px}
+.lead{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--display);font-weight:500;font-size:21px;margin:10px 0 0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prep{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.prep h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep ol,.prep ul{margin:0;padding-left:20px}
+.prep li{margin:3px 0}
+.phrases li{font-weight:600}
+.goal{margin:0 0 12px;font-size:18px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--kc);border-radius:14px;padding:16px 20px;display:grid;gap:10px;break-inside:avoid}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--kc);font-size:15px;white-space:nowrap}
+.dur{background:var(--kc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .dur{color:#0e1320}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dur{color:#0e1320}}
+.bhead h3{margin:0;font-size:19px;flex:1 1 280px}
+.goalline{margin:0;color:var(--muted)}
+.say{margin:0;padding:10px 14px;background:var(--chip);border-radius:10px;display:grid;gap:4px}
+.say p{margin:0}
+.say p::before{content:"— ";color:var(--muted)}
+.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:4px 0 0}
+.tasks{margin:0;padding-left:22px;display:grid;gap:6px}
+.ans{color:var(--good);font-weight:600;white-space:nowrap}
+.watch{margin:0;padding:8px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.watch b{color:var(--bad)}
+.tab{font-size:15px;color:var(--muted)}
+figure{margin:4px 0 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.k-check{--kc:var(--k-check)}.k-explain{--kc:var(--k-explain)}.k-practice{--kc:var(--k-practice)}.k-pause{--kc:var(--k-pause)}.k-final{--kc:var(--k-final)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:14px;background:var(--chip);border-radius:10px;padding:12px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prep{grid-template-columns:1fr}.block{padding:14px}}
+@media print{body{background:#fff;font-size:12.5pt}.wrap{max-width:none;padding:0}.back,details{display:none}.card,.block{border-color:#bbb}}
+
+.bank h3{font-size:17px;margin:20px 0 6px}.bank ol{margin:0;padding-left:24px;display:grid;gap:5px}.bank li{max-width:72ch}th{text-transform:none;letter-spacing:0;font-size:13px}
+.wrap>*,.block>*{min-width:0}figure{min-width:0}table.grid{width:auto;font-size:20px;font-weight:700}table.grid th,table.grid td{border:2px solid var(--line);text-align:center;padding:10px 22px}table.grid thead th{background:var(--chip);color:var(--ink);font-size:18px}table.grid tbody th{background:var(--chip);color:var(--ink);font-size:18px}</style>
+<style>
+.msnav{position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #cfd6e3;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msnav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:"Golos Text",system-ui,sans-serif}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ms-btn.ghost{background:#fff;color:#1d4ed8 !important;border:2px solid #1d4ed8}
+.ms-crumb{font-size:16px;color:#4b5563;line-height:1.4}
+.ms-crumb a{color:#1d4ed8;font-weight:600}
+.ms-crumb b{color:#111827}
+.msfoot{max-width:920px;margin:24px auto 40px;padding:18px 16px;border-top:2px solid #cfd6e3;display:grid;gap:12px;font-family:"Golos Text",system-ui,sans-serif}
+.msfoot .ms-btn.ghost{white-space:normal;text-align:center;padding:8px 18px}.msfoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.msfoot .ms-lbl{font-size:15px;color:#4b5563;margin:0}
+.ms-btn:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+@media print{.msnav,.msfoot{display:none}}
+</style>
+<style>
+.cw{color:#1d4ed8;background:#dbeafe;padding:0 6px;border-radius:6px;font-weight:700;white-space:nowrap}
+.cp{color:#b45309;background:#ffedd5;padding:0 6px;border-radius:6px;font-weight:700;white-space:nowrap}
+.cx{color:#7c3aed;background:#ede9fe;padding:0 6px;border-radius:6px;font-weight:700;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kcard{border:2px dashed #94a3b8;border-radius:14px;padding:14px 16px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.kcard h4{margin:0 0 8px;font-size:19px}
+.kcard p,.kcard li{font-size:16.5px;line-height:1.45;margin:4px 0}
+.kcard ol{margin:4px 0;padding-left:22px}
+.kcard svg{width:100%;max-width:330px;display:block;margin:4px auto}
+@media (max-width:640px){.ans{white-space:normal}}
+.printbtn{display:inline-block;margin:6px 0 12px;padding:12px 20px;border-radius:12px;border:0;background:#1d4ed8;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+@media print{
+  body.print-cards .wrap>*:not(#cards-wrap){display:none !important}
+  body.print-cards .msnav,body.print-cards .msfoot,body.print-cards .printbtn,body.print-cards #cards-wrap>p{display:none !important}
+  body.print-cards .wrap{padding:0;max-width:none}
+  .kcard{border-color:#64748b}
+  .cw,.cp,.cx{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<nav class="msnav" aria-label="Навигация"><div class="in"><a class="ms-btn" href="../../">← На главную</a><div class="ms-crumb">Вы здесь: <a href="../../">Главная</a> › <a href="../../#grade-5">5 класс</a> › Уравнения › <b>Урок 3. Компоненты действий: как найти неизвестное</b></div></div></nav>
+<div class="wrap">
+<div>
+  <p class="kicker">5 класс (повторение 4 класса) · для ученика, который решает простые уравнения, но теряется в сложных · 90 минут</p>
+  <h1>Урок 3. Компоненты действий: как найти неизвестное</h1>
+  <p class="lead">Методичка для учителя: цветовая схема, лента времени, что говорить, задачи с ответами и где ждать ошибку. Ниже <a href="#cards">карточки для печати</a> и <a href="#bank">банк задач</a> без ответов: 56 заданий.</p>
+</div>
+
+<section class="card">
+  <p class="goal"><b>Цель урока:</b> ученик называет роли чисел в каждом действии, находит любой неизвестный компонент по одному правилу «целое и части» и решает уравнения, где неизвестное спрятано в скобке, например <span class="cw">240000</span> : <span class="cx">(x + 5)</span> = <span class="cp">4000</span>.</p>
+  <div class="prep">
+    <div>
+      <h3>Подготовка за 10 минут</h3>
+      <ol>
+        <li>Распечатать <a href="#cards">6 карточек</a>, лучше в цвете, и разрезать.</li>
+        <li>Три фломастера: синий (целое), оранжевый (часть), фиолетовый (коробка с неизвестным).</li>
+        <li>Пробежать ленту времени (2 мин).</li>
+        <li>Выбрать 6–8 заданий на дом из <a href="#bank">банка</a>.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три фразы урока</h3>
+      <ul class="phrases">
+        <li>«Где здесь целое? Покрась его синим».</li>
+        <li>«Ищешь целое — собирай. Ищешь часть — из целого убирай другую часть».</li>
+        <li>«Скобка — это коробка. Сначала найди коробку, потом открой ее».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Главная мысль урока для учителя</h3>
+  <p style="margin:0 0 8px">Обычно ребенок учит шесть правил словами: «чтобы найти делитель, надо делимое разделить на частное» и так далее. Слова похожи друг на друга, и в сложном примере они путаются. Замените шесть правил одним: в каждом действии есть <span class="cw">целое</span> и две <span class="cp">части</span>. <span class="cw">Целое</span> — это сумма, уменьшаемое, произведение, делимое. Если неизвестно целое, его собирают (складывают или умножают). Если неизвестна часть, из целого убирают другую часть (вычитают или делят). Это модель «целое — части» из сингапурской математики. Ребенку нужно узнать «кто здесь целое», а не вспоминать формулировку.</p>
+  <p style="margin:0">На сложном примере ученик ломается по двум причинам, и они складываются. Во-первых, он не видит, что скобка — это одно число со своей ролью. Во-вторых, большие числа съедают внимание, и на роли его уже не хватает. Поэтому на уроке эти навыки разведены: сначала ученик красит роли, ничего не считая, потом находит коробку, и только потом считает. Для больших чисел есть два приема: «маленький близнец» и «нули».</p>
+</section>
+
+<h2>Цветовая схема (одна на весь урок и на дом)</h2>
+<section class="card">
+  <figure style="margin:0"><div class="scroll"><table>
+    <thead><tr><th>Действие</th><th><span class="cw">Целое</span></th><th><span class="cp">Части</span></th><th>Пример</th><th>Неизвестно целое</th><th>Неизвестна часть</th></tr></thead>
+    <tbody>
+      <tr><td>Сложение</td><td>сумма</td><td>слагаемые</td><td><span class="cp">5</span> + <span class="cp">7</span> = <span class="cw">12</span></td><td>сложи части</td><td>целое − другая часть</td></tr>
+      <tr><td>Вычитание</td><td>уменьшаемое</td><td>вычитаемое, разность</td><td><span class="cw">12</span> − <span class="cp">5</span> = <span class="cp">7</span></td><td>сложи части</td><td>целое − другая часть</td></tr>
+      <tr><td>Умножение</td><td>произведение</td><td>множители</td><td><span class="cp">6</span> · <span class="cp">4</span> = <span class="cw">24</span></td><td>умножь части</td><td>целое : другая часть</td></tr>
+      <tr><td>Деление</td><td>делимое</td><td>делитель, частное</td><td><span class="cw">24</span> : <span class="cp">6</span> = <span class="cp">4</span></td><td>умножь части</td><td>целое : другая часть</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 1. Все шесть школьных правил в одной таблице. В вычитании и делении целое стоит первым, а в сложении и умножении — после знака «=».</figcaption></figure>
+</section>
+
+<h2>Лента времени</h2>
+<section class="card">
+  <div class="scroll"><svg viewBox="0 0 760 118" role="img" aria-label="Лента урока на 90 минут"><g id="tl"></g></svg></div>
+  <div class="legend"><span><i style="background:var(--k-check)"></i>проверка</span><span><i style="background:var(--k-explain)"></i>объяснение</span><span><i style="background:var(--k-practice)"></i>практика</span><span><i style="background:var(--k-pause)"></i>пауза</span><span><i style="background:var(--k-final)"></i>итог</span></div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <thead><tr><th>Время</th><th>Блок</th></tr></thead>
+    <tbody id="tlt"></tbody>
+  </table></div>
+</section>
+
+<!-- 1 -->
+<section class="block k-check">
+  <div class="bhead"><span class="time">0:00–0:08</span><span class="dur">8 мин</span><h3>1. Диагностика: где именно ломается</h3></div>
+  <p class="goalline">Найти шаг, на котором ученик теряется. Решать молча, учитель только наблюдает. Задачи идут от простых к сложной.</p>
+  <ol class="tasks">
+    <li>x : 6 = 4 <span class="ans">24</span></li>
+    <li>24 : x = 4 <span class="ans">6</span></li>
+    <li>x − 7 = 12 <span class="ans">19</span></li>
+    <li>15 − x = 6 <span class="ans">9</span></li>
+    <li>240000 : (x + 5) = 4000 <span class="ans">x + 5 = 60; x = 55</span></li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th>Что видно</th><th>Причина</th><th>Где лечим</th></tr></thead>
+    <tbody>
+      <tr><td>В задаче 1 ответ 4 : 6 или «не делится»</td><td>Не понимает, что делимое — это целое</td><td>Блок 3, треугольник</td></tr>
+      <tr><td>В задаче 2 ответ 24 · 4 = 96</td><td>Правило «обратное действие» применено ко всему подряд</td><td>Блок 3: делитель — часть, а не целое</td></tr>
+      <tr><td>В задаче 4 ответ 15 + 6 = 21</td><td>То же самое для вычитания</td><td>Блок 2</td></tr>
+      <tr><td>1–4 верно, а на 5 ступор</td><td>Не видит скобку как одно число или боится больших чисел</td><td>Блоки 5 и 6</td></tr>
+      <tr><td>В задаче 5 пишет x = 240000 : 4000 − 5 и путается</td><td>Пытается сделать все сразу</td><td>Блок 6: по одному шагу</td></tr>
+    </tbody>
+  </table></div>
+  <p class="watch"><b>Не исправляйте</b> ошибки на этом этапе. Запишите, где сломалось: это ваш план на урок.</p>
+</section>
+
+<!-- 2 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:08–0:20</span><span class="dur">12 мин</span><h3>2. Целое и части: сложение и вычитание</h3></div>
+  <p class="goalline">Ученик видит, что три числа 5, 7 и 12 — это одна «семья», и любое из них находится через два других.</p>
+  <div class="say">
+    <p>Вот три числа: 5, 7 и 12. Какое из них целое, то есть самое большое, собранное из двух других? Покрась его синим.</p>
+    <p>Из этой семьи можно сделать четыре примера: 5 + 7 = 12, 7 + 5 = 12, 12 − 5 = 7, 12 − 7 = 5. Где в каждом стоит синее число?</p>
+    <p>Правило одно. Если закрыто синее, складываем оранжевые. Если закрыто оранжевое, из синего вычитаем другое оранжевое.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 230" role="img" aria-label="Треугольники семьи чисел: целое сверху, части снизу"><g id="tri"></g></svg>
+  <figcaption>Рис. 2. Треугольник «семьи чисел»: <span class="cw">целое</span> всегда наверху, <span class="cp">части</span> внизу. Для плюса и минуса треугольник один и тот же.</figcaption></figure>
+  <ol class="tasks">
+    <li>35 + x = 52. Кто x, часть или целое? <span class="ans">часть: 52 − 35 = 17</span></li>
+    <li>x − 18 = 27 <span class="ans">x — целое (уменьшаемое): 27 + 18 = 45</span></li>
+    <li>63 − x = 25 <span class="ans">часть: 63 − 25 = 38</span></li>
+    <li>1000 − x = 375 <span class="ans">часть: 625</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> 63 + 25 = 88. Спросите: «Где целое? Может ли часть быть больше целого?» Ответ 88 больше 63, а часть не бывает больше целого.</p>
+</section>
+
+<!-- 3 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:20–0:33</span><span class="dur">13 мин</span><h3>3. Умножение и деление: тот же треугольник</h3></div>
+  <p class="goalline">Перенести правило на умножение и деление. Главное: <span class="cw">делимое</span> — это целое, а <span class="cp">делитель</span> и <span class="cp">частное</span> — части.</p>
+  <div class="say">
+    <p>Семья 6, 4 и 24. Целое — 24. Четыре примера: 6 · 4 = 24, 4 · 6 = 24, 24 : 6 = 4, 24 : 4 = 6.</p>
+    <p>Закрой пальцем любое число. Закрыл верхнее — перемножь нижние. Закрыл нижнее — раздели верхнее на другое нижнее.</p>
+    <p>В примере с делением целое всегда стоит первым. Делимое — это то, что делят, то есть целое.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 200" role="img" aria-label="Закрой пальцем: три случая"><g id="finger"></g></svg>
+  <figcaption>Рис. 3. Прием «закрой пальцем»: какое число закрыто, такое и ищем.</figcaption></figure>
+  <ol class="tasks">
+    <li>8 · x = 56 <span class="ans">часть: 56 : 8 = 7</span></li>
+    <li>x : 9 = 12 <span class="ans">целое: 9 · 12 = 108</span></li>
+    <li>144 : x = 16 <span class="ans">часть: 144 : 16 = 9</span></li>
+    <li>x · 25 = 1000 <span class="ans">часть: 40</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> 144 · 16. Спросите: «Делитель — целое или часть?» Можно показать на треугольнике: делитель внизу.</p>
+</section>
+
+<!-- 4 -->
+<section class="block k-pause">
+  <div class="bhead"><span class="time">0:33–0:38</span><span class="dur">5 мин</span><h3>4. Пауза</h3></div>
+  <p class="goalline">Встать, вода. Игра «Кто целое?»: учитель называет пример (45 : 9 = 5; 30 − 12 = 18; 7 · 8 = 56), ученик показывает синюю карточку, когда звучит целое, и оранжевую, когда звучит часть.</p>
+</section>
+
+<!-- 5 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:38–0:50</span><span class="dur">12 мин</span><h3>5. Большие числа: «маленький близнец» и нули</h3></div>
+  <p class="goalline">Снять страх больших чисел. Роли не зависят от того, большие числа или маленькие.</p>
+  <div class="say">
+    <p>3600 : x = 90. Не знаешь, что делать? Придумай близнеца с маленькими числами: 12 : x = 3. Тут ответ 4. Как ты его нашел? 12 : 3. Сделай то же самое с большими числами: 3600 : 90 = 40.</p>
+    <p>Нули: при делении зачеркни одинаковое число нулей у делимого и делителя. 3600 : 90 = 360 : 9 = 40. При умножении нули, наоборот, приписывают: 40 · 90 = 4 · 9 и два нуля = 3600.</p>
+  </div>
+  <ol class="tasks">
+    <li>3600 : x = 90 <span class="ans">близнец 12 : x = 3; x = 40</span></li>
+    <li>x : 250 = 400 <span class="ans">целое: 250 · 400 = 100000</span></li>
+    <li>48000 : x = 600 <span class="ans">480 : 6 = 80</span></li>
+    <li>72000 : x = 900 <span class="ans">720 : 9 = 80</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> зачеркнуты нули только у одного числа, например 48000 : 600 = 48 : 6 = 8. Проверка умножением: 8 · 600 = 4800, а нужно 48000. Правило: «нули зачеркиваем парами, по одному у каждого числа».</p>
+</section>
+
+<!-- 6 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:50–1:05</span><span class="dur">15 мин</span><h3>6. Скобка — это коробка: 240000 : (x + 5) = 4000</h3></div>
+  <p class="goalline">Главный блок урока. Ученик закрывает скобку ладонью, видит одно число и его роль, находит его и только потом открывает коробку.</p>
+  <div class="say">
+    <p>Закрой скобку ладонью. Что осталось? 240000 : <span class="cx">▢</span> = 4000. Кто эта коробка: целое или часть? Делитель — часть.</p>
+    <p>Значит, коробка = целое : другая часть = 240000 : 4000. Зачеркнем три нуля: 240 : 4 = 60. Коробка равна 60.</p>
+    <p>Теперь открываем коробку: x + 5 = 60. Новый пример, и снова: кто x? Часть суммы. x = 60 − 5 = 55.</p>
+    <p>Проверка: 55 + 5 = 60, а 240000 : 60 = 4000. Верно.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 330" role="img" aria-label="Решение по шагам: найти коробку, открыть коробку, проверить"><g id="box"></g></svg>
+  <figcaption>Рис. 4. Три шага: найти коробку, открыть коробку, проверить. На каждом шаге ученик решает простое уравнение.</figcaption></figure>
+  <ol class="tasks">
+    <li>240000 : (x + 5) = 4000 <span class="ans">коробка 60; x = 55</span></li>
+    <li>(x − 8) · 7 = 63 <span class="ans">коробка — часть: 9; x = 17</span></li>
+    <li>96 : (x − 4) = 12 <span class="ans">коробка — делитель: 8; x = 12</span></li>
+    <li>500 − (x + 120) = 300 <span class="ans">коробка — вычитаемое: 200; x = 80</span></li>
+    <li>(x + 35) : 15 = 6 <span class="ans">коробка — делимое, целое: 90; x = 55</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> ученик хочет сразу «перенести» 5: 240000 : x = 4000 − 5. Положите ладонь на скобку: «Пока коробка закрыта, внутрь не смотрим». В задаче 5 коробка оказывается целым, ее находим умножением. Это хорошая проверка, что ученик определяет роль, а не действует по привычке.</p>
+  <p class="tab">Это продолжение <a href="../../bukvennye-vyrazheniya/urok-2/">урока 2 «Уравнения: что спрятано в коробке»</a>: там коробкой был x, здесь коробка — целая скобка.</p>
+</section>
+
+<!-- 7 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:05–1:17</span><span class="dur">12 мин</span><h3>7. Два этажа: какое действие последнее</h3></div>
+  <p class="goalline">Научиться находить последнее действие. Именно оно решает, что считать коробкой.</p>
+  <div class="say">
+    <p>240 : x + 8 = 20. Какое действие мы бы сделали последним, если бы знали x? Сначала деление, потом сложение. Последнее — сложение. Значит, коробка — это «240 : x», и она слагаемое.</p>
+    <p>Коробка = 20 − 8 = 12. Открываем: 240 : x = 12, x = 20.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 150" role="img" aria-label="Порядок действий: сначала деление, последнее сложение"><g id="order"></g></svg>
+  <figcaption>Рис. 5. Пронумеруйте действия. Последнее действие делит пример на <span class="cx">коробку</span> и остальное.</figcaption></figure>
+  <ol class="tasks">
+    <li>2 · (x + 15) = 100 <span class="ans">коробка 50; x = 35</span></li>
+    <li>240 : x + 8 = 20 <span class="ans">коробка 240 : x = 12; x = 20</span></li>
+    <li>5 · x − 12 = 48 <span class="ans">5 · x = 60; x = 12</span></li>
+    <li>(x : 4 − 6) · 3 = 30 <span class="ans" style="white-space:normal">коробка 10; x : 4 = 16; x = 64</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 2:</b> «240 : (x + 8)». Ученик сам ставит скобку, которой нет. Спросите: «Если x = 20, что сделаешь первым?»</p>
+</section>
+
+<!-- 8 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:17–1:27</span><span class="dur">10 мин</span><h3>8. Самостоятельная работа: три уровня</h3></div>
+  <p class="goalline">Обязательное условие: в каждом уравнении сначала покрасить целое и части, потом решать.</p>
+  <ol class="tasks">
+    <li><b>А.</b> x : 15 = 6; 84 − x = 39 <span class="ans">90; 45</span></li>
+    <li><b>Б.</b> 3600 : (x − 10) = 90 <span class="ans">коробка 40; x = 50</span></li>
+    <li><b>В.</b> 7 · (x + 12) − 25 = 115 <span class="ans" style="white-space:normal">7 · (x + 12) = 140; x + 12 = 20; x = 8</span></li>
+  </ol>
+  <p class="watch"><b>В задаче В</b> две коробки, одна в другой. Если ученик застрял, спросите только: «Какое действие последнее?»</p>
+</section>
+
+<!-- 9 -->
+<section class="block k-final">
+  <div class="bhead"><span class="time">1:27–1:30</span><span class="dur">3 мин</span><h3>9. Итог</h3></div>
+  <ol class="tasks">
+    <li>В записи 56 : 8 = 7 какое число синее? <span class="ans">56, делимое</span></li>
+    <li>В уравнении 480 : (x + 2) = 40 кто такая скобка? Реши. <span class="ans">делитель, часть; коробка 12; x = 10</span></li>
+  </ol>
+  <p class="goalline">Если во втором задании ученик сам закрыл скобку ладонью и назвал ее роль, урок достиг цели.</p>
+</section>
+
+<h2 id="cards">Карточки для печати</h2>
+<section class="card" id="cards-wrap">
+  <p class="goalline" style="margin:0 0 6px">Шесть карточек на один-два листа А4. Ученик держит их перед собой на уроке и дома, пока правило не запомнится. Кнопка печатает только карточки.</p>
+  <button class="printbtn" type="button" onclick="document.body.classList.add('print-cards');window.print();setTimeout(()=>document.body.classList.remove('print-cards'),500)">Распечатать карточки</button>
+  <div class="cards">
+    <div class="kcard">
+      <h4>1. Плюс и минус</h4>
+      <svg viewBox="0 0 330 166" id="kc1" aria-label="Треугольник 12, 5, 7"></svg>
+      <p>Ищешь <span class="cw">целое</span> (сумму, уменьшаемое) — <b>сложи</b> части.</p>
+      <p>Ищешь <span class="cp">часть</span> — из целого <b>вычти</b> другую часть.</p>
+    </div>
+    <div class="kcard">
+      <h4>2. Умножение и деление</h4>
+      <svg viewBox="0 0 330 166" id="kc2" aria-label="Треугольник 24, 6, 4"></svg>
+      <p>Ищешь <span class="cw">целое</span> (произведение, делимое) — <b>умножь</b> части.</p>
+      <p>Ищешь <span class="cp">часть</span> (множитель, делитель, частное) — целое <b>раздели</b> на другую часть.</p>
+    </div>
+    <div class="kcard">
+      <h4>3. Закрой пальцем</h4>
+      <ol>
+        <li>Найди три числа одного примера.</li>
+        <li>Покрась <span class="cw">целое</span> синим.</li>
+        <li>Закрой пальцем неизвестное.</li>
+        <li>Закрыто синее — собирай. Закрыто оранжевое — убирай.</li>
+      </ol>
+    </div>
+    <div class="kcard">
+      <h4>4. Скобка — это коробка</h4>
+      <ol>
+        <li>Найди <b>последнее</b> действие.</li>
+        <li>Закрой скобку ладонью: это <span class="cx">коробка</span>.</li>
+        <li>Кто коробка: целое или часть? Найди ее.</li>
+        <li>Открой коробку и реши новый пример.</li>
+        <li>Проверь: подставь ответ.</li>
+      </ol>
+    </div>
+    <div class="kcard">
+      <h4>5. Маленький близнец</h4>
+      <p>Страшно с большими числами? Придумай такой же пример с маленькими:</p>
+      <p style="font-size:19px;text-align:center"><b>3600 : x = 90</b> → <b>12 : x = 3</b></p>
+      <p>Тут x = 4, потому что 12 : 3. Значит, и там <b>3600 : 90</b>.</p>
+    </div>
+    <div class="kcard">
+      <h4>6. Нули</h4>
+      <p>Делим: зачеркни <b>поровну</b> нулей у обоих чисел.</p>
+      <p style="font-size:19px;text-align:center"><b>240 000 : 4 000 = 240 : 4 = 60</b></p>
+      <p>Умножаем: нули <b>приписываем</b>.</p>
+      <p style="font-size:19px;text-align:center"><b>60 · 4 000 = 240 000</b></p>
+    </div>
+  </div>
+</section>
+
+<h2 id="bank">Банк задач (без ответов)</h2>
+<section class="card bank">
+  <p class="goalline" style="margin:0">Для урока, дома и проверочной. Все ответы — натуральные числа. Внутри разделов задачи идут от простых к сложным.</p>
+
+  <h3>А. Назови компоненты и покрась целое</h3>
+  <ol>
+    <li>45 : 9 = 5</li>
+    <li>72 − 30 = 42</li>
+    <li>8 · 12 = 96</li>
+    <li>17 + 26 = 43</li>
+    <li>600 : (x − 20) = 15. Кто такая скобка (x − 20)?</li>
+    <li>(x + 4) · 6 = 54. Кто такая скобка (x + 4)?</li>
+  </ol>
+
+  <h3>Б. Сложение и вычитание</h3>
+  <ol>
+    <li>x + 47 = 92</li>
+    <li>120 − x = 56</li>
+    <li>x − 75 = 125</li>
+    <li>308 + x = 500</li>
+    <li>1000 − x = 1</li>
+    <li>x − 2050 = 3950</li>
+    <li>7300 − x = 2800</li>
+    <li>x + 999 = 10000</li>
+  </ol>
+
+  <h3>В. Умножение и деление</h3>
+  <ol>
+    <li>9 · x = 72</li>
+    <li>x : 7 = 13</li>
+    <li>84 : x = 7</li>
+    <li>x · 15 = 90</li>
+    <li>x : 12 = 25</li>
+    <li>1000 : x = 8</li>
+    <li>16 · x = 256</li>
+    <li>x : 40 = 50</li>
+    <li>630 : x = 70</li>
+    <li>25 · x = 10000</li>
+  </ol>
+
+  <h3>Г. Большие числа (близнец и нули)</h3>
+  <ol>
+    <li>360000 : x = 600</li>
+    <li>x : 300 = 2000</li>
+    <li>4500 · x = 90000</li>
+    <li>120000 : x = 3000</li>
+    <li>x : 125 = 80</li>
+    <li>56000 : x = 700</li>
+  </ol>
+
+  <h3>Д. Скобка — коробка</h3>
+  <ol>
+    <li>(x + 7) · 4 = 60</li>
+    <li>81 : (x − 3) = 9</li>
+    <li>(x − 15) : 6 = 11</li>
+    <li>360 : (x + 10) = 12</li>
+    <li>900 − (x + 300) = 250</li>
+    <li>(x + 25) − 40 = 60</li>
+    <li>120000 : (x − 50) = 2000</li>
+    <li>(x − 6) · 25 = 500</li>
+    <li>4800 : (x + 4) = 400</li>
+    <li>700 + (x − 150) = 1000</li>
+  </ol>
+
+  <h3>Е. Два этажа и больше</h3>
+  <ol>
+    <li>3 · x + 15 = 60</li>
+    <li>200 − x : 5 = 180</li>
+    <li>6 · (x − 4) + 10 = 70</li>
+    <li>360 : x − 20 = 40</li>
+    <li>4 · (x + 8) = 2 · 50</li>
+    <li>(x · 8 + 16) : 4 = 20</li>
+    <li>5000 : (x · 10) = 25</li>
+    <li>((x + 5) · 3 − 6) : 9 = 5</li>
+  </ol>
+
+  <h3>Ж. Составь уравнение и реши</h3>
+  <ol>
+    <li>Я задумал число и прибавил к нему 5. Потом 240 разделил на результат и получил 8. Какое число я задумал?</li>
+    <li>Задумали число, умножили его на 6 и вычли 14. Получилось 40. Какое число задумали?</li>
+    <li>Если 1200 разделить на число, уменьшенное на 20, получится 30. Найдите число.</li>
+    <li>720 карандашей разложили в коробки, по x + 4 карандаша в каждую. Получилось 40 коробок. Найдите x.</li>
+  </ol>
+
+  <h3>З. Найди ошибку</h3>
+  <ol>
+    <li>«x : 8 = 5, значит x = 5 : 8».</li>
+    <li>«72 : x = 9, значит x = 72 · 9».</li>
+    <li>«40 − x = 15, значит x = 40 + 15».</li>
+    <li>«240000 : (x + 5) = 4000, значит x + 5 = 4000 · 240000».</li>
+  </ol>
+</section>
+
+<details>
+  <summary>Промпт, по которому собрана эта методичка (для следующих тем)</summary>
+<pre>Ты опытный методист по математике. Составь методичку урока для учителя-профессионала,
+который подготовится по ней за 10 минут.
+
+Вводные: тема «[Компоненты действий: нахождение неизвестного]», [5] класс.
+Ученик решает простые уравнения, но теряется в сложных вида [240000 : (x + 5) = 4000].
+Длительность [90] минут.
+
+Нужно:
+1. «Подготовка за 10 минут»: цель, 3 главные фразы, что приготовить.
+2. Главная мысль для учителя: одно правило «целое и части» вместо шести словесных.
+3. Цветовая схема: целое синим, части оранжевым, коробка фиолетовым.
+4. Лента времени, сумма ровно [90]. Порядок: диагностика → плюс и минус → умножение
+   и деление → пауза → большие числа (близнец, нули) → скобка как коробка →
+   два этажа (последнее действие) → самостоятельная → итог.
+5. По каждому блоку: реплики, задачи с ответами, ожидаемая ошибка и как ее поймать.
+6. Рисунки: треугольник семьи чисел, «закрой пальцем», решение по шагам с коробкой,
+   нумерация действий.
+7. Карточки для печати и банк задач БЕЗ ответов; все ответы натуральные.</pre>
+</details>
+
+<p class="note">До этого урока: <a href="../../bukvennye-vyrazheniya/urok-1/">урок 1 «Почему 5x + x = 6x»</a> и <a href="../../bukvennye-vyrazheniya/urok-2/">урок 2 «Уравнения: что спрятано в коробке»</a>.</p>
+</div>
+
+<script>
+(function(){
+  const B=[['Диагностика',0,8,'check'],['+ и −',8,20,'explain'],['· и :',20,33,'explain'],['Пауза',33,38,'pause'],
+    ['Большие числа',38,50,'practice'],['Коробка',50,65,'explain'],['Два этажа',65,77,'practice'],['Самост.',77,87,'practice'],['Итог',87,90,'final']];
+  const NAMES=['Диагностика: где именно ломается','Целое и части: сложение и вычитание','Умножение и деление: тот же треугольник','Пауза','Большие числа: «маленький близнец» и нули','Скобка — это коробка','Два этажа: какое действие последнее','Самостоятельная работа','Итог'];
+  const X=m=>10+m*(740/90), hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  let g='';
+  for(let t=0;t<=90;t+=10) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="18" y2="76" style="stroke:var(--line)"/><text x="${X(t)}" y="98" text-anchor="middle" style="font:12.5px var(--body);fill:var(--muted)">${t}</text>`;
+  B.forEach((b,i)=>{ const w=X(b[2])-X(b[1]); g+=`<rect x="${X(b[1])+1}" y="24" width="${w-2}" height="46" rx="5" style="fill:var(--k-${b[3]})"><title>${hm(b[1])}–${hm(b[2])}: ${NAMES[i]}</title></rect>`+
+     `<text x="${X(b[1])+w/2}" y="${w>40?44:52}" text-anchor="middle" style="font:700 15px var(--body);fill:#fff">${i+1}</text>`+
+     (w>60?`<text x="${X(b[1])+w/2}" y="62" text-anchor="middle" style="font:500 11.5px var(--body);fill:#fff">${b[2]-b[1]} мин</text>`:''); });
+  document.getElementById('tl').innerHTML=g;
+  document.getElementById('tlt').innerHTML=B.map((b,i)=>`<tr><td style="white-space:nowrap">${hm(b[1])}–${hm(b[2])} · <b>${b[2]-b[1]} мин</b></td><td>${i+1}. ${NAMES[i]}</td></tr>`).join('');
+
+  const WB='#1d4ed8', WF='#dbeafe', PB='#b45309', PF='#ffedd5', XB='#7c3aed', XF='#ede9fe', GR='#94a3b8';
+  const T=(x,y,t,st,col,anch)=>`<text x="${x}" y="${y}" text-anchor="${anch||'middle'}" style="font:${st} var(--body);fill:${col||'var(--ink)'}">${t}</text>`;
+  const circ=(x,y,r,f,s,t,fs)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${f};stroke:${s};stroke-width:3"/>`+T(x,y+fs*0.36,t,`700 ${fs}px`,s);
+  // треугольник: cx — центр, top/left/right числа, подписи
+  function tri(cx,y0,top,l,r,sign,labT,labL,labR,cover){
+    let s=`<path d="M${cx} ${y0+34} L${cx-80} ${y0+128} M${cx} ${y0+34} L${cx+80} ${y0+128} M${cx-80} ${y0+128} L${cx+80} ${y0+128}" style="stroke:${GR};stroke-width:2;fill:none"/>`;
+    s+=T(cx,y0+112,sign,'700 22px','var(--muted)');
+    const node=(x,y,v,f,b,k)=> cover===k ? `<circle cx="${x}" cy="${y}" r="30" style="fill:#e2e8f0;stroke:#64748b;stroke-width:3"/>`+T(x,y+9,'?','700 26px','#475569') : circ(x,y,30,f,b,v,v.length>3?18:24);
+    s+=node(cx,y0+34,top,WF,WB,'t')+node(cx-80,y0+128,l,PF,PB,'l')+node(cx+80,y0+128,r,PF,PB,'r');
+    if(labT) s+=T(cx,y0-6,labT,'600 14px',WB);
+    if(labL) s+=T(cx-80,y0+178,labL,'600 13.5px',PB);
+    if(labR) s+=T(cx+80,y0+178,labR,'600 13.5px',PB);
+    return s;
+  }
+  document.getElementById('tri').innerHTML=
+    tri(190,20,'12','5','7','+ −','сумма · уменьшаемое','слагаемое','слагаемое · разность')+
+    tri(570,20,'24','6','4','· :','произведение · делимое','множитель · делитель','множитель · частное');
+  // закрой пальцем
+  let f=''; const cases=[['t','закрыто целое','6 · 4 = 24'],['l','закрыта часть','24 : 4 = 6'],['r','закрыта часть','24 : 6 = 4']];
+  cases.forEach(([k,lab,res],i)=>{ const cx=130+i*250; f+=tri(cx,0,'24','6','4','',null,null,null,k);
+    f+=T(cx,190,`${lab}: ${res}`,'700 15px',k==='t'?WB:PB); });
+  document.getElementById('finger').innerHTML=f;
+  // коробка
+  let b='';
+  const bx=(x,y,w,t,fill,stroke,fs)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="10" style="fill:${fill};stroke:${stroke};stroke-width:2.5"/>`+T(x+w/2,y+31,t,`700 ${fs||22}px`,stroke);
+  const op=(x,y,t)=>T(x,y+31,t,'700 24px','var(--ink)');
+  b+=T(20,24,'Шаг 1. Закрой скобку ладонью: кто коробка?','700 16px','var(--ink)','start');
+  b+=bx(20,36,140,'240000',WF,WB)+op(180,36,':')+bx(200,36,150,'(x + 5)',XF,XB)+op(370,36,'=')+bx(390,36,110,'4000',PF,PB);
+  b+=T(520,58,'коробка — делитель,','600 15px',XB,'start')+T(520,78,'это часть','600 15px',XB,'start');
+  b+=T(20,128,'Шаг 2. Найди коробку: целое : другая часть','700 16px','var(--ink)','start');
+  b+=bx(20,140,150,'коробка',XF,XB)+op(190,140,'=')+T(215,171,'240000 : 4000 = 240 : 4 = 60','700 22px','var(--ink)','start');
+  b+=T(20,232,'Шаг 3. Открой коробку: новый простой пример','700 16px','var(--ink)','start');
+  b+=bx(20,244,90,'x',PF,PB)+op(122,244,'+')+bx(145,244,70,'5',PF,PB)+op(228,244,'=')+bx(252,244,80,'60',WF,WB);
+  b+=T(350,275,'x = 60 − 5 = 55','700 22px','var(--ink)','start');
+  b+=T(20,318,'Проверка: 55 + 5 = 60; 240000 : 60 = 4000 ✓','600 16px','var(--good)','start');
+  document.getElementById('box').innerHTML=b;
+  // порядок действий
+  let o='';
+  o+=bx(60,60,320,'240 : x',XF,XB,26)+op(400,60,'+')+bx(430,60,70,'8',PF,PB)+op(515,60,'=')+bx(545,60,90,'20',WF,WB);
+  o+=`<circle cx="220" cy="34" r="14" style="fill:#64748b"/>`+T(220,40,'1','700 15px','#fff')+T(240,40,'сначала деление','600 14px','#64748b','start');
+  o+=`<circle cx="415" cy="34" r="14" style="fill:${XB}"/>`+T(415,40,'2','700 15px','#fff')+T(435,40,'последнее — сложение','700 14px',XB,'start');
+  o+=T(380,138,'Коробка «240 : x» — слагаемое: 20 − 8 = 12, потом 240 : x = 12, x = 20','600 15px','var(--ink)');
+  document.getElementById('order').innerHTML=o;
+  // карточки
+  document.getElementById('kc1').innerHTML=tri(165,0,'12','5','7','+ −');
+  document.getElementById('kc2').innerHTML=tri(165,0,'24','6','4','· :');
+})();
+</script>
+
+<nav class="msfoot" aria-label="Переход к другим материалам"><p class="ms-lbl">Другие материалы 5 класса:</p><div class="row"><a class="ms-btn ghost" href="../../bukvennye-vyrazheniya/urok-2/">← Урок 2. Уравнения: что спрятано в коробке</a></div><div><a class="ms-btn" href="../../">← На главную</a></div></nav>
+</body>
+</html>
