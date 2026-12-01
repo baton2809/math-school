@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачи на движение по реке — методичка для учителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: одна колонка ~780px. Сверху «подготовка за 10 минут» и лента времени, ниже блоки урока карточками с бейджем времени. Печатается на A4. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--accent:#2c56d8;--chip:#e8edf8;
+--k-check:#6b7a99;--k-explain:#2c56d8;--k-practice:#d9771c;--k-pause:#1f9a6e;--k-final:#8a4fd1;--good:#1f9a6e;--bad:#c9373b;--blue:#2563eb;--yellow:#eab308;
+--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.kicker{margin:0;color:var(--muted);font-size:14px}
+.lead{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--display);font-weight:500;font-size:21px;margin:10px 0 0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prep{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.prep h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep ol,.prep ul{margin:0;padding-left:20px}
+.prep li{margin:3px 0}
+.phrases li{font-weight:600}
+.goal{margin:0 0 12px;font-size:18px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--kc);border-radius:14px;padding:16px 20px;display:grid;gap:10px;break-inside:avoid}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--kc);font-size:15px;white-space:nowrap}
+.dur{background:var(--kc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .dur{color:#0e1320}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dur{color:#0e1320}}
+.bhead h3{margin:0;font-size:19px;flex:1 1 280px}
+.goalline{margin:0;color:var(--muted)}
+.say{margin:0;padding:10px 14px;background:var(--chip);border-radius:10px;display:grid;gap:4px}
+.say p{margin:0}
+.say p::before{content:"— ";color:var(--muted)}
+.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:4px 0 0}
+.tasks{margin:0;padding-left:22px;display:grid;gap:6px}
+.ans{color:var(--good);font-weight:600;white-space:nowrap}
+.watch{margin:0;padding:8px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.watch b{color:var(--bad)}
+.tab{font-size:15px;color:var(--muted)}
+figure{margin:4px 0 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.k-check{--kc:var(--k-check)}.k-explain{--kc:var(--k-explain)}.k-practice{--kc:var(--k-practice)}.k-pause{--kc:var(--k-pause)}.k-final{--kc:var(--k-final)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:14px;background:var(--chip);border-radius:10px;padding:12px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prep{grid-template-columns:1fr}.block{padding:14px}}
+@media print{body{background:#fff;font-size:12.5pt}.wrap{max-width:none;padding:0}.back,details{display:none}.card,.block{border-color:#bbb}}
+
+.bank h3{font-size:17px;margin:20px 0 6px}.bank ol{margin:0;padding-left:24px;display:grid;gap:5px}.bank li{max-width:72ch}th{text-transform:none;letter-spacing:0;font-size:13px}
+.wrap>*,.block>*{min-width:0}figure{min-width:0}table.grid{width:auto;font-size:20px;font-weight:700}table.grid th,table.grid td{border:2px solid var(--line);text-align:center;padding:10px 22px}table.grid thead th{background:var(--chip);color:var(--ink);font-size:18px}table.grid tbody th{background:var(--chip);color:var(--ink);font-size:18px}</style>
+<style>
+.msnav{position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #cfd6e3;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msnav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:"Golos Text",system-ui,sans-serif}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ms-btn.ghost{background:#fff;color:#1d4ed8 !important;border:2px solid #1d4ed8}
+.ms-crumb{font-size:16px;color:#4b5563;line-height:1.4}
+.ms-crumb a{color:#1d4ed8;font-weight:600}
+.ms-crumb b{color:#111827}
+.msfoot{max-width:920px;margin:24px auto 40px;padding:18px 16px;border-top:2px solid #cfd6e3;display:grid;gap:12px;font-family:"Golos Text",system-ui,sans-serif}
+.msfoot .ms-btn.ghost{white-space:normal;text-align:center;padding:8px 18px}.msfoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.msfoot .ms-lbl{font-size:15px;color:#4b5563;margin:0}
+.ms-btn:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+@media print{.msnav,.msfoot{display:none}}
+</style>
+<style>
+.vs{color:#7c3aed;font-weight:700}.vt{color:#0284c7;font-weight:700}.vpo{color:#15803d;font-weight:700}.vpr{color:#c2410c;font-weight:700}
+.fbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fbox div{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:600;text-align:center;background:var(--surface)}
+@media (max-width:640px){.fbox{grid-template-columns:1fr}.ans{white-space:normal}}
+</style>
+</head>
+
+<body>
+<nav class="msnav" aria-label="Навигация"><div class="in"><a class="ms-btn" href="../../">← На главную</a><div class="ms-crumb">Вы здесь: <a href="../../">Главная</a> › <a href="../../#grade-5">5 класс</a> › Задачи на движение › <b>Движение по реке</b></div></div></nav>
+<div class="wrap">
+<div>
+  <p class="kicker">5 класс · после задач на движение (s = v · t) · 90 минут</p>
+  <h1>Задачи на движение по реке</h1>
+  <p class="lead">Методичка для учителя: подготовка за 10 минут, лента времени, что говорить, задачи с ответами и где ждать ошибку. Внизу <a href="#bank">банк задач</a> без ответов: 52 задания по разделам.</p>
+</div>
+
+<section class="card">
+  <p class="goal"><b>Цель урока:</b> ученик понимает, почему течение прибавляется в одну сторону и вычитается в другую, находит скорость по течению, против течения, собственную скорость и скорость течения, решает задачи на путь и время по реке, задачи с плотом и задачи на встречу по реке.</p>
+  <div class="prep">
+    <div>
+      <h3>Подготовка за 10 минут</h3>
+      <ol>
+        <li>Пробежать ленту времени (2 мин).</li>
+        <li>Четыре цветных фломастера: <span class="vs">собственная скорость</span>, <span class="vt">течение</span>, <span class="vpo">по течению</span>, <span class="vpr">против течения</span>.</li>
+        <li>Полоска бумаги и любая игрушка или ластик: это «лодка на движущейся дорожке» для блока 2.</li>
+        <li>Выбрать из <a href="#bank">банка</a> 6–8 заданий на дом.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три фразы урока</h3>
+      <ul class="phrases">
+        <li>«Река несет всех одинаково».</li>
+        <li>«По течению — помогает, плюс. Против течения — мешает, минус».</li>
+        <li>«Разница скоростей — это два течения, а не одно».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Главная мысль урока для учителя</h3>
+  <p style="margin:0 0 8px">Река — это движущаяся дорожка, как в аэропорту. Она несет с одной скоростью всех, кто на ней: лодку, плот, бутылку. Поэтому плот (у него нет своей скорости) плывет со скоростью течения. По течению скорость лодки — это ее собственная скорость плюс течение, против течения — минус течение. Если ученик видит дорожку, формулы не нужно запоминать.</p>
+  <p style="margin:0">Из этой же картинки следует то, что потом удивляет: когда лодка и плот плывут навстречу или друг от друга, течение не важно. Река сдвигает обоих одинаково, и расстояние между ними меняется только за счет собственных скоростей. Главные ошибки темы: течение прибавляют в обе стороны; скорость течения находят как разность скоростей по течению и против, забыв разделить на 2; плоту дают «собственную скорость».</p>
+</section>
+
+<h2>Четыре формулы урока</h2>
+<section class="card">
+  <div class="fbox">
+    <div><span class="vpo">v по течению</span> = <span class="vs">v собственная</span> + <span class="vt">v течения</span></div>
+    <div><span class="vpr">v против течения</span> = <span class="vs">v собственная</span> − <span class="vt">v течения</span></div>
+    <div><span class="vt">v течения</span> = (<span class="vpo">v по</span> − <span class="vpr">v против</span>) : 2</div>
+    <div><span class="vs">v собственная</span> = (<span class="vpo">v по</span> + <span class="vpr">v против</span>) : 2</div>
+  </div>
+  <p class="goalline" style="margin:10px 0 0">Первые две строки ученик должен понимать по картинке. Вторые две выводятся на уроке из рисунка с полосками (блок 3), их не нужно давать готовыми. Скорость плота = <span class="vt">v течения</span>.</p>
+</section>
+
+<h2>Лента времени</h2>
+<section class="card">
+  <div class="scroll"><svg viewBox="0 0 760 118" role="img" aria-label="Лента урока на 90 минут"><g id="tl"></g></svg></div>
+  <div class="legend"><span><i style="background:var(--k-check)"></i>проверка</span><span><i style="background:var(--k-explain)"></i>объяснение</span><span><i style="background:var(--k-practice)"></i>практика</span><span><i style="background:var(--k-pause)"></i>пауза</span><span><i style="background:var(--k-final)"></i>итог</span></div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <thead><tr><th>Время</th><th>Блок</th></tr></thead>
+    <tbody id="tlt"></tbody>
+  </table></div>
+</section>
+
+<!-- 1 -->
+<section class="block k-check">
+  <div class="bhead"><span class="time">0:00–0:08</span><span class="dur">8 мин</span><h3>1. Разминка: путь, скорость, время</h3></div>
+  <p class="goalline">Вспомнить s = v · t и три способа ее читать. Путь — это «целое», скорость и время — «части», как в <a href="../../komponenty/">шпаргалке «Как найти неизвестное»</a>.</p>
+  <ol class="tasks">
+    <li>Велосипедист едет со скоростью 12 км/ч. Какой путь он проедет за 3 ч? <span class="ans">36 км</span></li>
+    <li>Пешеход прошел 15 км за 3 ч. Какова его скорость? <span class="ans">5 км/ч</span></li>
+    <li>Автомобиль проехал 240 км со скоростью 60 км/ч. Сколько времени он ехал? <span class="ans">4 ч</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> в задаче 3 ответ 240 · 60. Спросите: «Путь — это целое или часть? Ищем часть — значит делим».</p>
+</section>
+
+<!-- 2 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:08–0:22</span><span class="dur">14 мин</span><h3>2. Открытие: движущаяся дорожка</h3></div>
+  <p class="goalline">Ученик сам выводит: по ходу дорожки скорости складываются, против хода — вычитаются, стоящий на дорожке едет со скоростью дорожки.</p>
+  <div class="say">
+    <p>В аэропорту есть движущаяся дорожка, ее скорость 3 км/ч. Человек идет по ней со скоростью 5 км/ч. Как быстро он движется относительно стен, если идет по ходу дорожки?</p>
+    <p>Положите ластик на полоску бумаги и тяните полоску. Ластик «идет» сам и еще едет вместе с полоской. А если идти против хода дорожки? А если просто стоять?</p>
+    <p>Река — такая же дорожка. Она несет все, что на ней. Своя скорость лодки — в стоячей воде, на озере. Ее называют собственной.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 290" role="img" aria-label="Река: лодка по течению, против течения и плот"><g id="river"></g></svg>
+  <figcaption>Рис. 1. Течение помогает по течению и мешает против. У плота своей скорости нет, его несет река.</figcaption></figure>
+  <ol class="tasks">
+    <li>Человек идет со скоростью 5 км/ч по дорожке, которая движется со скоростью 3 км/ч. Какова его скорость по ходу дорожки, против хода и если он стоит? <span class="ans">8; 2; 3 км/ч</span></li>
+    <li>Собственная скорость катера 20 км/ч, скорость течения 3 км/ч. Найдите скорость катера по течению и против течения. <span class="ans">23 и 17 км/ч</span></li>
+    <li>Плот плывет по реке, скорость течения 2 км/ч. Какова скорость плота? <span class="ans">2 км/ч</span></li>
+    <li>Лодка плывет по озеру со скоростью 6 км/ч. Какая у нее собственная скорость? Какая скорость течения? <span class="ans">6 км/ч; течения нет, 0</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> «против течения скорость больше, ведь грести труднее». Ученик путает усилие и скорость. Вернитесь к дорожке: «Если идешь против хода, ты быстрее доберешься до конца или медленнее?»</p>
+</section>
+
+<!-- 3 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:22–0:34</span><span class="dur">12 мин</span><h3>3. Полоски: откуда берутся четыре формулы</h3></div>
+  <p class="goalline">По рисунку с полосками ученик сам видит, что разница скоростей по течению и против — это два течения, а не одно.</p>
+  <div class="say">
+    <p>Нарисуем собственную скорость полоской. По течению к ней прибавляется кусочек течения, против течения такой же кусочек отрезается.</p>
+    <p>Сравни верхнюю и нижнюю полоски. На сколько скорость по течению больше скорости против течения? Сколько здесь кусочков течения?</p>
+    <p>Значит, скорость течения — это разница, деленная на 2. А собственная скорость лежит ровно посередине между двумя скоростями.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 250" role="img" aria-label="Полоски скоростей: по течению, собственная, против течения; разница равна двум течениям"><g id="bars"></g></svg>
+  <figcaption>Рис. 2. Модель полосок. Между скоростью по течению и против течения помещается ровно два течения.</figcaption></figure>
+  <ol class="tasks">
+    <li>Собственная скорость 15 км/ч, течение 2 км/ч. Найдите скорость по течению и против. <span class="ans">17 и 13 км/ч</span></li>
+    <li>Скорость по течению 18 км/ч, течение 3 км/ч. Найдите собственную скорость и скорость против течения. <span class="ans">15 и 12 км/ч</span></li>
+    <li>Скорость против течения 14 км/ч, течение 2 км/ч. Найдите собственную скорость и скорость по течению. <span class="ans">16 и 18 км/ч</span></li>
+    <li>Скорость по течению 25 км/ч, против течения 19 км/ч. Найдите скорость течения и собственную скорость. <span class="ans">3 и 22 км/ч</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 4:</b> скорость течения 25 − 19 = 6. Проверьте ответ: собственная 25 − 6 = 19, а против течения тогда 19 − 6 = 13, а не 19. Покажите на рисунке: в разнице два кусочка течения.</p>
+</section>
+
+<!-- 4 -->
+<section class="block k-pause">
+  <div class="bhead"><span class="time">0:34–0:39</span><span class="dur">5 мин</span><h3>4. Пауза</h3></div>
+  <p class="goalline">Встать, вода. Игра «Плюс или минус»: учитель описывает ситуацию, ученик показывает руками «+» или «−». Примеры: катер идет вниз по реке; лодка плывет к истоку; бревно плывет само; пловец плывет поперек реки (вопрос с подвохом: течение сносит его, но к другому берегу он плывет со своей скоростью).</p>
+</section>
+
+<!-- 5 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:39–0:52</span><span class="dur">13 мин</span><h3>5. Путь и время по реке</h3></div>
+  <p class="goalline">Соединить скорость на реке с формулой s = v · t. Сначала всегда найти нужную скорость, потом считать путь или время.</p>
+  <div class="say">
+    <p>Первый вопрос в любой задаче про реку: «В какую сторону плывем? Какая здесь скорость?» Запиши эту скорость отдельной строкой, и только потом умножай или дели.</p>
+  </div>
+  <figure><div class="scroll"><table>
+    <thead><tr><th>Куда</th><th>Скорость</th><th>Время</th><th>Путь</th></tr></thead>
+    <tbody>
+      <tr><td class="vpo">по течению</td><td>18 + 2 = 20 км/ч</td><td>3 ч</td><td>20 · 3 = 60 км</td></tr>
+      <tr><td class="vpr">против течения</td><td>18 − 2 = 16 км/ч</td><td>3 ч</td><td>16 · 3 = 48 км</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 3. Таблица для записи. Сначала столбец «скорость», потом остальное.</figcaption></figure>
+  <ol class="tasks">
+    <li>Собственная скорость катера 18 км/ч, течение 2 км/ч. Сколько километров катер пройдет за 3 ч по течению? А за 3 ч против течения? <span class="ans">60 км; 48 км</span></li>
+    <li>Собственная скорость лодки 6 км/ч, течение 2 км/ч. За сколько часов лодка пройдет 24 км по течению? А обратно? <span class="ans">3 ч; 6 ч</span></li>
+    <li>Теплоход прошел 96 км по течению за 4 ч. Скорость течения 3 км/ч. Найдите собственную скорость теплохода. <span class="ans">96 : 4 = 24; 24 − 3 = 21 км/ч</span></li>
+    <li>Катер шел 3 ч по течению и 2 ч против течения. Собственная скорость 20 км/ч, течение 2 км/ч. Какой путь прошел катер? <span class="ans">22 · 3 + 18 · 2 = 102 км</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> ответ 24, без вычитания течения. Спросите: «24 км/ч — это какая скорость? По течению или собственная?»</p>
+</section>
+
+<!-- 6 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:52–1:04</span><span class="dur">12 мин</span><h3>6. Обратные задачи: найти течение и собственную скорость</h3></div>
+  <p class="goalline">Из пути и времени получить две скорости, а из них — течение и собственную скорость. Опора — рисунок с полосками.</p>
+  <ol class="tasks">
+    <li>Катер прошел 80 км по течению за 4 ч, а обратно — за 5 ч. Найдите скорость течения и собственную скорость. <span class="ans">20 и 16 км/ч; течение 2, собственная 18</span></li>
+    <li>Лодка прошла 36 км по течению за 3 ч, а обратно — за 6 ч. Найдите скорость течения и собственную скорость. <span class="ans">12 и 6 км/ч; течение 3, собственная 9</span></li>
+    <li>Скорость по течению 25 км/ч, против течения 21 км/ч. Найдите скорость течения и собственную скорость. <span class="ans">2 и 23 км/ч</span></li>
+  </ol>
+  <p class="watch"><b>Проверка, которую стоит сделать привычкой:</b> собственная + течение должна дать скорость по течению, собственная − течение — скорость против. Если хотя бы одно не сходится, ошибка в делении на 2.</p>
+</section>
+
+<!-- 7 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">1:04–1:16</span><span class="dur">12 мин</span><h3>7. Плот и встреча на реке: течение не важно</h3></div>
+  <p class="goalline">Решить задачи с плотом и увидеть неожиданное: при встрече лодки и плота скорость сближения равна собственной скорости лодки.</p>
+  <div class="say">
+    <p>С верхней пристани отплыл плот, с нижней навстречу ему вышел катер, его собственная скорость 12 км/ч, течение 3 км/ч. Расстояние 60 км. Плот плывет 3 км/ч, катер против течения 9 км/ч. Скорость сближения 3 + 9 = 12. Это ровно собственная скорость катера!</p>
+    <p>Почему? Вернемся к дорожке: если двое стоят на одной дорожке, расстояние между ними не меняется. Река сдвигает обоих одинаково. Значит, сближаются они только за счет своих скоростей.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 210" role="img" aria-label="Встреча плота и катера на реке: скорость сближения равна собственной скорости катера"><g id="meet"></g></svg>
+  <figcaption>Рис. 4. Течение прибавляется плоту и отнимается у катера. В сумме течение исчезает.</figcaption></figure>
+  <ol class="tasks">
+    <li>Расстояние между пристанями 30 км, скорость течения 3 км/ч. За сколько часов плот проплывет это расстояние? <span class="ans">10 ч</span></li>
+    <li>Задача про плот и катер (60 км). Через сколько часов они встретятся? <span class="ans">60 : 12 = 5 ч</span></li>
+    <li>Плот и лодка одновременно отплыли от одной пристани вниз по течению. Собственная скорость лодки 10 км/ч, течение 2 км/ч. Какое расстояние будет между ними через 3 ч? <span class="ans">(12 − 2) · 3 = 30 км</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> ученик дает плоту «собственную скорость» или складывает 12 + 3 + 3. Спросите: «Может ли плот плыть по озеру?» Нет, значит, своей скорости у него нет.</p>
+  <p class="tab">Для сильного ученика: рыбак плыл против течения и уронил шляпу. Через 20 минут заметил и повернул назад. Через сколько минут он ее догонит? Ответ: через 20 минут, при любом течении. Относительно воды шляпа стоит, а лодка уплыла и вернулась с одной и той же скоростью.</p>
+</section>
+
+<!-- 8 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:16–1:26</span><span class="dur">10 мин</span><h3>8. Самостоятельная работа: три уровня</h3></div>
+  <ol class="tasks">
+    <li><b>А.</b> Собственная скорость лодки 14 км/ч, течение 2 км/ч. Какой путь лодка пройдет за 3 ч по течению? А за 3 ч против течения? <span class="ans">48 км; 36 км</span></li>
+    <li><b>Б.</b> Скорость катера по течению 22 км/ч, против течения 16 км/ч. Найдите скорость течения и собственную скорость. <span class="ans">3 и 19 км/ч</span></li>
+    <li><b>В.</b> Катер прошел 48 км по течению за 3 ч. Сколько времени он потратит на обратный путь, если скорость течения 2 км/ч? <span class="ans" style="white-space:normal">по течению 16, собственная 14, против 12; 48 : 12 = 4 ч</span></li>
+  </ol>
+  <p class="watch"><b>В задаче В</b> частая ошибка: 16 − 2 = 14 принимают за скорость против течения. Это собственная скорость, против течения нужно вычесть течение еще раз.</p>
+</section>
+
+<!-- 9 -->
+<section class="block k-final">
+  <div class="bhead"><span class="time">1:26–1:30</span><span class="dur">4 мин</span><h3>9. Итог</h3></div>
+  <ol class="tasks">
+    <li>Почему скорость плота равна скорости течения? <span class="ans">своей скорости у плота нет, его несет река</span></li>
+    <li>Скорость по течению 30 км/ч, против 24 км/ч. Найдите течение и собственную скорость. <span class="ans">3 и 27 км/ч</span></li>
+  </ol>
+  <p class="goalline">Если во втором задании ученик сам разделил разницу на 2 и проверил ответ, урок достиг цели.</p>
+</section>
+
+<h2 id="bank">Банк задач (без ответов)</h2>
+<section class="card bank">
+  <p class="goalline" style="margin:0">Для урока, дома и проверочной. Все ответы — целые числа. Внутри разделов задачи идут от простых к сложным.</p>
+
+  <h3>А. Найдите скорости</h3>
+  <ol>
+    <li>Собственная скорость лодки 16 км/ч, течение 2 км/ч. Найдите скорость по течению и против течения.</li>
+    <li>Собственная скорость катера 21 км/ч, течение 3 км/ч. Найдите скорость по течению и против течения.</li>
+    <li>Скорость катера по течению 30 км/ч, течение 4 км/ч. Найдите собственную скорость и скорость против течения.</li>
+    <li>Скорость лодки против течения 15 км/ч, течение 2 км/ч. Найдите собственную скорость и скорость по течению.</li>
+    <li>Скорость по течению 27 км/ч, против течения 21 км/ч. Найдите скорость течения и собственную скорость.</li>
+    <li>Скорость по течению 19 км/ч, против течения 15 км/ч. Найдите скорость течения и собственную скорость.</li>
+    <li>Собственная скорость катера 25 км/ч, против течения 22 км/ч. Найдите скорость течения и скорость по течению.</li>
+    <li>Собственная скорость лодки 12 км/ч, по течению 15 км/ч. Найдите скорость течения и скорость против течения.</li>
+    <li>Плот проплыл 12 км за 4 ч. Найдите скорость течения.</li>
+    <li>Скорость катера по течению на 6 км/ч больше, чем против течения. Найдите скорость течения.</li>
+  </ol>
+
+  <h3>Б. Путь и время</h3>
+  <ol>
+    <li>Собственная скорость катера 24 км/ч, течение 3 км/ч. Какой путь катер пройдет за 2 ч по течению?</li>
+    <li>Собственная скорость лодки 8 км/ч, течение 2 км/ч. Какой путь лодка пройдет за 3 ч против течения?</li>
+    <li>Собственная скорость теплохода 28 км/ч, течение 2 км/ч. За сколько часов он пройдет 150 км по течению?</li>
+    <li>Собственная скорость моторной лодки 15 км/ч, течение 3 км/ч. За сколько часов она пройдет 72 км против течения?</li>
+    <li>Катер прошел 126 км по течению за 6 ч. Течение 2 км/ч. Найдите собственную скорость катера.</li>
+    <li>Лодка прошла 30 км против течения за 5 ч. Течение 2 км/ч. Найдите собственную скорость лодки.</li>
+    <li>Собственная скорость катера 18 км/ч, течение 2 км/ч. Катер шел 2 ч по течению и 3 ч против течения. Какой путь он прошел?</li>
+    <li>Собственная скорость катера 20 км/ч, течение 4 км/ч. Катер прошел 96 км по течению и вернулся обратно. Сколько времени занял весь путь?</li>
+    <li>Собственная скорость теплохода 23 км/ч, течение 3 км/ч. Какой путь он пройдет за 4 ч против течения?</li>
+    <li>Расстояние между пристанями 60 км. Собственная скорость катера 16 км/ч, течение 4 км/ч. На сколько часов дольше путь против течения, чем по течению?</li>
+  </ol>
+
+  <h3>В. По пути и времени найдите течение и собственную скорость</h3>
+  <ol>
+    <li>Катер прошел 60 км по течению за 3 ч, а обратно — за 5 ч.</li>
+    <li>Теплоход прошел 72 км по течению за 3 ч, а обратно — за 4 ч.</li>
+    <li>Лодка за 2 ч прошла 18 км по течению, а за 3 ч — 15 км против течения.</li>
+    <li>Катер за 5 ч прошел 110 км по течению, а за 5 ч против течения — 90 км.</li>
+    <li>Катер за 3 ч прошел 66 км по течению, а за 2 ч против течения — 36 км.</li>
+    <li>Скорость лодки по течению 32 км/ч, а против течения в 2 раза меньше.</li>
+  </ol>
+
+  <h3>Г. Плот</h3>
+  <ol>
+    <li>Плот проплыл 18 км, скорость течения 3 км/ч. Сколько часов он плыл?</li>
+    <li>Скорость течения 2 км/ч. За сколько суток плот проплывет 240 км, если плывет круглые сутки?</li>
+    <li>Катер проходит путь между пристанями по течению за 2 ч, а плот — за 10 ч. Скорость течения 3 км/ч. Найдите собственную скорость катера.</li>
+    <li>Плот и лодка одновременно отплыли от одной пристани вниз по течению. Собственная скорость лодки 9 км/ч, течение 2 км/ч. Какое расстояние будет между ними через 4 ч?</li>
+    <li>Почему у плота нет собственной скорости? Может ли плот плыть против течения?</li>
+  </ol>
+
+  <h3>Д. Встреча и вдогонку на реке</h3>
+  <ol>
+    <li>Расстояние между пристанями 75 км. С верхней пристани отплыл плот, с нижней навстречу ему — катер, собственная скорость которого 15 км/ч. Через сколько часов они встретятся?</li>
+    <li>Две лодки плывут навстречу друг другу. Их собственные скорости 8 км/ч и 10 км/ч, течение 2 км/ч, расстояние 54 км. Через сколько часов они встретятся?</li>
+    <li>Плот плывет в 24 км впереди катера, оба вниз по течению. Собственная скорость катера 12 км/ч. Через сколько часов катер догонит плот?</li>
+    <li>От пристани одновременно в противоположные стороны отплыли две лодки: одна вниз по течению, другая вверх. Их собственные скорости 12 км/ч и 10 км/ч, течение 2 км/ч. Какое расстояние будет между ними через 3 ч?</li>
+    <li>Расстояние между пристанями 60 км. Навстречу друг другу вышли два катера: снизу — с собственной скоростью 14 км/ч, сверху — с собственной скоростью 6 км/ч. Течение 3 км/ч. Через сколько часов они встретятся?</li>
+    <li>Катер и плот отплыли навстречу друг другу и встретились через 3 ч. Собственная скорость катера 16 км/ч. Каким было расстояние между ними?</li>
+  </ol>
+
+  <h3>Е. Туда и обратно</h3>
+  <ol>
+    <li>Собственная скорость лодки 7 км/ч, течение 1 км/ч. Лодка проплыла 24 км по течению и вернулась. Сколько часов заняла поездка?</li>
+    <li>Теплоход шел 3 ч по течению. Его собственная скорость 21 км/ч, течение 3 км/ч. Сколько часов займет обратный путь?</li>
+    <li>Собственная скорость катера 20 км/ч, течение 2 км/ч. Катер шел 2 ч по течению и 3 ч против. На сколько километров больше он прошел против течения?</li>
+    <li>Моторная лодка прошла 45 км по течению за 3 ч. Против течения ее скорость на 6 км/ч меньше. Сколько часов займет обратный путь?</li>
+    <li>Собственная скорость лодки 10 км/ч, течение 2 км/ч. Сколько времени займет путь на 24 км вниз по реке и обратно?</li>
+    <li>Скорость катера по течению 24 км/ч, против течения 18 км/ч. Какое расстояние проплывет плот за 5 ч?</li>
+  </ol>
+
+  <h3>Ж. Найдите ошибку</h3>
+  <ol>
+    <li>«Собственная скорость 12 км/ч, течение 3 км/ч, значит, против течения 15 км/ч».</li>
+    <li>«По течению 20 км/ч, против 14 км/ч, значит, течение 20 − 14 = 6 км/ч».</li>
+    <li>«Течение 2 км/ч, плот плывет по течению со скоростью 2 + 2 = 4 км/ч».</li>
+    <li>«По течению 15 км/ч, против 9 км/ч, значит, собственная скорость 15 − 9 = 6 км/ч».</li>
+  </ol>
+
+  <h3>З. Повышенный уровень</h3>
+  <ol>
+    <li>Рыбак плыл на лодке против течения и уронил шляпу. Через 20 минут он заметил это и повернул назад. Через сколько минут он догонит шляпу?</li>
+    <li>Катер идет от пристани A до пристани B по течению 3 ч, а обратно 5 ч. За сколько часов доплывет от A до B плот? (Подсказка: возьмите расстояние 15 км.)</li>
+    <li>Скорость течения 2 км/ч. Скорость катера по течению в 2 раза больше, чем против течения. Найдите собственную скорость катера.</li>
+    <li>Плот и катер одновременно отплыли от пристани A вниз по течению. Катер дошел до пристани B (30 км от A) и сразу повернул назад. Собственная скорость катера 12 км/ч, течение 3 км/ч. Через сколько часов после отплытия катер встретит плот и на каком расстоянии от A?</li>
+    <li>Собственная скорость лодки 5 км/ч, течение 5 км/ч. Что будет с лодкой, если она поплывет против течения?</li>
+  </ol>
+</section>
+
+<details>
+  <summary>Промпт, по которому собрана эта методичка (для следующих тем)</summary>
+<pre>Ты опытный методист по математике. Составь методичку урока для учителя-профессионала,
+который подготовится по ней за 10 минут.
+
+Вводные: тема «[Задачи на движение по реке]», [5] класс.
+Ученики знают s = v · t. Длительность [90] минут.
+
+Нужно:
+1. «Подготовка за 10 минут»: цель, 3 главные фразы, что приготовить.
+2. Главная мысль для учителя: река как движущаяся дорожка; плот = течение;
+   при встрече и удалении лодки и плота течение не важно.
+3. Цвета: собственная скорость, течение, по течению, против течения.
+4. Лента времени, сумма ровно [90]. Порядок: разминка s = v · t → дорожка →
+   полоски и четыре формулы → пауза → путь и время → обратные задачи →
+   плот и встреча → самостоятельная → итог.
+5. По каждому блоку: реплики, задачи с ответами, ожидаемая ошибка и как ее поймать.
+6. Рисунки: река со стрелками, полоски скоростей, таблица записи, встреча плота и катера.
+7. Банк задач БЕЗ ответов по разделам; все ответы целые.</pre>
+</details>
+
+<p class="note">Опора урока: s = v · t и правило «целое и части» из <a href="../../komponenty/urok-1/">урока «Компоненты действий»</a>.</p>
+</div>
+
+<script>
+(function(){
+  const B=[['Разминка',0,8,'check'],['Дорожка',8,22,'explain'],['Полоски',22,34,'explain'],['Пауза',34,39,'pause'],
+    ['Путь и время',39,52,'practice'],['Обратные',52,64,'practice'],['Плот',64,76,'explain'],['Самост.',76,86,'practice'],['Итог',86,90,'final']];
+  const NAMES=['Разминка: путь, скорость, время','Открытие: движущаяся дорожка','Полоски: откуда берутся четыре формулы','Пауза','Путь и время по реке','Обратные задачи: найти течение и собственную скорость','Плот и встреча на реке: течение не важно','Самостоятельная работа','Итог'];
+  const X=m=>10+m*(740/90), hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  let g='';
+  for(let t=0;t<=90;t+=10) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="18" y2="76" style="stroke:var(--line)"/><text x="${X(t)}" y="98" text-anchor="middle" style="font:12.5px var(--body);fill:var(--muted)">${t}</text>`;
+  B.forEach((b,i)=>{ const w=X(b[2])-X(b[1]); g+=`<rect x="${X(b[1])+1}" y="24" width="${w-2}" height="46" rx="5" style="fill:var(--k-${b[3]})"><title>${hm(b[1])}–${hm(b[2])}: ${NAMES[i]}</title></rect>`+
+     `<text x="${X(b[1])+w/2}" y="${w>40?44:52}" text-anchor="middle" style="font:700 15px var(--body);fill:#fff">${i+1}</text>`+
+     (w>60?`<text x="${X(b[1])+w/2}" y="62" text-anchor="middle" style="font:500 11.5px var(--body);fill:#fff">${b[2]-b[1]} мин</text>`:''); });
+  document.getElementById('tl').innerHTML=g;
+  document.getElementById('tlt').innerHTML=B.map((b,i)=>`<tr><td style="white-space:nowrap">${hm(b[1])}–${hm(b[2])} · <b>${b[2]-b[1]} мин</b></td><td>${i+1}. ${NAMES[i]}</td></tr>`).join('');
+
+  const VS='#7c3aed', VT='#0284c7', VPO='#15803d', VPR='#c2410c';
+  const T=(x,y,t,st,col,anch)=>`<text x="${x}" y="${y}" text-anchor="${anch||'middle'}" style="font:${st} var(--body);fill:${col||'var(--ink)'}">${t}</text>`;
+  const arr=(x1,y,x2,col,w)=>{ const d=x2>x1?1:-1; return `<path d="M${x1} ${y} L${x2} ${y}" style="stroke:${col};stroke-width:${w||5};fill:none"/><path d="M${x2-d*14} ${y-9} L${x2} ${y} L${x2-d*14} ${y+9}" style="stroke:${col};stroke-width:${w||5};fill:none;stroke-linejoin:round"/>`; };
+  const boat=(x,y,col)=>`<path d="M${x-34} ${y-8} L${x+34} ${y-8} L${x+22} ${y+10} L${x-22} ${y+10} Z" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:2.5"/>`;
+  const raft=(x,y)=>[0,1,2,3].map(i=>`<rect x="${x-26+i*13}" y="${y-8}" width="12" height="18" rx="3" style="fill:#a16207;fill-opacity:.35;stroke:#a16207;stroke-width:1.5"/>`).join('');
+  // рис 1: река
+  let r=`<rect x="10" y="10" width="740" height="270" rx="16" style="fill:${VT};fill-opacity:.08"/>`;
+  for(let i=0;i<6;i++) r+=arr(40+i*120,26,100+i*120,VT,2);
+  r+=T(740,48,'течение 3 км/ч →','600 14px',VT,'end');
+  // по течению
+  r+=T(30,84,'По течению','700 16px',VPO,'start')+boat(170,110,VPO)+arr(215,110,375,VS)+arr(380,110,460,VT)+T(295,98,'собственная 20','600 13.5px',VS)+T(420,98,'+3','700 14px',VT)+T(480,115,'= 23 км/ч','700 18px',VPO,'start');
+  // против
+  r+=T(30,164,'Против течения','700 16px',VPR,'start')+boat(560,190,VPR)+arr(515,190,355,VS)+arr(355,206,435,VT,3)+T(435,178,'собственная 20','600 13.5px',VS)+T(395,226,'−3','700 14px',VT)+T(335,195,'= 17 км/ч','700 18px',VPR,'end');
+  // плот
+  r+=T(30,250,'Плот','700 16px','#a16207','start')+raft(170,256)+arr(210,256,290,VT)+T(305,262,'= 3 км/ч, только течение','700 16px',VT,'start');
+  document.getElementById('river').innerHTML=r;
+  // рис 2: полоски
+  const u=16, x0=170; let b='';
+  const bar=(y,n,col,lab,val)=>`<rect x="${x0}" y="${y}" width="${n*u}" height="34" rx="5" style="fill:${col};fill-opacity:.22;stroke:${col};stroke-width:2"/>`+T(x0-10,y+23,lab,'700 15px',col,'end')+T(x0+12,y+23,val,'700 16px',col,'start');
+  b+=bar(20,23,VPO,'по течению','23 км/ч')+`<rect x="${x0+20*u}" y="20" width="${3*u}" height="34" style="fill:${VT};fill-opacity:.35;stroke:${VT};stroke-width:2"/>`;
+  b+=bar(90,20,VS,'собственная','20 км/ч');
+  b+=bar(160,17,VPR,'против течения','17 км/ч')+`<rect x="${x0+17*u}" y="160" width="${3*u}" height="34" style="fill:none;stroke:${VT};stroke-width:2;stroke-dasharray:5 4"/>`;
+  const xa=x0+17*u, xb=x0+20*u, xc=x0+23*u;
+  b+=`<path d="M${xa} 210 V226 M${xc} 62 V226 M${xa} 226 H${xc}" style="stroke:${VT};stroke-width:2;fill:none"/>`;
+  b+=T((xa+xc)/2,244,'разница 23 − 17 = 6 = два течения','700 15px',VT);
+  b+=T((xb+xc)/2,14,'+3','700 14px',VT)+T((xa+xb)/2,208,'−3','700 14px',VT);
+  document.getElementById('bars').innerHTML=b;
+  // рис 4: встреча
+  let m=`<rect x="10" y="40" width="740" height="120" rx="16" style="fill:${VT};fill-opacity:.08"/>`;
+  m+=T(380,26,'60 км, течение 3 км/ч →','600 15px',VT);
+  m+=raft(70,100)+arr(105,100,215,VT)+T(160,85,'плот: 3','700 15px',VT);
+  m+=boat(690,100,VPR)+arr(650,100,470,VPR)+T(560,85,'катер против: 12 − 3 = 9','700 15px',VPR);
+  m+=T(380,190,'скорость сближения: 3 + 9 = 12 км/ч — это собственная скорость катера','700 16px','var(--ink)');
+  document.getElementById('meet').innerHTML=m;
+})();
+</script>
+
+<nav class="msfoot" aria-label="Переход к другим материалам"><p class="ms-lbl">Другие материалы 5 класса:</p><div class="row"><a class="ms-btn ghost" href="../../komponenty/urok-1/">← Компоненты действий</a><a class="ms-btn ghost" href="../../komponenty/">Шпаргалка «Как найти неизвестное» →</a></div><div><a class="ms-btn" href="../../">← На главную</a></div></nav>
+</body>
+</html>
