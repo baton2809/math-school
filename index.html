@@ -42,8 +42,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #f59e0b;outline-offset:3p
 .b-model{color:var(--t-model);background:var(--t-model-bg)}
 .b-map{color:var(--t-map);background:var(--t-map-bg)}
 
-.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media (max-width:860px){.classes{grid-template-columns:repeat(2,1fr)}}
+.classes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media (max-width:1000px){.classes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.classes{grid-template-columns:repeat(2,1fr)}}
 .classes a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:110px;border-radius:18px;background:var(--surface);border:3px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;font-size:28px;text-align:center;padding:12px}
 .classes a span{font-size:17px;font-weight:500;color:var(--muted)}
 .classes a:hover{background:var(--soft)}
@@ -75,7 +76,7 @@ footer{color:var(--muted);font-size:17px;border-top:2px solid var(--line);paddin
 <div class="wrap" id="top">
   <header>
     <h1>Математика в картинках</h1>
-    <p class="sub">Планы уроков и наглядные материалы по математике для 5–8 класса.</p>
+    <p class="sub">Планы уроков и наглядные материалы по математике для 5–9 класса.</p>
   </header>
 
   <section class="howto" aria-labelledby="howto-h">
@@ -97,6 +98,7 @@ footer{color:var(--muted);font-size:17px;border-top:2px solid var(--line);paddin
     <a href="#grade-6">6 класс<span>Пропорции</span></a>
     <a href="#grade-7">7 класс<span>Многочлены</span></a>
     <a href="#grade-8">8 класс<span>Квадратные уравнения</span></a>
+    <a href="#grade-9">9 класс<span>Графики функций</span></a>
   </nav>
 
   <!-- 5 класс -->
@@ -202,6 +204,21 @@ footer{color:var(--muted);font-size:17px;border-top:2px solid var(--line);paddin
           <span class="open">Открыть →</span></a></li>
         <li><a class="item" href="kvadratnyj-trehchlen/">
           <span><span class="badge b-model">Для ученика</span><span class="t">Наглядные модели на планшете: квадратный трёхчлен</span><span class="w">3 экрана: прямоугольник из плиток, корень → скобка, проверка подстановкой.</span></span>
+          <span class="open">Открыть →</span></a></li>
+      </ul>
+    </article>
+    <a class="totop" href="#top">↑ Наверх, к выбору класса</a>
+  </section>
+
+  <section class="grade" id="grade-9" aria-labelledby="g9">
+    <h2 class="grade-title" id="g9"><span class="pill">9 класс</span></h2>
+
+    <article class="topic">
+      <h3>Функции и графики</h3>
+      <p class="desc">Построение графиков из базовых: сдвиги, растяжение, отражение, парабола по вершине. Один урок на 90 минут.</p>
+      <ul class="items">
+        <li><a class="item" href="grafiki/urok-1/">
+          <span><span class="badge b-plan">План урока</span><span class="t">Построение графиков функций</span><span class="w">Четыре преобразования, «вершина там, где скобка равна нулю», шаблон 1, 3, 5. Банк из 64 задач.</span></span>
           <span class="open">Открыть →</span></a></li>
       </ul>
     </article>

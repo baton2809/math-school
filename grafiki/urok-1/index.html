@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Построение графиков функций — методичка для учителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: одна колонка ~780px. Сверху «подготовка за 10 минут» и лента времени, ниже блоки урока карточками с бейджем времени. Печатается на A4. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--accent:#2c56d8;--chip:#e8edf8;
+--k-check:#6b7a99;--k-explain:#2c56d8;--k-practice:#d9771c;--k-pause:#1f9a6e;--k-final:#8a4fd1;--good:#1f9a6e;--bad:#c9373b;--blue:#2563eb;--yellow:#eab308;
+--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.kicker{margin:0;color:var(--muted);font-size:14px}
+.lead{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--display);font-weight:500;font-size:21px;margin:10px 0 0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prep{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.prep h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep ol,.prep ul{margin:0;padding-left:20px}
+.prep li{margin:3px 0}
+.phrases li{font-weight:600}
+.goal{margin:0 0 12px;font-size:18px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--kc);border-radius:14px;padding:16px 20px;display:grid;gap:10px;break-inside:avoid}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--kc);font-size:15px;white-space:nowrap}
+.dur{background:var(--kc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .dur{color:#0e1320}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dur{color:#0e1320}}
+.bhead h3{margin:0;font-size:19px;flex:1 1 280px}
+.goalline{margin:0;color:var(--muted)}
+.say{margin:0;padding:10px 14px;background:var(--chip);border-radius:10px;display:grid;gap:4px}
+.say p{margin:0}
+.say p::before{content:"— ";color:var(--muted)}
+.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:4px 0 0}
+.tasks{margin:0;padding-left:22px;display:grid;gap:6px}
+.ans{color:var(--good);font-weight:600;white-space:nowrap}
+.watch{margin:0;padding:8px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.watch b{color:var(--bad)}
+.tab{font-size:15px;color:var(--muted)}
+figure{margin:4px 0 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.k-check{--kc:var(--k-check)}.k-explain{--kc:var(--k-explain)}.k-practice{--kc:var(--k-practice)}.k-pause{--kc:var(--k-pause)}.k-final{--kc:var(--k-final)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:14px;background:var(--chip);border-radius:10px;padding:12px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prep{grid-template-columns:1fr}.block{padding:14px}}
+@media print{body{background:#fff;font-size:12.5pt}.wrap{max-width:none;padding:0}.back,details{display:none}.card,.block{border-color:#bbb}}
+
+.bank h3{font-size:17px;margin:20px 0 6px}.bank ol{margin:0;padding-left:24px;display:grid;gap:5px}.bank li{max-width:72ch}th{text-transform:none;letter-spacing:0;font-size:13px}
+.wrap>*,.block>*{min-width:0}figure{min-width:0}table.grid{width:auto;font-size:20px;font-weight:700}table.grid th,table.grid td{border:2px solid var(--line);text-align:center;padding:10px 22px}table.grid thead th{background:var(--chip);color:var(--ink);font-size:18px}table.grid tbody th{background:var(--chip);color:var(--ink);font-size:18px}</style>
+<style>
+.msnav{position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #cfd6e3;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msnav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:"Golos Text",system-ui,sans-serif}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ms-btn.ghost{background:#fff;color:#1d4ed8 !important;border:2px solid #1d4ed8}
+.ms-crumb{font-size:16px;color:#4b5563;line-height:1.4}
+.ms-crumb a{color:#1d4ed8;font-weight:600}
+.ms-crumb b{color:#111827}
+.msfoot{max-width:920px;margin:24px auto 40px;padding:18px 16px;border-top:2px solid #cfd6e3;display:grid;gap:12px;font-family:"Golos Text",system-ui,sans-serif}
+.msfoot .ms-btn.ghost{white-space:normal;text-align:center;padding:8px 18px}.msfoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.msfoot .ms-lbl{font-size:15px;color:#4b5563;margin:0}
+.ms-btn:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+@media print{.msnav,.msfoot{display:none}}
+</style>
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--surface)}
+.gal figcaption{text-align:center;font-weight:700;font-size:16px;margin-top:2px}
+.plot{width:100%;height:auto;display:block}
+.c1{color:#1d4ed8;font-weight:700}.c2{color:#c2410c;font-weight:700}.c3{color:#7c3aed;font-weight:700}.c4{color:#15803d;font-weight:700}
+@media (max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.ans{white-space:normal}}
+</style>
+</head>
+
+<body>
+<nav class="msnav" aria-label="Навигация"><div class="in"><a class="ms-btn" href="../../">← На главную</a><div class="ms-crumb">Вы здесь: <a href="../../">Главная</a> › <a href="../../#grade-9">9 класс</a> › Функции и графики › <b>Построение графиков функций</b></div></div></nav>
+<div class="wrap">
+<div>
+  <p class="kicker">9 класс · алгебра · квадратичная функция и преобразования графиков · 90 минут</p>
+  <h1>Построение графиков функций</h1>
+  <p class="lead">Методичка для учителя: подготовка за 10 минут, лента времени, что говорить, задачи с ответами и где ждать ошибку. Внизу <a href="#bank">банк задач</a> без ответов: 64 задания по разделам.</p>
+</div>
+
+<section class="card">
+  <p class="goal"><b>Цель урока:</b> ученик строит графики не по таблице из десяти точек, а из нескольких базовых графиков с помощью четырех преобразований: сдвиг вверх и вниз, сдвиг вправо и влево, растяжение и отражение. Он строит параболу y = a(x − m)² + n и y = ax² + bx + c по вершине и шаблону «1, 3, 5».</p>
+  <div class="prep">
+    <div>
+      <h3>Подготовка за 10 минут</h3>
+      <ol>
+        <li>Пробежать ленту времени (2 мин).</li>
+        <li>Тетрадь в клетку или распечатки с координатной сеткой (5–6 штук).</li>
+        <li>Кальку или прозрачный файл: на нем рисуют y = x² и двигают по сетке. Это и есть «сдвиг».</li>
+        <li>Выбрать из <a href="#bank">банка</a> 6–8 заданий на дом.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три фразы урока</h3>
+      <ul class="phrases">
+        <li>«Снаружи — как написано, внутри скобки — наоборот».</li>
+        <li>«Вершина там, где скобка равна нулю».</li>
+        <li>«От вершины: шаг вправо — 1, 3, 5 вверх, умноженное на a».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Главная мысль урока для учителя</h3>
+  <p style="margin:0 0 8px">В 9 классе ученик знает шесть базовых графиков: прямая, y = x², y = x³, y = √x, y = |x|, y = k/x. Все остальные графики урока получаются из них четырьмя движениями. Если ученик видит движение, он строит график за минуту. Если не видит, он заполняет таблицу и часто ошибается в знаках. Поэтому урок построен вокруг кальки: нарисовали y = x² один раз и двигаем.</p>
+  <p style="margin:0">Главная ловушка — сдвиг вдоль оси x: y = (x − 3)² сдвигается вправо, а не влево. Не давайте это как правило «наоборот». Покажите таблицу: значение, которое у y = x² было при x = 0, у y = (x − 3)² появляется при x = 3, то есть позже. Короче: вершина там, где скобка равна нулю. Это та же идея, что «корень → скобка» в 8 классе. Вторая опора — шаблон 1, 3, 5: от вершины на шаг вправо парабола y = x² поднимается на 1, на следующем шаге еще на 3, потом на 5 (это разности квадратов 1, 4, 9). Для y = ax² шаги умножаются на a. С шаблоном парабола строится по пяти точкам без таблицы.</p>
+</section>
+
+<h2>Шесть базовых графиков</h2>
+<section class="card">
+  <div class="gal" id="gal"></div>
+  <p class="goalline" style="margin:10px 0 0">Рис. 1. Опорные графики. Их ученик должен узнавать с первого взгляда.</p>
+</section>
+
+<h2>Четыре преобразования</h2>
+<section class="card">
+  <div class="scroll"><table>
+    <thead><tr><th>Формула</th><th>Что делает с графиком y = f(x)</th><th>Пример от y = x²</th></tr></thead>
+    <tbody>
+      <tr><td>y = f(x) + n</td><td>сдвиг <b>вверх</b> на n (при n &lt; 0 вниз)</td><td>y = x² + 2: вершина (0; 2)</td></tr>
+      <tr><td>y = f(x − m)</td><td>сдвиг <b>вправо</b> на m (при m &lt; 0 влево)</td><td>y = (x − 3)²: вершина (3; 0)</td></tr>
+      <tr><td>y = a · f(x)</td><td>растяжение от оси x в a раз; при 0 &lt; a &lt; 1 сжатие</td><td>y = 2x²: шаблон 2, 6, 10</td></tr>
+      <tr><td>y = −f(x)</td><td>отражение относительно оси x</td><td>y = −x²: ветви вниз</td></tr>
+    </tbody>
+  </table></div>
+  <p class="goalline" style="margin:10px 0 0">Все вместе: y = a(x − m)² + n — парабола с вершиной (m; n), ветви вверх при a &gt; 0 и вниз при a &lt; 0, шаблон «1, 3, 5» умножается на a.</p>
+</section>
+
+<h2>Лента времени</h2>
+<section class="card">
+  <div class="scroll"><svg viewBox="0 0 760 118" role="img" aria-label="Лента урока на 90 минут"><g id="tl"></g></svg></div>
+  <div class="legend"><span><i style="background:var(--k-check)"></i>проверка</span><span><i style="background:var(--k-explain)"></i>объяснение</span><span><i style="background:var(--k-practice)"></i>практика</span><span><i style="background:var(--k-pause)"></i>пауза</span><span><i style="background:var(--k-final)"></i>итог</span></div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <thead><tr><th>Время</th><th>Блок</th></tr></thead>
+    <tbody id="tlt"></tbody>
+  </table></div>
+</section>
+
+<!-- 1 -->
+<section class="block k-check">
+  <div class="bhead"><span class="time">0:00–0:08</span><span class="dur">8 мин</span><h3>1. Разминка: узнать базовый график</h3></div>
+  <p class="goalline">Проверить, что базовые графики узнаются и считаются. На них стоит весь урок.</p>
+  <div class="say"><p>Посмотри на рисунок 1. Назови формулу каждого графика. Потом устно: чему равны функции при x = 4?</p></div>
+  <ol class="tasks">
+    <li>y = x² при x = −3 <span class="ans">9</span></li>
+    <li>y = √x при x = 4; при x = −4 <span class="ans">2; не определена</span></li>
+    <li>y = |x| при x = −5 <span class="ans">5</span></li>
+    <li>y = 6/x при x = −2 <span class="ans">−3</span></li>
+    <li>y = x³ при x = −2 <span class="ans">−8</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 1:</b> −9. Ученик возвел в квадрат только 3: (−3)² против −3². Пусть запишет (−3) · (−3).</p>
+</section>
+
+<!-- 2 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:08–0:22</span><span class="dur">14 мин</span><h3>2. Сдвиг вверх и вниз: y = f(x) + n</h3></div>
+  <p class="goalline">По таблице увидеть, что все значения выросли на одно и то же число, значит, весь график поднялся.</p>
+  <div class="say">
+    <p>Заполни таблицу для y = x² и y = x² + 2. Что произошло с каждым значением? Каждая точка поднялась на 2 клетки. Значит, весь график сдвинулся вверх на 2.</p>
+    <p>Положи кальку с параболой на сетку и подвинь вверх на две клетки. Вершина была (0; 0), стала (0; 2).</p>
+  </div>
+  <figure><div class="scroll"><table class="grid">
+    <thead><tr><th>x</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th></tr></thead>
+    <tbody>
+      <tr><th>x²</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr>
+      <tr><th class="c1">x² + 2</th><td>6</td><td>3</td><td>2</td><td>3</td><td>6</td></tr>
+      <tr><th class="c2">x² − 3</th><td>1</td><td>−2</td><td>−3</td><td>−2</td><td>1</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 2. Каждое значение изменилось на одно и то же число.</figcaption></figure>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-up" role="img" aria-label="Графики y = x², y = x² + 2 и y = x² − 3"></svg>
+  <figcaption>Рис. 3. y = x² (серый), <span class="c1">y = x² + 2</span>, <span class="c2">y = x² − 3</span>. Форма та же, график сдвинут целиком.</figcaption></figure>
+  <ol class="tasks">
+    <li>Постройте y = x² − 1 и назовите вершину. <span class="ans">(0; −1)</span></li>
+    <li>Как получить график y = |x| + 3 из графика y = |x|? <span class="ans">сдвинуть вверх на 3</span></li>
+    <li>Как получить график y = 1/x − 2 из графика y = 1/x? Где теперь горизонтальная асимптота? <span class="ans">вниз на 2; y = −2</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> гипербола сдвинута, а ее «невидимая» горизонтальная линия осталась на оси x. Попросите нарисовать пунктиром прямую, к которой прижимаются ветви, и сдвинуть ее вместе с графиком.</p>
+</section>
+
+<!-- 3 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:22–0:36</span><span class="dur">14 мин</span><h3>3. Сдвиг вправо и влево: y = f(x − m)</h3></div>
+  <p class="goalline">Главный блок урока. Ученик сам находит, куда сдвигается график, по таблице, а не по правилу.</p>
+  <div class="say">
+    <p>Сравни y = x² и y = (x − 3)². У первой функции ноль при x = 0. Когда ноль у второй? Когда скобка равна нулю, то есть при x = 3. Все, что у x² происходило в точке x, у (x − 3)² происходит на 3 позже, правее.</p>
+    <p>Поэтому «минус три» в скобке — сдвиг вправо. Снаружи скобки — как написано, внутри — наоборот.</p>
+  </div>
+  <figure><div class="scroll"><table class="grid">
+    <thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+    <tbody>
+      <tr><th>x²</th><td style="color:var(--bad);font-weight:700">0</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td></tr>
+      <tr><th class="c1">(x − 3)²</th><td>9</td><td>4</td><td>1</td><td style="color:var(--bad);font-weight:700">0</td><td>1</td><td>4</td><td>9</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 4. Ноль переехал из x = 0 в x = 3: на 3 вправо.</figcaption></figure>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-right" role="img" aria-label="Графики y = x², y = (x − 3)² и y = (x + 2)²"></svg>
+  <figcaption>Рис. 5. y = x² (серый), <span class="c1">y = (x − 3)²</span> — вправо на 3, <span class="c2">y = (x + 2)²</span> — влево на 2.</figcaption></figure>
+  <ol class="tasks">
+    <li>Где вершина параболы y = (x + 4)²? <span class="ans">(−4; 0)</span></li>
+    <li>Как получить y = √(x − 2) из y = √x? Где начинается график? <span class="ans">вправо на 2; в точке (2; 0)</span></li>
+    <li>Как получить y = |x + 1| из y = |x|? <span class="ans">влево на 1</span></li>
+    <li>Где вертикальная асимптота гиперболы y = 1/(x − 2)? <span class="ans">x = 2</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 1:</b> вершина (4; 0). Спросите не «куда сдвиг», а «при каком x скобка равна нулю?». Тот же вопрос работает для корня, модуля и гиперболы.</p>
+</section>
+
+<!-- 4 -->
+<section class="block k-pause">
+  <div class="bhead"><span class="time">0:36–0:41</span><span class="dur">5 мин</span><h3>4. Пауза: «Покажи рукой»</h3></div>
+  <p class="goalline">Встать, вода. Учитель называет формулу, ученик показывает рукой направление сдвига: y = x² + 5 (вверх), y = (x + 5)² (влево), y = (x − 1)² − 2 (вправо и вниз), y = −x² (переворот). Без вычислений, только направление.</p>
+</section>
+
+<!-- 5 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:41–0:52</span><span class="dur">11 мин</span><h3>5. Растяжение, сжатие, отражение и шаблон «1, 3, 5»</h3></div>
+  <p class="goalline">Понять, как коэффициент a меняет параболу, и научиться строить ее от вершины без таблицы.</p>
+  <div class="say">
+    <p>У y = 2x² каждое значение вдвое больше, чем у x². Парабола стала уже, круче. У y = 0,5x² — шире. У y = −x² каждое значение сменило знак: ветви вниз.</p>
+    <p>Шаблон: от вершины шаг вправо на 1 — подъем на 1, еще шаг — еще на 3, еще шаг — еще на 5. Влево — так же, парабола симметрична. Для y = 2x² подъемы 2, 6, 10, для y = −x² — спуски 1, 3, 5.</p>
+  </div>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-stretch" role="img" aria-label="Графики y = x², y = 2x², y = 0,5x² и y = −x²"></svg>
+  <figcaption>Рис. 6. y = x² (серый), <span class="c1">y = 2x²</span>, <span class="c4">y = 0,5x²</span>, <span class="c2">y = −x²</span>.</figcaption></figure>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-135" role="img" aria-label="Шаблон 1, 3, 5 для параболы y = x²"></svg>
+  <figcaption>Рис. 7. Шаблон «1, 3, 5»: лесенка от вершины. Подъемы 1, 3, 5 дают точки 1, 4, 9.</figcaption></figure>
+  <ol class="tasks">
+    <li>Постройте y = 2x² по шаблону. Какие точки получатся при x = 1, 2? <span class="ans">(1; 2), (2; 8)</span></li>
+    <li>Постройте y = −0,5x². <span class="ans">ветви вниз, спуски 0,5; 1,5; 2,5</span></li>
+    <li>Какая парабола круче: y = 3x² или y = −4x²? <span class="ans">y = −4x² (|a| больше)</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> ученик ставит точки шаблона от начала координат, а не от вершины. На этом этапе вершина в нуле, и ошибка не видна, но в блоке 6 она вылезет. Заранее проговорите: «Шаблон всегда от вершины».</p>
+</section>
+
+<!-- 6 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">0:52–1:06</span><span class="dur">14 мин</span><h3>6. Собираем вместе: y = a(x − m)² + n</h3></div>
+  <p class="goalline">Строить параболу и сдвинутые графики других функций по вершине и шаблону.</p>
+  <div class="say">
+    <p>y = 2(x − 1)² − 3. Вершина: скобка равна нулю при x = 1, снаружи −3. Вершина (1; −3). a = 2 &gt; 0, ветви вверх, шаблон 2, 6, 10.</p>
+    <p>Ставим вершину, от нее шаг вправо — вверх на 2, еще шаг — вверх на 6. То же влево. Пять точек, и парабола готова.</p>
+  </div>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-comb" role="img" aria-label="Построение y = 2(x − 1)² − 3 из y = x²"></svg>
+  <figcaption>Рис. 8. Цепочка: y = x² (серый) → <span class="c3">y = 2x²</span> → <span class="c1">y = 2(x − 1)² − 3</span>. Вершина (1; −3).</figcaption></figure>
+  <ol class="tasks">
+    <li>y = 2(x − 1)² − 3 <span class="ans">вершина (1; −3), точки (0; −1), (2; −1), (−1; 5), (3; 5)</span></li>
+    <li>y = −(x + 2)² + 4 <span class="ans">вершина (−2; 4), ветви вниз, нули −4 и 0</span></li>
+    <li>y = √(x − 1) + 2 <span class="ans">начало в (1; 2), точки (2; 3), (5; 4)</span></li>
+    <li>y = 1/(x − 2) + 1 <span class="ans">асимптоты x = 2 и y = 1</span></li>
+    <li>y = |x + 3| − 2 <span class="ans">вершина «галочки» (−3; −2)</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 2:</b> вершина (2; 4) или ветви вверх. Две ошибки сразу: знак в скобке и минус перед скобкой. Если ветви вверх, спросите: «Чему равен a?»</p>
+</section>
+
+<!-- 7 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">1:06–1:18</span><span class="dur">12 мин</span><h3>7. Парабола y = ax² + bx + c: алгоритм</h3></div>
+  <p class="goalline">Строить параболу общего вида: найти вершину по формуле x₀ = −b/(2a), затем по шаблону. Проверка — точка пересечения с осью y и нули.</p>
+  <div class="say">
+    <p>y = x² − 4x + 3. Абсцисса вершины x₀ = −b/(2a) = 4/2 = 2. Ордината y₀ = 4 − 8 + 3 = −1. Вершина (2; −1), a = 1, шаблон 1, 3, 5.</p>
+    <p>Проверки: при x = 0 получаем c = 3, точка (0; 3). Нули — корни уравнения x² − 4x + 3 = 0, то есть 1 и 3. Все сходится с шаблоном.</p>
+    <p>Другой путь — выделить полный квадрат: x² − 4x + 3 = (x − 2)² − 1. Это та же вершина.</p>
+  </div>
+  <figure><svg class="plot" viewBox="0 0 560 420" id="p-gen" role="img" aria-label="Парабола y = x² − 4x + 3: вершина, нули, ось симметрии"></svg>
+  <figcaption>Рис. 9. y = x² − 4x + 3: вершина (2; −1), ось x = 2, нули 1 и 3, точка (0; 3) и симметричная ей (4; 3).</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Шаг</th><th>Что делаем</th><th>y = x² − 4x + 3</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Направление ветвей по знаку a</td><td>a = 1 &gt; 0, вверх</td></tr>
+      <tr><td>2</td><td>Вершина: x₀ = −b/(2a), y₀ = y(x₀)</td><td>(2; −1)</td></tr>
+      <tr><td>3</td><td>Ось симметрии x = x₀</td><td>x = 2</td></tr>
+      <tr><td>4</td><td>Шаблон 1, 3, 5, умноженный на a</td><td>(1; 0), (3; 0), (0; 3), (4; 3)</td></tr>
+      <tr><td>5</td><td>Проверка: точка (0; c) и нули</td><td>(0; 3); нули 1 и 3</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="tasks">
+    <li>y = x² − 4x + 3 <span class="ans">вершина (2; −1)</span></li>
+    <li>y = −x² + 2x + 3 <span class="ans">вершина (1; 4), нули −1 и 3</span></li>
+    <li>y = 2x² − 8x + 5 <span class="ans">вершина (2; −3), точка (0; 5)</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> x₀ = b/(2a) без минуса. Проверка точкой (0; c) сразу ловит ошибку: если вершина посчитана неверно, шаблон не попадет в (0; 3).</p>
+</section>
+
+<!-- 8 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:18–1:27</span><span class="dur">9 мин</span><h3>8. Самостоятельная работа: три уровня</h3></div>
+  <ol class="tasks">
+    <li><b>А.</b> Постройте y = (x − 2)² + 1. <span class="ans">вершина (2; 1), ветви вверх</span></li>
+    <li><b>Б.</b> Постройте y = −2(x + 1)² + 3. <span class="ans">вершина (−1; 3), спуски 2, 6</span></li>
+    <li><b>В.</b> Постройте y = x² + 2x − 3 и найдите по графику, при каких x функция отрицательна. <span class="ans">вершина (−1; −4); y &lt; 0 при −3 &lt; x &lt; 1</span></li>
+  </ol>
+  <p class="watch"><b>В задаче В</b> сначала сам график, потом вопрос. Если ученик решает неравенство алгебраически, это не ошибка, но цель урока — увидеть ответ на графике.</p>
+</section>
+
+<!-- 9 -->
+<section class="block k-final">
+  <div class="bhead"><span class="time">1:27–1:30</span><span class="dur">3 мин</span><h3>9. Итог</h3></div>
+  <ol class="tasks">
+    <li>Где вершина y = −3(x + 5)² − 1 и куда смотрят ветви? <span class="ans">(−5; −1), вниз</span></li>
+    <li>Почему y = (x − 4)² сдвинута вправо, хотя в скобке минус? <span class="ans">вершина там, где скобка равна нулю: x = 4</span></li>
+  </ol>
+  <p class="goalline">Если во втором вопросе ученик объяснил через «скобка равна нулю», а не через «запомнил, что наоборот», урок достиг цели.</p>
+</section>
+
+<h2 id="bank">Банк задач (без ответов)</h2>
+<section class="card bank">
+  <p class="goalline" style="margin:0">Для урока, дома и проверочной. Внутри разделов задачи идут от простых к сложным. «Постройте» — значит по базовому графику и преобразованиям, а не по большой таблице.</p>
+
+  <h3>А. Базовые графики</h3>
+  <ol>
+    <li>Найдите значения y = x² при x = −4; 0,5; −0,3.</li>
+    <li>Принадлежит ли точка (−2; −8) графику y = x³?</li>
+    <li>Найдите значение y = √x при x = 9; 0,25; 2,25.</li>
+    <li>Найдите k, если график y = k/x проходит через точку (3; −4).</li>
+    <li>При каких x значение y = |x| равно 7?</li>
+    <li>Какие из базовых графиков симметричны относительно оси y? Какие — относительно начала координат?</li>
+  </ol>
+
+  <h3>Б. Сдвиг вверх и вниз</h3>
+  <ol>
+    <li>y = x² + 1</li>
+    <li>y = x² − 4</li>
+    <li>y = |x| + 2</li>
+    <li>y = √x − 1</li>
+    <li>y = 1/x + 3</li>
+    <li>y = x³ − 2</li>
+  </ol>
+
+  <h3>В. Сдвиг вправо и влево</h3>
+  <ol>
+    <li>y = (x − 2)²</li>
+    <li>y = (x + 1)²</li>
+    <li>y = |x − 4|</li>
+    <li>y = √(x + 3)</li>
+    <li>y = 1/(x + 1)</li>
+    <li>y = (x − 1)³</li>
+    <li>Где вершина параболы y = (x + 7)²?</li>
+    <li>Где начинается график y = √(x − 5)?</li>
+  </ol>
+
+  <h3>Г. Растяжение, сжатие, отражение</h3>
+  <ol>
+    <li>y = 3x²</li>
+    <li>y = 0,5x²</li>
+    <li>y = −2x²</li>
+    <li>y = −|x|</li>
+    <li>y = −√x</li>
+    <li>Расположите по крутизне: y = 0,2x², y = −3x², y = x², y = 1,5x².</li>
+  </ol>
+
+  <h3>Д. Парабола y = a(x − m)² + n</h3>
+  <ol>
+    <li>y = (x − 3)² + 2</li>
+    <li>y = (x + 2)² − 4</li>
+    <li>y = −(x − 1)² + 3</li>
+    <li>y = 2(x + 1)² − 5</li>
+    <li>y = −0,5(x − 2)² + 4</li>
+    <li>y = 3(x − 1)²</li>
+    <li>Назовите вершину и направление ветвей: y = −4(x + 6)² + 9.</li>
+    <li>Запишите формулу параболы y = x², сдвинутой на 5 влево и на 2 вверх.</li>
+  </ol>
+
+  <h3>Е. Другие функции со сдвигами</h3>
+  <ol>
+    <li>y = 2/(x − 1) + 3</li>
+    <li>y = √(x + 3) − 2</li>
+    <li>y = |x − 2| − 1</li>
+    <li>y = −|x| + 3</li>
+    <li>y = −2/x + 1</li>
+    <li>y = (x + 2)³ − 1</li>
+  </ol>
+
+  <h3>Ж. Парабола y = ax² + bx + c</h3>
+  <ol>
+    <li>y = x² + 2x − 3</li>
+    <li>y = x² − 6x + 5</li>
+    <li>y = −x² − 4x</li>
+    <li>y = x² + 4x + 5</li>
+    <li>y = 2x² + 4x − 6</li>
+    <li>y = −2x² + 8x − 6</li>
+    <li>y = x² − 2x − 8</li>
+    <li>y = −x² + 6x − 5</li>
+    <li>y = 0,5x² − 2x</li>
+    <li>y = x² + 6x + 8</li>
+  </ol>
+
+  <h3>З. Запишите формулу по описанию</h3>
+  <ol>
+    <li>Парабола y = x², сдвинутая на 2 вправо и на 3 вниз.</li>
+    <li>Парабола с вершиной (−1; 4), ветвями вниз, такой же формы, как y = x².</li>
+    <li>График y = √x, сдвинутый на 4 влево.</li>
+    <li>Гипербола y = 3/x с асимптотами x = −2 и y = 1.</li>
+  </ol>
+
+  <h3>И. Найдите ошибку</h3>
+  <ol>
+    <li>«y = (x + 3)² — это y = x², сдвинутая вправо на 3».</li>
+    <li>«Вершина параболы y = −(x − 2)² + 1 — точка (−2; 1)».</li>
+    <li>«y = x² − 4x + 3: x₀ = b/(2a) = −2».</li>
+    <li>«y = 2x²: от вершины подъемы 1, 3, 5».</li>
+    <li>«y = 1/x + 2: асимптоты остались осями координат».</li>
+  </ol>
+
+  <h3>К. Повышенный уровень</h3>
+  <ol>
+    <li>Постройте y = |x² − 4|.</li>
+    <li>Постройте y = x² − 4|x| + 3.</li>
+    <li>Сколько корней имеет уравнение x² − 4x + 3 = a в зависимости от a? Ответ найдите по графику.</li>
+    <li>Постройте y = (x² − 4)/(x − 2). Чем этот график отличается от прямой?</li>
+    <li>При каком c вершина параболы y = x² − 6x + c лежит на оси x?</li>
+  </ol>
+</section>
+
+<details>
+  <summary>Промпт, по которому собрана эта методичка (для следующих тем)</summary>
+<pre>Ты опытный методист по математике. Составь методичку урока для учителя-профессионала,
+который подготовится по ней за 10 минут.
+
+Вводные: тема «[Построение графиков функций]», [9] класс.
+Ученики знают базовые графики (прямая, x², x³, √x, |x|, k/x) и формулу корней.
+Длительность [90] минут.
+
+Нужно:
+1. «Подготовка за 10 минут»: цель, 3 главные фразы, что приготовить.
+2. Главная мысль для учителя: графики из базовых четырьмя преобразованиями;
+   «вершина там, где скобка равна нулю»; шаблон 1, 3, 5.
+3. Лента времени, сумма ровно [90]. Порядок: базовые графики → сдвиг вверх-вниз →
+   сдвиг вправо-влево → пауза → растяжение и отражение → y = a(x − m)² + n →
+   y = ax² + bx + c → самостоятельная → итог.
+4. По каждому блоку: реплики, задачи с ответами, ожидаемая ошибка и как ее поймать.
+5. Рисунки: настоящие графики на сетке, таблицы значений, шаблон-лесенка, сводная таблица.
+6. Банк задач БЕЗ ответов по разделам.</pre>
+</details>
+
+<p class="note">Опора урока: базовые графики 7–8 класса и <a href="../../kvadratnyj-trehchlen/urok-1/">8 класс: корень → скобка</a>.</p>
+</div>
+
+<script>
+(function(){
+  const B=[['Разминка',0,8,'check'],['Вверх-вниз',8,22,'explain'],['Вправо-влево',22,36,'explain'],['Пауза',36,41,'pause'],
+    ['a и 1-3-5',41,52,'explain'],['Вместе',52,66,'practice'],['ax²+bx+c',66,78,'explain'],['Самост.',78,87,'practice'],['Итог',87,90,'final']];
+  const NAMES=['Разминка: узнать базовый график','Сдвиг вверх и вниз: y = f(x) + n','Сдвиг вправо и влево: y = f(x − m)','Пауза: «Покажи рукой»','Растяжение, сжатие, отражение и шаблон «1, 3, 5»','Собираем вместе: y = a(x − m)² + n','Парабола y = ax² + bx + c: алгоритм','Самостоятельная работа','Итог'];
+  const X=m=>10+m*(740/90), hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  let g='';
+  for(let t=0;t<=90;t+=10) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="18" y2="76" style="stroke:var(--line)"/><text x="${X(t)}" y="98" text-anchor="middle" style="font:12.5px var(--body);fill:var(--muted)">${t}</text>`;
+  B.forEach((b,i)=>{ const w=X(b[2])-X(b[1]); g+=`<rect x="${X(b[1])+1}" y="24" width="${w-2}" height="46" rx="5" style="fill:var(--k-${b[3]})"><title>${hm(b[1])}–${hm(b[2])}: ${NAMES[i]}</title></rect>`+
+     `<text x="${X(b[1])+w/2}" y="${w>40?44:52}" text-anchor="middle" style="font:700 15px var(--body);fill:#fff">${i+1}</text>`+
+     (w>60?`<text x="${X(b[1])+w/2}" y="62" text-anchor="middle" style="font:500 11.5px var(--body);fill:#fff">${b[2]-b[1]} мин</text>`:''); });
+  document.getElementById('tl').innerHTML=g;
+  document.getElementById('tlt').innerHTML=B.map((b,i)=>`<tr><td style="white-space:nowrap">${hm(b[1])}–${hm(b[2])} · <b>${b[2]-b[1]} мин</b></td><td>${i+1}. ${NAMES[i]}</td></tr>`).join('');
+
+  const C1='#1d4ed8', C2='#c2410c', C3='#7c3aed', C4='#15803d', GR='#94a3b8';
+  let uid=0;
+  // универсальный график: o = {xr:[a,b], yr:[c,d], W, H, curves:[{f,color,dash,w}], pts:[{x,y,color,label,dx,dy}], vlines:[{x,color}], hlines:[{y,color}], steps:[...], tick}
+  function plot(el, o){
+    const W=o.W||560, H=o.H||420, pad=o.pad||28;
+    const [x0,x1]=o.xr, [y0,y1]=o.yr;
+    const sx=(W-2*pad)/(x1-x0), sy=(H-2*pad)/(y1-y0);
+    const PX=x=>pad+(x-x0)*sx, PY=y=>H-pad-(y-y0)*sy;
+    const id='clp'+(uid++);
+    let s=`<defs><clipPath id="${id}"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}"/></clipPath></defs>`;
+    s+=`<rect x="0" y="0" width="${W}" height="${H}" style="fill:var(--surface)"/>`;
+    for(let x=Math.ceil(x0);x<=x1;x++) s+=`<line x1="${PX(x)}" x2="${PX(x)}" y1="${pad}" y2="${H-pad}" style="stroke:var(--line);stroke-width:1"/>`;
+    for(let y=Math.ceil(y0);y<=y1;y++) s+=`<line x1="${pad}" x2="${W-pad}" y1="${PY(y)}" y2="${PY(y)}" style="stroke:var(--line);stroke-width:1"/>`;
+    if(y0<=0&&y1>=0) s+=`<line x1="${pad}" x2="${W-pad+6}" y1="${PY(0)}" y2="${PY(0)}" style="stroke:var(--ink);stroke-width:1.6"/><text x="${W-pad+2}" y="${PY(0)-6}" style="font:italic 14px var(--body);fill:var(--ink)">x</text>`;
+    if(x0<=0&&x1>=0) s+=`<line x1="${PX(0)}" x2="${PX(0)}" y1="${H-pad}" y2="${pad-6}" style="stroke:var(--ink);stroke-width:1.6"/><text x="${PX(0)+6}" y="${pad}" style="font:italic 14px var(--body);fill:var(--ink)">y</text>`;
+    const tk=o.tick||1, fs=o.fs||12;
+    if(y0<=0&&y1>=0) for(let x=Math.ceil(x0/tk)*tk;x<=x1;x+=tk) if(x!==0) s+=`<text x="${PX(x)}" y="${PY(0)+fs+3}" text-anchor="middle" style="font:${fs}px var(--body);fill:var(--muted)">${x<0?'−'+(-x):x}</text>`;
+    if(x0<=0&&x1>=0) for(let y=Math.ceil(y0/tk)*tk;y<=y1;y+=tk) if(y!==0) s+=`<text x="${PX(0)-5}" y="${PY(y)+4}" text-anchor="end" style="font:${fs}px var(--body);fill:var(--muted)">${y<0?'−'+(-y):y}</text>`;
+    (o.vlines||[]).forEach(v=>s+=`<line x1="${PX(v.x)}" x2="${PX(v.x)}" y1="${pad}" y2="${H-pad}" style="stroke:${v.color};stroke-width:2;stroke-dasharray:6 5"/>`);
+    (o.hlines||[]).forEach(v=>s+=`<line x1="${pad}" x2="${W-pad}" y1="${PY(v.y)}" y2="${PY(v.y)}" style="stroke:${v.color};stroke-width:2;stroke-dasharray:6 5"/>`);
+    (o.curves||[]).forEach(c=>{
+      let d='', pen=false; const n=600, a=c.from??x0, b=c.to??x1;
+      for(let i=0;i<=n;i++){ const x=a+(b-a)*i/n, y=c.f(x);
+        if(!isFinite(y)||y>y1+5||y<y0-5){ pen=false; continue; }
+        d+=(pen?'L':'M')+PX(x).toFixed(1)+' '+PY(y).toFixed(1); pen=true; }
+      s+=`<path d="${d}" clip-path="url(#${id})" style="fill:none;stroke:${c.color};stroke-width:${c.w||3};${c.dash?'stroke-dasharray:7 6':''}"/>`;
+    });
+    (o.steps||[]).forEach(st=>{ let x=st.x, y=st.y; st.ups.forEach((u,i)=>{ const nx=x+st.dir, ny=y+u;
+      s+=`<path d="M${PX(x)} ${PY(y)} H${PX(nx)} V${PY(ny)}" style="fill:none;stroke:${st.color};stroke-width:2.5"/>`+
+        `<text x="${PX(nx)+(st.dir>0?6:-6)}" y="${(PY(y)+PY(ny))/2+5}" text-anchor="${st.dir>0?'start':'end'}" style="font:700 15px var(--body);fill:${st.color}">+${u}</text>`; x=nx; y=ny; }); });
+    (o.pts||[]).forEach(p=>{ s+=`<circle cx="${PX(p.x)}" cy="${PY(p.y)}" r="5.5" style="fill:${p.color||'var(--ink)'};stroke:var(--surface);stroke-width:2"/>`;
+      if(p.label) s+=`<text x="${PX(p.x)+(p.dx||8)}" y="${PY(p.y)+(p.dy||-8)}" text-anchor="${p.anchor||'start'}" style="font:700 14px var(--body);fill:${p.color||'var(--ink)'}">${p.label}</text>`; });
+    (o.labels||[]).forEach(l=>s+=`<text x="${PX(l.x)}" y="${PY(l.y)}" text-anchor="${l.anchor||'start'}" style="font:700 ${l.fs||15}px var(--body);fill:${l.color}">${l.t}</text>`);
+    el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.innerHTML=s;
+  }
+  // галерея
+  const G=[['y = kx + b',x=>0.5*x+1],['y = x²',x=>x*x],['y = x³',x=>x*x*x],['y = √x',x=>x<0?NaN:Math.sqrt(x)],['y = |x|',x=>Math.abs(x)],['y = k/x',x=>Math.abs(x)<0.02?NaN:2/x]];
+  const gal=document.getElementById('gal');
+  G.forEach(([t,f])=>{ const fig=document.createElement('figure'); fig.innerHTML=`<svg class="plot"></svg><figcaption>${t}</figcaption>`; gal.appendChild(fig);
+    plot(fig.querySelector('svg'),{xr:[-4,4],yr:[-4,4],W:260,H:240,pad:16,fs:10,tick:2,curves:[{f,color:C1}]}); });
+  const sq=x=>x*x;
+  plot(document.getElementById('p-up'),{xr:[-4,4],yr:[-4,7],curves:[{f:sq,color:GR},{f:x=>sq(x)+2,color:C1},{f:x=>sq(x)-3,color:C2}],
+    pts:[{x:0,y:0,color:GR},{x:0,y:2,color:C1,label:'(0; 2)'},{x:0,y:-3,color:C2,label:'(0; −3)'}]});
+  plot(document.getElementById('p-right'),{xr:[-5,6],yr:[-1,7],curves:[{f:sq,color:GR},{f:x=>sq(x-3),color:C1},{f:x=>sq(x+2),color:C2}],
+    pts:[{x:0,y:0,color:GR},{x:3,y:0,color:C1,label:'(3; 0)',dy:-12},{x:-2,y:0,color:C2,label:'(−2; 0)',dy:-12,dx:-8,anchor:'end'}]});
+  plot(document.getElementById('p-stretch'),{xr:[-4,4],yr:[-5,6],curves:[{f:sq,color:GR},{f:x=>2*sq(x),color:C1},{f:x=>0.5*sq(x),color:C4},{f:x=>-sq(x),color:C2}],
+    labels:[{x:1.35,y:5.2,t:'2x²',color:C1},{x:2.8,y:4.6,t:'x²',color:'#64748b'},{x:3.2,y:3.4,t:'0,5x²',color:C4},{x:2.1,y:-4.6,t:'−x²',color:C2}]});
+  plot(document.getElementById('p-135'),{xr:[-4,4],yr:[-1,10],curves:[{f:sq,color:GR,dash:true}],
+    steps:[{x:0,y:0,dir:1,ups:[1,3,5],color:C1},{x:0,y:0,dir:-1,ups:[1,3,5],color:C2}],
+    pts:[{x:0,y:0,color:C3,label:'вершина',dy:18},{x:1,y:1,color:C1},{x:2,y:4,color:C1},{x:3,y:9,color:C1},{x:-1,y:1,color:C2},{x:-2,y:4,color:C2},{x:-3,y:9,color:C2}]});
+  plot(document.getElementById('p-comb'),{xr:[-3,4],yr:[-4,6],curves:[{f:sq,color:GR,dash:true},{f:x=>2*sq(x),color:C3,dash:true},{f:x=>2*sq(x-1)-3,color:C1}],
+    pts:[{x:1,y:-3,color:C1,label:'(1; −3)',dy:20},{x:0,y:-1,color:C1},{x:2,y:-1,color:C1},{x:-1,y:5,color:C1},{x:3,y:5,color:C1}],
+    steps:[{x:1,y:-3,dir:1,ups:[2,6],color:C4}]});
+  plot(document.getElementById('p-gen'),{xr:[-1,5],yr:[-2,5],curves:[{f:x=>x*x-4*x+3,color:C1}],vlines:[{x:2,color:C3}],
+    pts:[{x:2,y:-1,color:C3,label:'(2; −1)',dy:20},{x:1,y:0,color:C2},{x:3,y:0,color:C2},{x:0,y:3,color:C4,label:'(0; 3)'},{x:4,y:3,color:C4,label:'(4; 3)',dx:-8,anchor:'end'}],
+    labels:[{x:2.08,y:4.6,t:'x = 2',color:C3}]});
+})();
+</script>
+
+<nav class="msfoot" aria-label="Переход к другим материалам"><p class="ms-lbl">Связанные материалы:</p><div class="row"><a class="ms-btn ghost" href="../../kvadratnyj-trehchlen/urok-1/">← 8 класс: разложение квадратного трехчлена</a></div><div><a class="ms-btn" href="../../">← На главную</a></div></nav>
+</body>
+</html>
