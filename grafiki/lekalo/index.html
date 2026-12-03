@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лекала парабол для печати — Математика в картинках</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--blue:#1d4ed8;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;font-size:18px;line-height:1.5}
+.msnav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.msnav .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ms-btn{display:inline-block;padding:10px 18px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.ms-btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;margin:6px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.card ol{margin:6px 0;padding-left:24px}
+.printbtn{font:inherit;font-weight:700;font-size:18px;padding:12px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10mm;display:flex;flex-wrap:wrap;gap:8mm 10mm;justify-content:center;align-items:flex-end}
+.lk{display:flex;flex-direction:column;align-items:center}
+.lk b{font-size:16px;margin-bottom:2mm}
+.ruler{width:100%;display:flex;align-items:center;gap:4mm;font-size:13px;color:var(--muted)}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+  body{background:#fff}
+  .msnav,.noprint{display:none !important}
+  .wrap{padding:0;max-width:none}
+  .sheet{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<nav class="msnav noprint"><div class="in"><a class="ms-btn" href="../../">← На главную</a><a class="ms-btn ghost" href="../urok-1/#lesenka">← К уроку «Построение графиков»</a></div></nav>
+<div class="wrap">
+  <div class="noprint">
+    <h1>Лекала парабол для печати</h1>
+    <div class="card">
+      <p style="margin:0 0 6px">Лекало — картонный шаблон параболы. Его кладут на тетрадь вершиной в нужную точку и обводят по краю. Масштаб как в тетради: <b>1 единица = 1 см = 2 клетки</b>.</p>
+      <ol>
+        <li>Нажмите «Распечатать» и в настройках печати выберите <b>масштаб 100%</b> (не «по размеру страницы»).</li>
+        <li>Проверьте линейкой контрольный отрезок: он должен быть ровно 5 см.</li>
+        <li>Наклейте лист на картон и вырежьте закрашенную фигуру по линии параболы.</li>
+        <li>Прорежьте маленькую выемку в вершине и отметьте ось: так лекало ставится точно в вершину, ось идет по линии клетки.</li>
+      </ol>
+      <p style="margin:6px 0 0">Ступеньки на лекалах — это <a href="../urok-1/#lesenka">лесенка «1, 3, 5»</a>: по ним видно, почему парабола проходит через эти точки.</p>
+      <p style="margin:10px 0 0"><button class="printbtn" type="button" onclick="window.print()">Распечатать</button></p>
+    </div>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="ruler"><svg width="50mm" height="6mm" viewBox="0 0 50 6"><line x1="0" y1="3" x2="50" y2="3" stroke="#1b2333" stroke-width="0.6"/><line x1="0" y1="0.5" x2="0" y2="5.5" stroke="#1b2333" stroke-width="0.6"/><line x1="50" y1="0.5" x2="50" y2="5.5" stroke="#1b2333" stroke-width="0.6"/></svg><span>контрольный отрезок: ровно 5 см</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  // a, полуширина по x (единиц), подписи ступенек
+  const L=[[1,3,'y = x²','1, 3, 5'],[2,2,'y = 2x²','2, 6'],[0.5,4,'y = 0,5x²','0,5; 1,5; 2,5; 3,5']];
+  const U=10, M=6;   // 1 единица = 10 мм, поля 6 мм
+  const sheet=document.getElementById('sheet');
+  L.forEach(([a,hw,title,steps])=>{
+    const ymax=a*hw*hw, W=2*hw*U+2*M+7, H=ymax*U+2*M+4;
+    const X=x=>M+(x+hw)*U, Y=y=>M+(ymax-y)*U;
+    let s='';
+    // клетки 5 мм
+    for(let x=0;x<=W-2*M+0.01;x+=5) s+=`<line x1="${M+x}" y1="${M}" x2="${M+x}" y2="${M+ymax*U}" stroke="#e5e7eb" stroke-width="0.25"/>`;
+    for(let y=0;y<=ymax*U+0.01;y+=5) s+=`<line x1="${M}" y1="${M+y}" x2="${W-M}" y2="${M+y}" stroke="#e5e7eb" stroke-width="0.25"/>`;
+    // фигура лекала: между параболой и верхней линией
+    let d=`M${X(-hw)} ${Y(ymax)}`;
+    for(let i=0;i<=200;i++){ const x=-hw+2*hw*i/200; d+=` L${X(x).toFixed(2)} ${Y(a*x*x).toFixed(2)}`; }
+    d+=' Z';
+    s+=`<path d="${d}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.6"/>`;
+    // ось симметрии и вершина
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(ymax)}" stroke="#7c3aed" stroke-width="0.4" stroke-dasharray="2 1.5"/>`;
+    s+=`<circle cx="${X(0)}" cy="${Y(0)}" r="0.9" fill="#7c3aed"/>`;
+    // ступеньки лесенки справа
+    let px=0, py=0;
+    for(let k=1;k<=hw;k++){ const nx=k, ny=a*k*k;
+      s+=`<path d="M${X(px)} ${Y(py)} H${X(nx)} V${Y(ny)}" fill="none" stroke="#c2410c" stroke-width="0.4"/>`;
+      s+=`<text x="${X(nx)+1}" y="${(Y(py)+Y(ny))/2+1.2}" font-size="3.2" fill="#c2410c" font-family="Golos Text, sans-serif">+${String(ny-py).replace('.',',')}</text>`;
+      s+=`<circle cx="${X(nx)}" cy="${Y(ny)}" r="0.7" fill="#1d4ed8"/><circle cx="${X(-nx)}" cy="${Y(ny)}" r="0.7" fill="#1d4ed8"/>`;
+      px=nx; py=ny; }
+    s+=`<text x="${X(0)}" y="${Y(0)+4}" text-anchor="middle" font-size="3" fill="#7c3aed" font-family="Golos Text, sans-serif">вершина</text>`;
+    const box=document.createElement('div'); box.className='lk';
+    box.innerHTML=`<b>${title} · ступеньки ${steps}</b><svg width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+    sheet.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
