@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Целые уравнения, сводящиеся к квадратным — методичка для учителя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: одна колонка ~780px. Сверху «подготовка за 10 минут» и лента времени, ниже блоки урока карточками с бейджем времени. Печатается на A4. */
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--accent:#2c56d8;--chip:#e8edf8;
+--k-check:#6b7a99;--k-explain:#2c56d8;--k-practice:#d9771c;--k-pause:#1f9a6e;--k-final:#8a4fd1;--good:#1f9a6e;--bad:#c9373b;--blue:#2563eb;--yellow:#eab308;
+--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--surface:#1a202b;--ink:#e7ebf3;--muted:#9aa3b5;--line:#2e3646;--accent:#7b9cff;--chip:#232c3c;
+--k-check:#9aa8c4;--k-explain:#7b9cff;--k-practice:#f2a352;--k-pause:#4fcf9d;--k-final:#b58cf0;--good:#4fcf9d;--bad:#ff6b6e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.kicker{margin:0;color:var(--muted);font-size:14px}
+.lead{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--display);font-weight:500;font-size:21px;margin:10px 0 0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prep{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.prep h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep ol,.prep ul{margin:0;padding-left:20px}
+.prep li{margin:3px 0}
+.phrases li{font-weight:600}
+.goal{margin:0 0 12px;font-size:18px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--kc);border-radius:14px;padding:16px 20px;display:grid;gap:10px;break-inside:avoid}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--kc);font-size:15px;white-space:nowrap}
+.dur{background:var(--kc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .dur{color:#0e1320}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dur{color:#0e1320}}
+.bhead h3{margin:0;font-size:19px;flex:1 1 280px}
+.goalline{margin:0;color:var(--muted)}
+.say{margin:0;padding:10px 14px;background:var(--chip);border-radius:10px;display:grid;gap:4px}
+.say p{margin:0}
+.say p::before{content:"— ";color:var(--muted)}
+.lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:4px 0 0}
+.tasks{margin:0;padding-left:22px;display:grid;gap:6px}
+.ans{color:var(--good);font-weight:600;white-space:nowrap}
+.watch{margin:0;padding:8px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.watch b{color:var(--bad)}
+.tab{font-size:15px;color:var(--muted)}
+figure{margin:4px 0 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.k-check{--kc:var(--k-check)}.k-explain{--kc:var(--k-explain)}.k-practice{--kc:var(--k-practice)}.k-pause{--kc:var(--k-pause)}.k-final{--kc:var(--k-final)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:14px;background:var(--chip);border-radius:10px;padding:12px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prep{grid-template-columns:1fr}.block{padding:14px}}
+@media print{body{background:#fff;font-size:12.5pt}.wrap{max-width:none;padding:0}.back,details{display:none}.card,.block{border-color:#bbb}}
+
+.bank h3{font-size:17px;margin:20px 0 6px}.bank ol{margin:0;padding-left:24px;display:grid;gap:5px}.bank li{max-width:72ch}th{text-transform:none;letter-spacing:0;font-size:13px}
+.wrap>*,.block>*{min-width:0}figure{min-width:0}table.grid{width:auto;font-size:20px;font-weight:700}table.grid th,table.grid td{border:2px solid var(--line);text-align:center;padding:10px 22px}table.grid thead th{background:var(--chip);color:var(--ink);font-size:18px}table.grid tbody th{background:var(--chip);color:var(--ink);font-size:18px}</style>
+<style>
+.msnav{position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #cfd6e3;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msnav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:"Golos Text",system-ui,sans-serif}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ms-btn.ghost{background:#fff;color:#1d4ed8 !important;border:2px solid #1d4ed8}
+.ms-crumb{font-size:16px;color:#4b5563;line-height:1.4}
+.ms-crumb a{color:#1d4ed8;font-weight:600}
+.ms-crumb b{color:#111827}
+.msfoot{max-width:920px;margin:24px auto 40px;padding:18px 16px;border-top:2px solid #cfd6e3;display:grid;gap:12px;font-family:"Golos Text",system-ui,sans-serif}
+.msfoot .ms-btn.ghost{white-space:normal;text-align:center;padding:8px 18px}.msfoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.msfoot .ms-lbl{font-size:15px;color:#4b5563;margin:0}
+.ms-btn:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+@media print{.msnav,.msfoot{display:none}}
+</style>
+<style>
+.c1{color:#1d4ed8;font-weight:700}.c2{color:#c2410c;font-weight:700}.c3{color:#7c3aed;font-weight:700}.c4{color:#15803d;font-weight:700}
+.plot{width:100%;height:auto;display:block}
+@media (max-width:640px){.ans{white-space:normal}}
+</style>
+</head>
+
+<body>
+<nav class="msnav" aria-label="Навигация"><div class="in"><a class="ms-btn" href="../../">← На главную</a><div class="ms-crumb">Вы здесь: <a href="../../">Главная</a> › <a href="../../#grade-8">8 класс</a> › Квадратные уравнения › <b>Урок 4. Целые уравнения, сводящиеся к квадратным</b></div></div></nav>
+<div class="wrap">
+<div>
+  <p class="kicker">8 класс · алгебра · после квадратных уравнений и разложения на множители · 90 минут</p>
+  <h1>Урок 4. Целые уравнения, сводящиеся к квадратным</h1>
+  <p class="lead">Методичка для учителя: подготовка за 10 минут, лента времени, что говорить, задачи с ответами и где ждать ошибку. Внизу <a href="#bank">банк задач</a> без ответов: 50 заданий по разделам.</p>
+</div>
+
+<section class="card">
+  <p class="goal"><b>Цель урока:</b> ученик понимает, что такое целое уравнение и его степень, знает, что корней не больше, чем степень, и сводит уравнение третьей и четвертой степени к квадратным тремя приемами: разложением на множители, биквадратной заменой t = x² и заменой повторяющегося выражения. После замены он обязательно возвращается к x и отбрасывает лишнее (t &lt; 0 при t = x²).</p>
+  <div class="prep">
+    <div>
+      <h3>Подготовка за 10 минут</h3>
+      <ol>
+        <li>Пробежать ленту времени (2 мин).</li>
+        <li>Нарисовать на листе схему выбора приема (рис. 4). Она лежит перед учеником весь урок.</li>
+        <li>Выбрать из <a href="#bank">банка</a> 6–8 заданий на дом, одно из раздела «Найдите ошибку».</li>
+        <li>Повторить про себя три вопроса: «Можно ли вынести x? Есть ли только x⁴ и x²? Что повторяется?»</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три фразы урока</h3>
+      <ul class="phrases">
+        <li>«Не умеем решать четвертую степень — сделаем из нее вторую».</li>
+        <li>«Нашел t — это еще не ответ. Вернись к x».</li>
+        <li>«x² не бывает отрицательным: t &lt; 0 — выбрасываем».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Главная мысль урока для учителя</h3>
+  <p style="margin:0 0 8px">Все приемы урока делают одно и то же — <b>понижают степень</b>. Ученик умеет решать линейные и квадратные уравнения, значит, любое новое уравнение нужно разбить на них. Разложение на множители дает несколько уравнений меньшей степени («произведение равно нулю»). Замена переменной прячет сложное выражение под одну букву, и уравнение снова становится квадратным. Это прямое продолжение <a href="../../mnogochleny/urok-3/">разложения на множители из 7 класса</a> и «скобки-коробки» из 5 класса: закрыли выражение буквой — увидели знакомое уравнение.</p>
+  <p style="margin:0">Главные ошибки: ученик находит t и пишет его в ответ, забыв вернуться к x; берет корень из отрицательного t; делит обе части на x и теряет корень 0; при замене не замечает, что выражение повторяется не совсем (x² + 2x и 2x² + 4x — это одна замена, а x² + 2x и x² + 3x — нет). Полезная проверка: корней не больше, чем степень уравнения. Если у уравнения четвертой степени получилось пять корней — ошибка.</p>
+</section>
+
+<h2>Лента времени</h2>
+<section class="card">
+  <div class="scroll"><svg viewBox="0 0 760 118" role="img" aria-label="Лента урока на 90 минут"><g id="tl"></g></svg></div>
+  <div class="legend"><span><i style="background:var(--k-check)"></i>проверка</span><span><i style="background:var(--k-explain)"></i>объяснение</span><span><i style="background:var(--k-practice)"></i>практика</span><span><i style="background:var(--k-pause)"></i>пауза</span><span><i style="background:var(--k-final)"></i>итог</span></div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <thead><tr><th>Время</th><th>Блок</th></tr></thead>
+    <tbody id="tlt"></tbody>
+  </table></div>
+</section>
+
+<!-- 1 -->
+<section class="block k-check">
+  <div class="bhead"><span class="time">0:00–0:08</span><span class="dur">8 мин</span><h3>1. Разминка: четыре быстрых уравнения</h3></div>
+  <p class="goalline">Вспомнить то, на что будут сводиться все уравнения урока.</p>
+  <ol class="tasks">
+    <li>x² − 5x + 4 = 0 <span class="ans">1; 4</span></li>
+    <li>t² − 10t + 9 = 0 <span class="ans">1; 9</span></li>
+    <li>x² = 9 <span class="ans">−3; 3</span></li>
+    <li>x² = −4 <span class="ans">корней нет</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 3:</b> только x = 3. Это та же ошибка, что потом даст половину корней в биквадратном уравнении. Попросите подставить −3.</p>
+</section>
+
+<!-- 2 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:08–0:20</span><span class="dur">12 мин</span><h3>2. Целое уравнение и его степень</h3></div>
+  <p class="goalline">Ввести понятия «целое уравнение» и «степень уравнения». Знать, что корней не больше, чем степень.</p>
+  <div class="say">
+    <p>Целое уравнение — такое, в котором обе части — целые выражения: нет деления на выражение с переменной. Если перенести все в одну часть и привести к многочлену стандартного вида, его степень и есть степень уравнения.</p>
+    <p>Уравнение первой степени имеет не больше одного корня, второй — не больше двух, третьей — не больше трех, четвертой — не больше четырех. Это проверка ответа.</p>
+  </div>
+  <figure><div class="scroll"><table>
+    <thead><tr><th>Уравнение</th><th>Степень</th><th>Корней не больше</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>ax + b = 0</td><td>1</td><td>1</td><td>2x − 6 = 0 → 3</td></tr>
+      <tr><td>ax² + bx + c = 0</td><td>2</td><td>2</td><td>x² − 5x + 4 = 0 → 1; 4</td></tr>
+      <tr><td>третьей степени</td><td>3</td><td>3</td><td>x³ − 4x = 0 → 0; ±2</td></tr>
+      <tr><td>четвертой степени</td><td>4</td><td>4</td><td>x⁴ − 5x² + 4 = 0 → ±1; ±2</td></tr>
+    </tbody>
+  </table></div><figcaption>Рис. 1. Степень уравнения ограничивает число корней.</figcaption></figure>
+  <ol class="tasks">
+    <li>Какова степень уравнения (x² − 1)(x + 3) = 0? Сколько у него корней? <span class="ans">3; три корня: ±1, −3</span></li>
+    <li>Какова степень уравнения x(x³ − 2) = x⁴ + 5x? <span class="ans">после упрощения −7x = 0, степень 1</span></li>
+    <li>Может ли уравнение третьей степени иметь 4 корня? <span class="ans">нет</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 2:</b> «степень 4, ведь есть x⁴». Покажите: степень определяют после приведения к стандартному виду. Слагаемые x⁴ сократились.</p>
+</section>
+
+<!-- 3 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:20–0:34</span><span class="dur">14 мин</span><h3>3. Прием 1: разложение на множители</h3></div>
+  <p class="goalline">Решать уравнения третьей степени вынесением общего множителя и группировкой. Не делить на x.</p>
+  <div class="say">
+    <p>x³ − 9x = 0. Вынесем x: x(x² − 9) = 0, затем x(x − 3)(x + 3) = 0. Произведение равно нулю, если хотя бы один множитель равен нулю: x = 0, x = 3, x = −3.</p>
+    <p>Почему нельзя разделить на x? Потому что x может быть равен нулю, а делить на ноль нельзя. Деление «съедает» корень 0.</p>
+    <p>x³ + 2x² − 9x − 18 = 0. Четыре слагаемых — группировка: x²(x + 2) − 9(x + 2) = (x + 2)(x² − 9) = 0.</p>
+  </div>
+  <ol class="tasks">
+    <li>x³ − 9x = 0 <span class="ans">0; −3; 3</span></li>
+    <li>x³ − 5x² + 6x = 0 <span class="ans">0; 2; 3</span></li>
+    <li>x³ + 2x² − 9x − 18 = 0 <span class="ans">−2; −3; 3</span></li>
+    <li>2x³ − x² − 8x + 4 = 0 <span class="ans">1/2; −2; 2</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 1:</b> «делим на x: x² = 9, x = ±3». Корней получилось два, а степень 3. Спросите: «Подставь x = 0. Это корень?»</p>
+</section>
+
+<!-- 4 -->
+<section class="block k-pause">
+  <div class="bhead"><span class="time">0:34–0:39</span><span class="dur">5 мин</span><h3>4. Пауза: «Сколько корней может быть?»</h3></div>
+  <p class="goalline">Встать, вода. Учитель называет уравнение, ученик говорит только степень и наибольшее число корней: x³ = 8 (3, на деле один); x⁴ = 16 (4, на деле два); x⁴ + 1 = 0 (4, на деле ни одного). Вывод: «не больше» не значит «ровно столько».</p>
+</section>
+
+<!-- 5 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:39–0:54</span><span class="dur">15 мин</span><h3>5. Прием 2: биквадратные уравнения</h3></div>
+  <p class="goalline">Решать уравнения ax⁴ + bx² + c = 0 заменой t = x². Помнить, что t ≥ 0, и возвращаться к x.</p>
+  <div class="say">
+    <p>x⁴ − 5x² + 4 = 0. Здесь есть только x⁴ и x². Заметим: x⁴ = (x²)². Обозначим t = x². Получаем t² − 5t + 4 = 0, корни t = 1 и t = 4.</p>
+    <p>Это еще не ответ. Возвращаемся: x² = 1, значит, x = ±1; x² = 4, значит, x = ±2. Четыре корня — и степень 4. Все сходится.</p>
+    <p>Если t оказался отрицательным, например t = −4, то x² = −4 — корней нет. Этот t выбрасываем.</p>
+  </div>
+  <figure><svg viewBox="0 0 760 250" role="img" aria-label="Как вернуться от t к x: t больше нуля — два корня, t равно нулю — один, t меньше нуля — нет корней"><g id="tree"></g></svg>
+  <figcaption>Рис. 2. Возвращение от t = x² к x.</figcaption></figure>
+  <figure><svg class="plot" viewBox="0 0 560 380" id="p-w" role="img" aria-label="График y = x⁴ − 5x² + 4 пересекает ось x в четырех точках"></svg>
+  <figcaption>Рис. 3. График y = x⁴ − 5x² + 4 пересекает ось x в четырех точках: −2, −1, 1, 2. Корни симметричны, потому что в уравнении только четные степени.</figcaption></figure>
+  <ol class="tasks">
+    <li>x⁴ − 5x² + 4 = 0 <span class="ans">±1; ±2</span></li>
+    <li>x⁴ − 13x² + 36 = 0 <span class="ans">t = 4, 9; x = ±2, ±3</span></li>
+    <li>x⁴ + 3x² − 4 = 0 <span class="ans">t = 1, t = −4 (нет); x = ±1</span></li>
+    <li>x⁴ − 2x² + 1 = 0 <span class="ans">t = 1; x = ±1</span></li>
+    <li>x⁴ + 5x² + 6 = 0 <span class="ans">t = −2, −3; корней нет</span></li>
+  </ol>
+  <p class="watch"><b>Ждите в задаче 2:</b> ответ «4 и 9». Это t, а не x. Подставьте x = 4 в исходное уравнение: 256 − 208 + 36 ≠ 0. В задаче 3 ждите «x = ±2 для t = −4»: спросите, какое число в квадрате дает −4.</p>
+</section>
+
+<!-- 6 -->
+<section class="block k-explain">
+  <div class="bhead"><span class="time">0:54–1:08</span><span class="dur">14 мин</span><h3>6. Прием 3: замена повторяющегося выражения</h3></div>
+  <p class="goalline">Увидеть одно и то же выражение в уравнении, закрыть его буквой t, решить квадратное уравнение и вернуться.</p>
+  <div class="say">
+    <p>(x² + 2x)² − 2(x² + 2x) − 3 = 0. Если раскрыть скобки, получится уравнение четвертой степени, которое мы не умеем решать. Но выражение x² + 2x повторяется. Закроем его буквой: t = x² + 2x.</p>
+    <p>t² − 2t − 3 = 0, t = 3 или t = −1. Возвращаемся: x² + 2x = 3 дает x = 1 и x = −3; x² + 2x = −1 дает x = −1. Здесь t = −1 не выбрасываем: t — не x², а x² + 2x, и оно бывает отрицательным.</p>
+  </div>
+  <ol class="tasks">
+    <li>(x² + 2x)² − 2(x² + 2x) − 3 = 0 <span class="ans">−3; −1; 1</span></li>
+    <li>(x² − 5)² − 3(x² − 5) − 4 = 0 <span class="ans">t = 4, −1; x = ±3, ±2</span></li>
+    <li>(x² + x)² − 8(x² + x) + 12 = 0 <span class="ans">t = 2, 6; x = 1, −2, 2, −3</span></li>
+    <li>(x² − 4x)² + 9(x² − 4x) + 20 = 0 <span class="ans" style="white-space:normal">t = −4, −5; x² − 4x + 4 = 0 дает 2; второе без корней. Ответ: 2</span></li>
+  </ol>
+  <p class="watch"><b>Ждите:</b> правило «t &lt; 0 — выбрасываем» перенесут из блока 5 туда, где оно не работает. В задаче 1 корень t = −1 дает x = −1. Проговорите: «Выбрасываем, только если t = x²».</p>
+  <p class="tab">Для сильного ученика: (x + 1)(x + 2)(x + 3)(x + 4) = 24. Перемножьте крайние и средние скобки: (x² + 5x + 4)(x² + 5x + 6) = 24. Повторяется x² + 5x. Ответ: 0 и −5.</p>
+</section>
+
+<!-- 7 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:08–1:18</span><span class="dur">10 мин</span><h3>7. Как выбрать прием</h3></div>
+  <p class="goalline">Научиться выбирать прием по виду уравнения, а не перебором.</p>
+  <figure><svg viewBox="0 0 760 330" role="img" aria-label="Схема выбора приема для целого уравнения"><g id="algo"></g></svg>
+  <figcaption>Рис. 4. Порядок вопросов. Если ни один прием не подошел, раскройте скобки, приведите подобные и посмотрите снова.</figcaption></figure>
+  <ol class="tasks">
+    <li>x⁴ − 10x² + 9 = 0 <span class="ans">биквадратное; ±1; ±3</span></li>
+    <li>x³ + x² − 4x − 4 = 0 <span class="ans">группировка; −1; ±2</span></li>
+    <li>(x² − 4x)² + 9(x² − 4x) + 20 = 0 <span class="ans">замена; 2</span></li>
+    <li>x⁴ − 29x² + 100 = 0 <span class="ans">биквадратное; ±2; ±5</span></li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section class="block k-practice">
+  <div class="bhead"><span class="time">1:18–1:27</span><span class="dur">9 мин</span><h3>8. Самостоятельная работа: три уровня</h3></div>
+  <ol class="tasks">
+    <li><b>А.</b> x⁴ − 17x² + 16 = 0 <span class="ans">±1; ±4</span></li>
+    <li><b>Б.</b> x³ − 2x² − x + 2 = 0 <span class="ans">2; −1; 1</span></li>
+    <li><b>В.</b> (x² + 3x)² − 14(x² + 3x) + 40 = 0 <span class="ans">t = 4, 10; x = 1, −4, 2, −5</span></li>
+  </ol>
+  <p class="watch"><b>Проверка ответов:</b> в задаче А корней 4, в Б — 3, в В — 4. Если корней больше, чем степень, ошибка точно есть. Если меньше — проверьте, не потерян ли второй знак ± или второй t.</p>
+</section>
+
+<!-- 9 -->
+<section class="block k-final">
+  <div class="bhead"><span class="time">1:27–1:30</span><span class="dur">3 мин</span><h3>9. Итог</h3></div>
+  <ol class="tasks">
+    <li>Решите x⁴ − 3x² − 4 = 0. <span class="ans">t = 4, −1; x = ±2</span></li>
+    <li>Почему в этом уравнении t = −1 выбросили, а в уравнении (x² + 2x)² − 2(x² + 2x) − 3 = 0 — нет? <span class="ans">x² ≥ 0, а x² + 2x бывает отрицательным</span></li>
+  </ol>
+  <p class="goalline">Если ученик сам вернулся от t к x и объяснил разницу во втором вопросе, урок достиг цели.</p>
+</section>
+
+<h2 id="bank">Банк задач (без ответов)</h2>
+<section class="card bank">
+  <p class="goalline" style="margin:0">Для урока, дома и проверочной. Внутри разделов задачи идут от простых к сложным.</p>
+
+  <h3>А. Разложение на множители</h3>
+  <ol>
+    <li>x³ − 16x = 0</li>
+    <li>x³ + 5x² = 0</li>
+    <li>x³ − 7x² + 12x = 0</li>
+    <li>x³ − x² − 4x + 4 = 0</li>
+    <li>x³ + 3x² − x − 3 = 0</li>
+    <li>2x³ − 3x² − 8x + 12 = 0</li>
+    <li>x⁴ − 9x² = 0</li>
+    <li>x³ − 8 = 0</li>
+  </ol>
+
+  <h3>Б. Биквадратные уравнения</h3>
+  <ol>
+    <li>x⁴ − 10x² + 9 = 0</li>
+    <li>x⁴ − 26x² + 25 = 0</li>
+    <li>x⁴ − 20x² + 64 = 0</li>
+    <li>x⁴ + x² − 2 = 0</li>
+    <li>x⁴ − 3x² − 4 = 0</li>
+    <li>x⁴ + 4x² + 3 = 0</li>
+    <li>x⁴ − 8x² + 16 = 0</li>
+    <li>4x⁴ − 5x² + 1 = 0</li>
+    <li>9x⁴ − 10x² + 1 = 0</li>
+    <li>x⁴ − 50x² + 49 = 0</li>
+  </ol>
+
+  <h3>В. Замена переменной</h3>
+  <ol>
+    <li>(x² − 1)² − 11(x² − 1) + 24 = 0</li>
+    <li>(x² + x)² − 14(x² + x) + 24 = 0</li>
+    <li>(x² − 2x)² − 2(x² − 2x) − 3 = 0</li>
+    <li>(2x + 1)² − 5(2x + 1) + 6 = 0</li>
+    <li>(x² + 4x)² − 2(x² + 4x) − 15 = 0</li>
+    <li>(x² − 3)² − 4(x² − 3) − 5 = 0</li>
+    <li>(x + 2)⁴ − 5(x + 2)² + 4 = 0</li>
+    <li>(x² + 3x)(x² + 3x − 2) = 8</li>
+  </ol>
+
+  <h3>Г. Выберите прием и решите</h3>
+  <ol>
+    <li>x⁴ − 13x² + 36 = 0</li>
+    <li>x³ − 2x² − 9x + 18 = 0</li>
+    <li>(x² − 6x)² + 17(x² − 6x) + 72 = 0</li>
+    <li>x⁵ − x³ = 0</li>
+    <li>(x − 1)(x + 2)(x − 3) = 0</li>
+    <li>x⁴ = 81</li>
+    <li>(x² + 2)² = 9x²</li>
+    <li>x⁴ − 7x² + 12 = 0</li>
+    <li>(x² − x − 1)² = 1</li>
+    <li>x³ + x² + x + 1 = 0</li>
+  </ol>
+
+  <h3>Д. Сколько корней? (Не решая)</h3>
+  <ol>
+    <li>x⁴ + 3x² + 2 = 0</li>
+    <li>x⁴ − 1 = 0</li>
+    <li>x³ − x = 0</li>
+    <li>Может ли уравнение четвертой степени иметь пять корней? А ни одного?</li>
+  </ol>
+
+  <h3>Е. Найдите ошибку</h3>
+  <ol>
+    <li>«x³ = 4x. Делим на x: x² = 4, x = ±2».</li>
+    <li>«x⁴ − 3x² − 4 = 0: t = 4, t = −1, значит, x = ±2 и x = ±1».</li>
+    <li>«x⁴ − 13x² + 36 = 0: t = 4 и t = 9. Ответ: 4; 9».</li>
+    <li>«(x² + x)² − 8(x² + x) + 12 = 0: t = 2, t = 6. Ответ: 2; 6».</li>
+  </ol>
+
+  <h3>Ж. Повышенный уровень</h3>
+  <ol>
+    <li>(x + 1)(x + 2)(x + 3)(x + 4) = 24</li>
+    <li>x(x + 1)(x + 2)(x + 3) = 120</li>
+    <li>(x² + x + 1)(x² + x + 2) = 12</li>
+    <li>x⁴ + 4 = 5x²</li>
+    <li>x⁶ − 9x³ + 8 = 0</li>
+    <li>При каких a уравнение x⁴ − 5x² + a = 0 имеет четыре корня?</li>
+  </ol>
+</section>
+
+<details>
+  <summary>Промпт, по которому собрана эта методичка (для следующих тем)</summary>
+<pre>Ты опытный методист по математике. Составь методичку урока для учителя-профессионала,
+который подготовится по ней за 10 минут.
+
+Вводные: тема «[Целые уравнения, сводящиеся к квадратным]», [8] класс.
+Ученики знают квадратные уравнения и разложение на множители. Длительность [90] минут.
+
+Нужно:
+1. «Подготовка за 10 минут»: цель, 3 главные фразы, что приготовить.
+2. Главная мысль: все приемы понижают степень; после замены вернуться к x;
+   t &lt; 0 выбрасываем только при t = x²; корней не больше, чем степень.
+3. Лента времени, сумма ровно [90]. Порядок: разминка → степень уравнения →
+   разложение на множители → пауза → биквадратные → замена выражения →
+   выбор приема → самостоятельная → итог.
+4. По каждому блоку: реплики, задачи с ответами, ожидаемая ошибка и как ее поймать.
+5. Рисунки: таблица степеней, дерево «от t к x», график y = x⁴ − 5x² + 4, схема выбора приема.
+6. Банк задач БЕЗ ответов по разделам.</pre>
+</details>
+
+<p class="note">До этого урока: <a href="../urok-3/">урок 3 «Текстовые задачи»</a>. Опора: <a href="../../mnogochleny/urok-3/">7 класс, разложение на множители</a>.</p>
+</div>
+
+<script>
+(function(){
+  const B=[['Разминка',0,8,'check'],['Степень',8,20,'explain'],['Множители',20,34,'explain'],['Пауза',34,39,'pause'],
+    ['t = x²',39,54,'explain'],['Замена',54,68,'explain'],['Выбор',68,78,'practice'],['Самост.',78,87,'practice'],['Итог',87,90,'final']];
+  const NAMES=['Разминка: четыре быстрых уравнения','Целое уравнение и его степень','Прием 1: разложение на множители','Пауза: «Сколько корней может быть?»','Прием 2: биквадратные уравнения','Прием 3: замена повторяющегося выражения','Как выбрать прием','Самостоятельная работа','Итог'];
+  const X=m=>10+m*(740/90), hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  let g='';
+  for(let t=0;t<=90;t+=10) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="18" y2="76" style="stroke:var(--line)"/><text x="${X(t)}" y="98" text-anchor="middle" style="font:12.5px var(--body);fill:var(--muted)">${t}</text>`;
+  B.forEach((b,i)=>{ const w=X(b[2])-X(b[1]); g+=`<rect x="${X(b[1])+1}" y="24" width="${w-2}" height="46" rx="5" style="fill:var(--k-${b[3]})"><title>${hm(b[1])}–${hm(b[2])}: ${NAMES[i]}</title></rect>`+
+     `<text x="${X(b[1])+w/2}" y="${w>40?44:52}" text-anchor="middle" style="font:700 15px var(--body);fill:#fff">${i+1}</text>`+
+     (w>60?`<text x="${X(b[1])+w/2}" y="62" text-anchor="middle" style="font:500 11.5px var(--body);fill:#fff">${b[2]-b[1]} мин</text>`:''); });
+  document.getElementById('tl').innerHTML=g;
+  document.getElementById('tlt').innerHTML=B.map((b,i)=>`<tr><td style="white-space:nowrap">${hm(b[1])}–${hm(b[2])} · <b>${b[2]-b[1]} мин</b></td><td>${i+1}. ${NAMES[i]}</td></tr>`).join('');
+
+  const C1='#1d4ed8', C2='#c2410c', C3='#7c3aed', C4='#15803d';
+  const T=(x,y,t,st,col,anch)=>`<text x="${x}" y="${y}" text-anchor="${anch||'middle'}" style="font:${st} var(--body);fill:${col||'var(--ink)'}">${t}</text>`;
+  const box=(x,y,w,h,t1,t2,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:${c};fill-opacity:.12;stroke:${c};stroke-width:2"/>`+T(x+w/2,y+(t2?h/2-4:h/2+6),t1,'700 15.5px')+(t2?T(x+w/2,y+h/2+18,t2,'500 14px','var(--muted)'):'');
+  // рис 2: дерево t -> x
+  let tr=box(250,8,260,56,'Нашли t, а t = x²','возвращаемся к x',C3);
+  tr+=`<path d="M300 64 L130 110 M380 64 L380 110 M460 64 L630 110" style="stroke:var(--muted);stroke-width:2;fill:none"/>`;
+  tr+=box(10,110,240,120,'t > 0','x = ±√t — два корня',C4)+T(130,212,'t = 4 → x = ±2','600 15px',C4);
+  tr+=box(260,110,240,120,'t = 0','x = 0 — один корень',C1)+T(380,212,'t = 0 → x = 0','600 15px',C1);
+  tr+=box(510,110,240,120,'t < 0','x² = t — нет корней',C2)+T(630,212,'t = −4 → выбросить','600 15px',C2);
+  document.getElementById('tree').innerHTML=tr;
+  // рис 4: схема выбора
+  let a='';
+  a+=box(150,6,460,50,'1. Нет свободного члена?','вынеси x (или xⁿ) за скобки',C1);
+  a+=box(150,72,460,50,'2. Четыре слагаемых?','группировка: две пары с общей скобкой',C1);
+  a+=box(150,138,460,50,'3. Только x⁴, x² и число?','биквадратное: t = x², t ≥ 0',C4);
+  a+=box(150,204,460,50,'4. Выражение повторяется?','замена: t = это выражение',C3);
+  a+=box(150,270,460,50,'5. Получил t — вернись к x','проверь: корней не больше степени',C2);
+  for(let k=0;k<4;k++) a+=`<path d="M380 ${56+66*k} V${72+66*k}" style="stroke:var(--muted);stroke-width:2"/>`;
+  document.getElementById('algo').innerHTML=a;
+  // рис 3: график
+  (function(el){
+    const W=560,H=380,pad=34,x0=-3,x1=3,y0=-3,y1=6,sx=(W-2*pad)/(x1-x0),sy=(H-2*pad)/(y1-y0);
+    const PX=x=>pad+(x-x0)*sx, PY=y=>H-pad-(y-y0)*sy;
+    let s=`<rect x="0" y="0" width="${W}" height="${H}" style="fill:var(--surface)"/>`;
+    for(let x=x0;x<=x1;x++) s+=`<line x1="${PX(x)}" x2="${PX(x)}" y1="${pad}" y2="${H-pad}" style="stroke:var(--line)"/>`+(x?T(PX(x),PY(0)+18,x<0?'−'+(-x):x,'12px','var(--muted)'):'');
+    for(let y=y0;y<=y1;y++) s+=`<line x1="${pad}" x2="${W-pad}" y1="${PY(y)}" y2="${PY(y)}" style="stroke:var(--line)"/>`+(y?T(PX(0)-6,PY(y)+4,y<0?'−'+(-y):y,'12px','var(--muted)','end'):'');
+    s+=`<line x1="${pad}" x2="${W-pad+6}" y1="${PY(0)}" y2="${PY(0)}" style="stroke:var(--ink);stroke-width:1.6"/><line x1="${PX(0)}" x2="${PX(0)}" y1="${H-pad}" y2="${pad-6}" style="stroke:var(--ink);stroke-width:1.6"/>`;
+    let d='',pen=false; for(let i=0;i<=600;i++){ const x=x0+(x1-x0)*i/600, y=x**4-5*x*x+4; if(y>y1+1){pen=false;continue;} d+=(pen?'L':'M')+PX(x).toFixed(1)+' '+PY(y).toFixed(1); pen=true; }
+    s+=`<defs><clipPath id="cw"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}"/></clipPath></defs><path d="${d}" clip-path="url(#cw)" style="fill:none;stroke:${C1};stroke-width:3"/>`;
+    [-2,-1,1,2].forEach(r=>s+=`<circle cx="${PX(r)}" cy="${PY(0)}" r="6" style="fill:${C2};stroke:var(--surface);stroke-width:2"/>`);
+    s+=T(PX(2.15),PY(5.2),'y = x⁴ − 5x² + 4','700 15px',C1,'end');
+    el.innerHTML=s;
+  })(document.getElementById('p-w'));
+})();
+</script>
+
+<nav class="msfoot" aria-label="Переход к другим материалам"><p class="ms-lbl">Другие уроки темы «Квадратные уравнения»:</p><div class="row"><a class="ms-btn ghost" href="../urok-3/">← Урок 3. Текстовые задачи</a></div><div><a class="ms-btn" href="../../">← На главную</a></div></nav>
+</body>
+</html>
