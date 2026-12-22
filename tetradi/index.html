@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Тетради учеников</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2333;--muted:#5c6577;--line:#d9dee8;--blue:#1d4ed8;--green:#15803d;--red:#b91c1c;--bg:#f4f6fa}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;font-size:20px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:30px;margin:4px 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:17px}
+button,a.btn{font:inherit;font-weight:700;border-radius:16px;border:0;cursor:pointer;min-height:60px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.b-open{background:var(--blue);color:#fff}
+.b-send{background:var(--green);color:#fff}
+.b-clean{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.b-small{min-height:44px;font-size:16px;font-weight:600;background:transparent;color:var(--muted);border:2px solid var(--line);padding:6px 14px}
+.b-main{background:var(--blue);color:#fff;width:100%;font-size:22px;min-height:66px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.name{font-size:26px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.name .dot{width:14px;height:14px;border-radius:50%;background:var(--green);flex:none}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row3 button,.row3 a{width:100%}
+.ico{font-size:24px;line-height:1}
+.hist{margin-top:12px}
+.hist summary{cursor:pointer;color:var(--muted);font-size:17px;padding:6px 0}
+.hist ul{margin:6px 0 0;padding-left:22px}
+.hist li{font-size:17px;margin:6px 0}
+.hist a{color:var(--blue)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+input[type=text],input[type=password],input[inputmode=numeric]{font:inherit;font-size:24px;width:100%;min-height:62px;border-radius:14px;border:2px solid var(--line);padding:8px 16px;background:#fff;color:var(--ink)}
+.pin{letter-spacing:12px;text-align:center;font-size:32px}
+.err{color:var(--red);min-height:28px;font-size:18px;margin:8px 0}
+.hide{display:none !important}
+.help li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:20px;padding:22px;max-width:520px;width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+dialog h2{margin:0 0 10px;font-size:24px}
+.drow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.drow button,.drow a{flex:1 1 160px}
+.b-wa{background:#16a34a;color:#fff}.b-tg{background:#0284c7;color:#fff}.b-copy{background:#fff;border:2px solid var(--line);color:var(--ink)}
+@media (max-width:560px){.row3{grid-template-columns:1fr}.name{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- вход -->
+  <section id="lock" class="hide">
+    <h1>Тетради учеников</h1>
+    <div class="card">
+      <p id="lock-title" style="font-weight:700;font-size:22px">Введите пин-код</p>
+      <p id="lock-hint" class="muted"></p>
+      <input id="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Пин-код">
+      <div id="pin-err" class="err"></div>
+      <button id="pin-ok" class="b-main" type="button">Войти</button>
+      <p style="margin-top:16px"><button id="pin-forgot" class="b-small" type="button">Забыли пин-код?</button></p>
+    </div>
+  </section>
+
+  <!-- главная -->
+  <section id="main" class="hide">
+    <h1>Тетради учеников</h1>
+    <p class="muted">Нажмите «Открыть тетрадь» и «Отправить ученику». Вы оба окажетесь в одной тетради и будете видеть, что пишет другой.</p>
+
+    <div id="list"></div>
+
+    <div class="card">
+      <p style="font-weight:700;margin-bottom:8px">Добавить ученика</p>
+      <input id="new-name" type="text" placeholder="Имя ученика" autocomplete="off" aria-label="Имя ученика">
+      <div style="height:10px"></div>
+      <button id="add" class="b-main" type="button">+ Добавить</button>
+    </div>
+
+    <details class="card help">
+      <summary style="font-weight:700;cursor:pointer">Как пользоваться (нажмите, чтобы открыть)</summary>
+      <ol>
+        <li><b>Открыть тетрадь</b> — открывается белый лист. Выберите сверху <b>карандаш</b> ✏️ и пишите стилусом. Ластик — рядом.</li>
+        <li><b>Отправить ученику</b> — выберите WhatsApp, Telegram или Viber и отправьте ученику. Ему достаточно нажать на ссылку, регистрироваться не нужно.</li>
+        <li><b>Чистый лист</b> — новая пустая тетрадь для нового урока. После этого снова нажмите «Отправить ученику»: ссылка новая. Старые листы остаются в списке «Прошлые уроки».</li>
+        <li>Звонок удобно вести с телефона, а тетрадь держать на планшете.</li>
+        <li>Список учеников хранится только на этом планшете. Чтобы планшет не «забыл» список, откройте эту страницу хотя бы раз в неделю, а на iPhone и iPad лучше добавить ее на экран «Домой» (кнопка «Поделиться» → «На экран Домой»).</li>
+      </ol>
+    </details>
+
+    <p style="text-align:center"><button id="lock-now" class="b-small" type="button">Закрыть на пин-код</button></p>
+  </section>
+</div>
+
+<!-- окно «отправить» -->
+<dialog id="dlg-send">
+  <h2 id="send-title">Отправить ученику</h2>
+  <p class="muted">Нажмите, куда отправить ссылку.</p>
+  <div class="drow">
+    <a id="send-wa" class="btn b-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="send-tg" class="btn b-tg" target="_blank" rel="noopener">Telegram</a>
+  </div>
+  <div class="drow">
+    <button id="send-copy" class="b-copy" type="button">Скопировать ссылку</button>
+    <button id="send-close" class="b-small" type="button">Закрыть</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const K={data:'tetradi.data.v1',pin:'tetradi.pin.v1',until:'tetradi.until.v1'};
+  const REMEMBER_DAYS=90;
+  const store={
+    get(k,def){ try{ const v=localStorage.getItem(k); return v==null?def:JSON.parse(v);}catch(e){return def;} },
+    set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ toast('Не получилось сохранить на этом устройстве'); } }
+  };
+  function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('on'),2600); }
+
+  /* ---------- пин-код ---------- */
+  async function hash(s){
+    const salt='math-school-tetradi:';
+    if(window.crypto&&crypto.subtle){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+    let h=0; for(const c of salt+s) h=(h*31+c.charCodeAt(0))|0; return 'x'+h;
+  }
+  let mode='enter', firstPin='';
+  function showLock(){
+    $('main').classList.add('hide'); $('lock').classList.remove('hide');
+    const has=!!store.get(K.pin,null);
+    mode=has?'enter':'new1';
+    $('lock-title').textContent=has?'Введите пин-код':'Придумайте пин-код (4 цифры)';
+    $('lock-hint').textContent=has?'':'Его будет спрашивать только этот планшет. После входа планшет запомнит вас на '+REMEMBER_DAYS+' дней.';
+    $('pin-ok').textContent=has?'Войти':'Дальше';
+    $('pin-forgot').classList.toggle('hide',!has);
+    $('pin').value=''; $('pin-err').textContent=''; setTimeout(()=>$('pin').focus(),50);
+  }
+  function unlock(){
+    store.set(K.until,Date.now()+REMEMBER_DAYS*864e5);
+    $('lock').classList.add('hide'); $('main').classList.remove('hide'); render();
+  }
+  async function pinSubmit(){
+    const v=$('pin').value.trim();
+    if(!/^\d{4,6}$/.test(v)){ $('pin-err').textContent='Нужно 4 цифры'; return; }
+    if(mode==='enter'){
+      if(await hash(v)===store.get(K.pin)) unlock();
+      else { $('pin-err').textContent='Неверный пин-код'; $('pin').value=''; }
+    } else if(mode==='new1'){
+      firstPin=v; mode='new2'; $('lock-title').textContent='Повторите пин-код'; $('pin-ok').textContent='Сохранить'; $('pin').value=''; $('pin-err').textContent='';
+    } else {
+      if(v!==firstPin){ mode='new1'; $('lock-title').textContent='Не совпало. Придумайте пин-код еще раз'; $('pin-ok').textContent='Дальше'; $('pin').value=''; return; }
+      store.set(K.pin,await hash(v)); unlock(); toast('Пин-код сохранен');
+    }
+  }
+  $('pin-ok').addEventListener('click',pinSubmit);
+  $('pin').addEventListener('keydown',e=>{ if(e.key==='Enter') pinSubmit(); });
+  $('pin-forgot').addEventListener('click',()=>{
+    if(confirm('Задать новый пин-код? Список учеников на этом планшете сохранится.')){ try{ localStorage.removeItem(K.pin); }catch(e){} showLock(); }
+  });
+  $('lock-now').addEventListener('click',()=>{ store.set(K.until,0); showLock(); });
+
+  /* ---------- доски ---------- */
+  function newBoard(){
+    const r=new Uint8Array(10), k=new Uint8Array(16);
+    crypto.getRandomValues(r); crypto.getRandomValues(k);
+    const room=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const key=btoa(String.fromCharCode(...k)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return 'https://excalidraw.com/#room='+room+','+key;
+  }
+  const today=()=>new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function data(){ return store.get(K.data,{students:[]}); }
+  function save(d){ store.set(K.data,d); }
+
+  function render(){
+    const d=data(), box=$('list');
+    if(!d.students.length){ box.innerHTML='<div class="card"><p style="margin:0">Пока нет учеников. Добавьте первого ниже.</p></div>'; return; }
+    box.innerHTML=d.students.map((s,i)=>`
+      <div class="card">
+        <div class="name"><span class="dot"></span>${esc(s.name)}</div>
+        <div class="row3">
+          <a class="btn b-open" href="${s.board}" target="_blank" rel="noopener"><span class="ico">✏️</span>Открыть тетрадь</a>
+          <button class="b-send" data-send="${i}" type="button"><span class="ico">📤</span>Отправить ученику</button>
+          <button class="b-clean" data-clean="${i}" type="button"><span class="ico">🧹</span>Чистый лист</button>
+        </div>
+        <p class="muted" style="margin:10px 0 0">Лист от ${esc(s.since||'')}</p>
+        ${s.history&&s.history.length?`<details class="hist"><summary>Прошлые уроки (${s.history.length})</summary><ul>${s.history.map(h=>`<li><a href="${h.board}" target="_blank" rel="noopener">Лист от ${esc(h.date)}</a></li>`).join('')}</ul></details>`:''}
+        <div class="tools"><button class="b-small" data-del="${i}" type="button">Удалить ученика</button></div>
+      </div>`).join('');
+  }
+  $('add').addEventListener('click',()=>{
+    const n=$('new-name').value.trim(); if(!n){ $('new-name').focus(); return; }
+    const d=data(); d.students.push({name:n,board:newBoard(),since:today(),history:[]}); save(d);
+    $('new-name').value=''; render(); toast('Ученик добавлен');
+  });
+  $('new-name').addEventListener('keydown',e=>{ if(e.key==='Enter') $('add').click(); });
+
+  $('list').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    const d=data();
+    if(b.dataset.send!=null) share(d.students[+b.dataset.send]);
+    if(b.dataset.clean!=null){
+      const s=d.students[+b.dataset.clean];
+      if(!confirm('Начать чистый лист для «'+s.name+'»?\nСтарый лист останется в «Прошлых уроках». Ученику нужно будет отправить новую ссылку.')) return;
+      s.history=[{board:s.board,date:s.since||''},...(s.history||[])].slice(0,15);
+      s.board=newBoard(); s.since=today(); save(d); render(); toast('Готов чистый лист. Отправьте ссылку ученику');
+    }
+    if(b.dataset.del!=null){
+      const s=d.students[+b.dataset.del];
+      if(!confirm('Удалить «'+s.name+'» из списка?')) return;
+      d.students.splice(+b.dataset.del,1); save(d); render();
+    }
+  });
+
+  /* ---------- отправка ---------- */
+  let current='';
+  function share(s){
+    const text='Здравствуйте! Тетрадь для урока математики. Откройте ссылку:';
+    const url=s.board;
+    if(navigator.share){
+      navigator.share({title:'Тетрадь по математике',text:text,url:url}).catch(err=>{ if(err&&err.name!=='AbortError') openDlg(s,text,url); });
+    } else openDlg(s,text,url);
+  }
+  function openDlg(s,text,url){
+    current=url;
+    $('send-title').textContent='Отправить: '+s.name;
+    $('send-wa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
+    $('send-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);
+    const dl=$('dlg-send'); if(dl.showModal) dl.showModal(); else dl.setAttribute('open','');
+  }
+  $('send-copy').addEventListener('click',async()=>{
+    try{ await navigator.clipboard.writeText(current); toast('Ссылка скопирована'); }
+    catch(e){ prompt('Скопируйте ссылку:',current); }
+  });
+  $('send-close').addEventListener('click',()=>$('dlg-send').close());
+
+  /* ---------- старт ---------- */
+  const until=store.get(K.until,0);
+  if(store.get(K.pin,null) && until>Date.now()){ $('main').classList.remove('hide'); render(); }
+  else showLock();
+})();
+</script>
+</body>
+</html>
